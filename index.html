@@ -239,14 +239,14 @@ setTimeout(function () { if (!window.__motionOK) document.documentElement.classL
   }
   .quick-row::-webkit-scrollbar { display: none; }
   .qbtn {
-    flex: 1 0 0; min-width: 92px;
+    flex: 1 0 0; min-width: 62px;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
     padding: 12px 6px; min-height: 76px;
     border: 1px solid var(--line); border-radius: 12px;
     color: var(--ink); text-decoration: none; text-align: center;
     background: rgba(255, 250, 241, .8);
     -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
-    font-weight: 600; font-size: 12.5px;
+    font-weight: 600; font-size: 12px; white-space: nowrap;
   }
   .qbtn svg.i { color: var(--brass); width: 22px; height: 22px; }
   .qbtn:hover { border-color: var(--line-hi); }
@@ -511,6 +511,10 @@ setTimeout(function () { if (!window.__motionOK) document.documentElement.classL
     <a class="qbtn" href="https://www.instagram.com/shelfkhas?stkn=MzdvMzFxdjRvNWRv&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">
       <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
       <span>اینستاگرام</span>
+    </a>
+    <a class="qbtn" href="https://basalam.com/shelfkhas" target="_blank" rel="noopener noreferrer">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 4.5 4h15L21 9.5"/><path d="M3 9.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12.5V20h14v-7.5"/><path d="M10 20v-4.5h4V20"/></svg>
+      <span>باسلام</span>
     </a>
   </nav>
 
