@@ -467,6 +467,62 @@ setTimeout(function () { if (!window.__motionOK) document.documentElement.classL
   .cta-txt { display: block; min-width: 0; }
   .cta-txt b { display: block; font-weight: 800; font-size: 17px; line-height: 1.5; }
   .cta-txt small { display: block; font-size: 14.5px; font-weight: 600; letter-spacing: .03em; line-height: 1.5; opacity: .82; text-align: right; }
+
+  .cta { justify-content: center; gap: 14px; }
+  .cta-txt { text-align: center; }
+  .cta-txt small { display: block; text-align: center; }
+
+  /* ===== Instalment purchase banner ===== */
+  .inst {
+    position: relative; margin-top: 14px; padding: 18px 16px 16px; overflow: hidden; text-align: center;
+    border-radius: 18px; border: 1px solid rgba(181,121,74,.55);
+    background:
+      radial-gradient(120% 140% at 90% -20%, rgba(255,255,255,.75) 0%, rgba(255,255,255,0) 50%),
+      linear-gradient(135deg, #fbf3e4 0%, #f3e1bd 55%, #e6c690 100%);
+    box-shadow: 0 12px 26px rgba(120,80,40,.22), inset 0 1px 0 rgba(255,255,255,.8);
+  }
+  .inst::before {
+    content: ""; position: absolute; inset: -40%; pointer-events: none;
+    background: linear-gradient(115deg, rgba(255,255,255,0) 42%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 58%);
+  }
+  .inst > * { position: relative; }
+  .inst-badge {
+    display: inline-block; padding: 3px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    color: #fff8ec; background: linear-gradient(135deg, #c48f55, #8a5a2b); box-shadow: 0 2px 6px rgba(120,70,25,.4);
+  }
+  .inst h2 { margin: 10px 0 4px; font-size: 20px; font-weight: 800; line-height: 1.5; color: var(--ink); }
+  .inst p { margin: 0 auto; max-width: 30em; font-size: 14px; line-height: 1.8; color: var(--muted); }
+  .inst-chips { display: flex; justify-content: center; gap: 10px; margin: 12px 0 4px; }
+  .inst-chips span {
+    padding: 7px 18px; border-radius: 12px; font-weight: 800; font-size: 15px; color: var(--gold-hi);
+    background: rgba(255,255,255,.7); border: 1px solid rgba(181,121,74,.45); box-shadow: 0 2px 5px rgba(120,80,40,.15);
+  }
+  .inst-how { margin-top: 10px; text-align: right; }
+  .inst-how summary {
+    display: flex; align-items: center; justify-content: center; gap: 8px; list-style: none; cursor: pointer;
+    min-height: 40px; font-weight: 700; font-size: 14.5px; color: var(--gold-hi);
+  }
+  .inst-how summary::-webkit-details-marker { display: none; }
+  .inst-how summary::after { content: ""; width: 8px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg) translateY(-2px); transition: transform .25s ease; }
+  .inst-how[open] summary::after { transform: rotate(135deg) translate(-2px, 0); }
+  .inst-how ol { list-style: none; counter-reset: s; margin: 6px 0 0; padding: 0; display: grid; gap: 8px; }
+  .inst-how li { counter-increment: s; display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.7; color: var(--ink); }
+  .inst-how li::before {
+    content: counter(s, persian); flex: none; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #fff8ec;
+    background: linear-gradient(135deg, #c48f55, #8a5a2b);
+  }
+  .inst-note { margin-top: 10px !important; font-size: 12.5px !important; }
+  .inst-go {
+    display: flex; align-items: center; justify-content: center; margin-top: 12px; min-height: 48px; border-radius: 14px;
+    text-decoration: none; font-weight: 800; font-size: 15.5px; color: #fff8ec;
+    background: linear-gradient(135deg, #c48f55, #8a5a2b); box-shadow: 0 6px 14px rgba(120,70,25,.35);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .inst::before { animation: cardSheen 5.5s ease-in-out infinite; }
+    .inst-badge { animation: instPulse 2.4s ease-in-out infinite; }
+    @keyframes instPulse { 0%,100% { box-shadow: 0 2px 6px rgba(120,70,25,.4), 0 0 0 0 rgba(196,143,85,.55); } 50% { box-shadow: 0 2px 6px rgba(120,70,25,.4), 0 0 0 8px rgba(196,143,85,0); } }
+  }
 </style>
 </head>
 <body>
@@ -512,11 +568,25 @@ setTimeout(function () { if (!window.__motionOK) document.documentElement.classL
       <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
       <span>اینستاگرام</span>
     </a>
-    <a class="qbtn" href="https://basalam.com/shelfkhas" target="_blank" rel="noopener noreferrer">
-      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 4.5 4h15L21 9.5"/><path d="M3 9.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12.5V20h14v-7.5"/><path d="M10 20v-4.5h4V20"/></svg>
-      <span>باسلام</span>
-    </a>
   </nav>
+
+  <section class="inst reveal" aria-label="خرید قسطی">
+    <span class="inst-badge">خرید قسطی</span>
+    <h2>همین امروز بخر، قسطی پرداخت کن</h2>
+    <p>از طریق باسلام و با سرویس‌های اعتباری، مبلغ خرید را در چند قسط پرداخت کنید.</p>
+    <details class="inst-how">
+      <summary>نحوهٔ خرید قسطی</summary>
+      <ol>
+        <li>وارد فروشگاه شلف‌خاص در باسلام شوید و محصول مورد نظر را به سبد خرید اضافه کنید.</li>
+        <li>در مرحلهٔ پرداخت، گزینهٔ خرید اقساطی را انتخاب کنید و یکی از سرویس‌های اعتباری متصل به باسلام را برگزینید.</li>
+        <li>با شمارهٔ موبایل خود وارد سرویس انتخابی شوید و اعتبار و تعداد اقساط را تأیید کنید.</li>
+        <li>قسط اول را بپردازید تا سفارش شما ثبت شود؛ بقیهٔ اقساط طبق زمان‌بندی همان سرویس پرداخت می‌شود.</li>
+      </ol>
+      <p class="inst-note">برای هماهنگی سفارش یا هر سؤالی، از همین صفحه با ما تماس بگیرید.</p>
+    </details>
+    <a class="inst-go" href="https://basalam.com/shelfkhas" target="_blank" rel="noopener noreferrer">مشاهده محصولات در باسلام</a>
+  </section>
+
 
   <details class="block reveal loc-acc">
     <summary>
