@@ -1,0 +1,13 @@
+{
+  "categories": [
+    {"id": "tvwall", "name": "میز TV و TV Wall"},
+    {"id": "console", "name": "کنسول"},
+    {"id": "shoe", "name": "جاکفشی"},
+    {"id": "vanity", "name": "میز آرایش"},
+    {"id": "sink", "name": "روشوفاژی"},
+    {"id": "wardrobe", "name": "کمد دیواری"},
+    {"id": "shelf", "name": "کتابخانه و شلف"},
+    {"id": "coffeebar", "name": "کافی بار"}
+  ],
+  "works": []
+}

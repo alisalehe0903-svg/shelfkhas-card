@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>افزودن کار به کاتالوگ</title>
+<style>
+  :root { --bg:#f6efe3; --panel:#fffaf1; --ink:#3b2a1e; --brass:#b5794a; --hi:#8a5a2b; --muted:#8a7566; --line:rgba(181,121,74,.4); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); line-height:1.8; font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:16px 16px 60px; }
+  h1 { font-size:21px; margin:6px 0 2px; } h2 { font-size:16px; margin:0 0 8px; color:var(--hi); }
+  .sub { margin:0 0 14px; color:var(--muted); font-size:13.5px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px; margin-bottom:12px; box-shadow:0 4px 10px rgba(120,80,40,.1); }
+  label { display:block; font-weight:700; font-size:13.5px; margin:8px 0 3px; }
+  input[type=text], select { width:100%; min-height:44px; padding:0 12px; border-radius:11px; border:1px solid var(--line); background:#fff; color:var(--ink); font:inherit; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 18px; border-radius:12px; border:0; cursor:pointer; font:inherit; font-weight:800; color:#fff8ec; text-decoration:none;
+    background:linear-gradient(135deg,#c48f55,#8a5a2b); box-shadow:0 4px 10px rgba(120,70,25,.3); }
+  .btn.ghost { color:var(--hi); background:#fff; border:1px solid var(--line); box-shadow:none; }
+  .btn[disabled] { opacity:.5; cursor:not-allowed; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:end; }
+  .row > * { flex:1 1 150px; }
+  .item { display:grid; grid-template-columns:84px 1fr; gap:10px; padding:10px; border:1px solid var(--line); border-radius:13px; background:#fff; margin-top:8px; position:relative; }
+  .item img { width:84px; height:84px; object-fit:cover; border-radius:10px; }
+  .item .x { position:absolute; top:6px; inset-inline-start:6px; width:30px; height:30px; border-radius:50%; border:0; background:rgba(40,24,12,.65); color:#fff; cursor:pointer; }
+  .item .f { display:grid; gap:6px; }
+  .note { font-size:13px; color:var(--muted); }
+  .ok { color:#2f6b3a; font-weight:700; }
+  .steps { margin:8px 0 0; padding-inline-start:20px; font-size:14px; }
+  .steps li { margin-bottom:4px; }
+  progress { width:100%; height:14px; }
+  .dl { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  code { background:#f1e6d2; padding:1px 6px; border-radius:6px; direction:ltr; unicode-bidi:embed; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>افزودن کار به کاتالوگ</h1>
+  <p class="sub">عکس‌ها فقط روی دستگاه خودتان پردازش می‌شوند و جایی ارسال نمی‌شوند.</p>
+
+  <div class="card">
+    <h2>۱. فهرست فعلی کاتالوگ</h2>
+    <div id="status" class="note">در حال خواندن…</div>
+    <div id="manual" hidden>
+      <p class="note">فهرست از سایت خوانده نشد. فایل <code>catalog.json</code> فعلی را انتخاب کنید (یا اگر کاتالوگ جدید است، رد شوید):</p>
+      <input type="file" id="catFile" accept=".json,application/json">
+    </div>
+    <h2 style="margin-top:12px">دسته جدید (اختیاری)</h2>
+    <div class="row"><input type="text" id="newCat" placeholder="مثلاً: سرویس خواب"><button class="btn ghost" id="addCat" type="button" style="flex:0 0 auto">افزودن دسته</button></div>
+  </div>
+
+  <div class="card">
+    <h2>۲. انتخاب عکس‌ها</h2>
+    <input type="file" id="pick" accept="image/*" multiple>
+    <div class="row" style="margin-top:8px">
+      <div><label for="allCat">دسته برای همه عکس‌ها</label><select id="allCat"></select></div>
+      <div><label><input type="checkbox" id="oneWork"> همهٔ عکس‌ها یک کار هستند</label><input type="text" id="oneTitle" placeholder="اسم کار (در حالت یک کار)" hidden></div>
+    </div>
+    <div id="items"></div>
+  </div>
+
+  <div class="card">
+    <h2>۳. ساخت فایل‌ها</h2>
+    <button class="btn" id="build" type="button" disabled>ساخت فایل‌ها</button>
+    <progress id="prog" value="0" max="1" hidden></progress>
+    <div id="out"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $ = function(i){ return document.getElementById(i); };
+  var catalog = {categories:[], works:[]}, items = [];
+  var MAXF = 90;
+
+  function fillSelects(){
+    var html = catalog.categories.map(function(c){ return '<option value="'+c.id+'">'+esc(c.name)+'</option>'; }).join('');
+    $('allCat').innerHTML = html;
+    document.querySelectorAll('.icat').forEach(function(s){ var v = s.value; s.innerHTML = html; s.value = v || catalog.categories[0].id; });
+  }
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function setCatalog(d){
+    catalog = {categories: d.categories || [], works: d.works || []};
+    $('status').innerHTML = '<span class="ok">فهرست خوانده شد:</span> ' + catalog.works.length + ' کار در ' + catalog.categories.length + ' دسته.';
+    $('manual').hidden = true; fillSelects(); refresh();
+  }
+  fetch('catalog.json?v=' + Date.now()).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(setCatalog)
+    .catch(function(){ $('status').textContent = 'خوانده نشد.'; $('manual').hidden = false;
+      catalog.categories = [{id:'tvwall',name:'میز TV و TV Wall'},{id:'console',name:'کنسول'},{id:'shoe',name:'جاکفشی'},{id:'vanity',name:'میز آرایش'},{id:'sink',name:'روشوفاژی'},{id:'wardrobe',name:'کمد دیواری'},{id:'shelf',name:'کتابخانه و شلف'},{id:'coffeebar',name:'کافی بار'}];
+      fillSelects(); });
+  $('catFile').onchange = function(e){ var f = e.target.files[0]; if(!f) return;
+    f.text().then(function(t){ try { setCatalog(JSON.parse(t)); } catch(x){ alert('فایل معتبر نیست'); } }); };
+
+  $('addCat').onclick = function(){
+    var n = $('newCat').value.trim(); if (!n) return;
+    catalog.categories.push({id:'c'+Date.now().toString(36), name:n}); $('newCat').value = ''; fillSelects();
+    $('allCat').value = catalog.categories[catalog.categories.length-1].id;
+  };
+
+  $('pick').onchange = function(e){
+    Array.prototype.forEach.call(e.target.files, function(f){ items.push({file:f, url:URL.createObjectURL(f), title:'', cat:$('allCat').value}); });
+    e.target.value = ''; draw();
+  };
+  $('allCat').onchange = function(){ items.forEach(function(it){ it.cat = $('allCat').value; }); draw(); };
+  $('oneWork').onchange = function(){ $('oneTitle').hidden = !this.checked; draw(); };
+
+  function draw(){
+    var box = $('items'); box.innerHTML = '';
+    var one = $('oneWork').checked;
+    items.forEach(function(it, i){
+      var d = document.createElement('div'); d.className = 'item';
+      d.innerHTML = '<img alt=""><button class="x" type="button" aria-label="حذف">✕</button><div class="f"></div>';
+      d.querySelector('img').src = it.url;
+      d.querySelector('.x').onclick = function(){ URL.revokeObjectURL(it.url); items.splice(i,1); draw(); };
+      var f = d.querySelector('.f');
+      if (!one) {
+        var t = document.createElement('input'); t.type = 'text'; t.placeholder = 'اسم کار (اختیاری)'; t.value = it.title; t.oninput = function(){ it.title = t.value; };
+        f.appendChild(t);
+        var s = document.createElement('select'); s.className = 'icat';
+        s.innerHTML = catalog.categories.map(function(c){ return '<option value="'+c.id+'">'+esc(c.name)+'</option>'; }).join('');
+        s.value = it.cat; s.onchange = function(){ it.cat = s.value; }; f.appendChild(s);
+      } else { f.innerHTML = '<span class="note">عکس '+(i+1)+' از '+items.length+'</span>'; }
+      box.appendChild(d);
+    });
+    refresh();
+  }
+  function refresh(){ $('build').disabled = !items.length; }
+
+  function loadBitmap(file){
+    if (window.createImageBitmap) return createImageBitmap(file, {imageOrientation:'from-image'}).catch(function(){ return viaImg(file); });
+    return viaImg(file);
+  }
+  function viaImg(file){ return new Promise(function(res, rej){ var im = new Image(); im.onload = function(){ res(im); }; im.onerror = rej; im.src = URL.createObjectURL(file); }); }
+  function toJpeg(bm, max, q){
+    var w = bm.width, h = bm.height, k = Math.min(1, max / Math.max(w,h));
+    var c = document.createElement('canvas'); c.width = Math.round(w*k); c.height = Math.round(h*k);
+    var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(bm, 0, 0, c.width, c.height);
+    return new Promise(function(r){ c.toBlob(function(b){ b.arrayBuffer().then(function(ab){ r(new Uint8Array(ab)); }); }, 'image/jpeg', q); });
+  }
+
+  // tiny store-only ZIP writer
+  var T = (function(){ var t = new Uint32Array(256); for (var n=0;n<256;n++){ var c=n; for (var k=0;k<8;k++) c = c&1 ? 0xEDB88320^(c>>>1) : c>>>1; t[n]=c>>>0; } return t; })();
+  function crc(u){ var c = 0xFFFFFFFF; for (var i=0;i<u.length;i++) c = T[(c^u[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+  function zip(files){
+    var enc = new TextEncoder(), parts = [], cd = [], off = 0;
+    files.forEach(function(f){
+      var name = enc.encode(f.name), cr = crc(f.data), sz = f.data.length;
+      var h = new DataView(new ArrayBuffer(30)); h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true);
+      h.setUint16(10,0,true); h.setUint16(12,0x21,true); h.setUint32(14,cr,true); h.setUint32(18,sz,true); h.setUint32(22,sz,true); h.setUint16(26,name.length,true); h.setUint16(28,0,true);
+      parts.push(h.buffer, name, f.data);
+      var d = new DataView(new ArrayBuffer(46)); d.setUint32(0,0x02014b50,true); d.setUint16(4,20,true); d.setUint16(6,20,true); d.setUint16(8,0x0800,true); d.setUint16(10,0,true);
+      d.setUint16(12,0,true); d.setUint16(14,0x21,true); d.setUint32(16,cr,true); d.setUint32(20,sz,true); d.setUint32(24,sz,true); d.setUint16(28,name.length,true); d.setUint32(42,off,true);
+      cd.push(d.buffer, name); off += 30 + name.length + sz;
+    });
+    var cdSize = 0; cd.forEach(function(p){ cdSize += p.byteLength !== undefined ? p.byteLength : p.length; });
+    var e = new DataView(new ArrayBuffer(22)); e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,cdSize,true); e.setUint32(16,off,true);
+    return new Blob(parts.concat(cd, [e.buffer]), {type:'application/zip'});
+  }
+
+  $('build').onclick = function(){
+    var btn = $('build'); btn.disabled = true;
+    var prog = $('prog'); prog.hidden = false; prog.max = items.length; prog.value = 0; $('out').innerHTML = '';
+    var stamp = Date.now().toString(36), files = [], works = [], one = $('oneWork').checked;
+    var oneObj = one ? {id:'w'+stamp, title:$('oneTitle').value.trim(), cat:$('allCat').value, images:[]} : null;
+    var chain = Promise.resolve();
+    items.forEach(function(it, i){
+      chain = chain.then(function(){ return loadBitmap(it.file); }).then(function(bm){
+        return Promise.all([toJpeg(bm, 1600, 0.82), toJpeg(bm, 640, 0.78)]);
+      }).then(function(r){
+        var cat = one ? oneObj.cat : it.cat, base = 'images/' + cat + '/' + stamp + '-' + (i+1);
+        files.push({name: base + '.jpg', data: r[0]}, {name: base + '-t.jpg', data: r[1]});
+        var im = {s: base + '.jpg', t: base + '-t.jpg'};
+        if (one) oneObj.images.push(im); else works.push({id:'w'+stamp+'-'+(i+1), title:it.title.trim(), cat:cat, images:[im]});
+        prog.value = i+1;
+      });
+    });
+    chain.then(function(){
+      if (one) works = [oneObj];
+      var out = {categories: catalog.categories, works: works.concat(catalog.works)};
+      var json = new Blob([JSON.stringify(out, null, 2)], {type:'application/json'});
+      var parts = [], cur = [];
+      files.forEach(function(f, k){ cur.push(f); if (cur.length >= MAXF) { parts.push(cur); cur = []; } });
+      if (cur.length) parts.push(cur);
+      var o = $('out'); o.innerHTML = '<p class="ok">آماده شد: ' + works.length + ' کار جدید، ' + files.length + ' فایل عکس.</p><div class="dl"></div>';
+      var dl = o.querySelector('.dl');
+      function link(blob, name, text, ghost){ var a = document.createElement('a'); a.className = 'btn' + (ghost?' ghost':''); a.href = URL.createObjectURL(blob); a.download = name; a.textContent = text; dl.appendChild(a); }
+      link(json, 'catalog.json', 'دانلود catalog.json');
+      parts.forEach(function(p, n){ link(zip(p), 'images-part' + (n+1) + '.zip', 'دانلود عکس‌ها' + (parts.length>1 ? ' (بخش '+(n+1)+' از '+parts.length+')' : ''), true); });
+      o.insertAdjacentHTML('beforeend', '<ol class="steps"><li>فایل(های) ZIP را باز (Extract) کنید تا پوشهٔ <code>images</code> بیرون بیاید' + (parts.length>1 ? ' (هر بخش را جداگانه، و پوشه‌ها را ادغام کنید)' : '') + '.</li>'
+        + '<li>در گیت‌هاب: Add file ← Upload files. پوشهٔ <code>images</code> را بکشید و رها کنید' + (parts.length>1 ? ' (هر بخش یک بار آپلود و Commit)' : '') + '.</li>'
+        + '<li>همین‌طور فایل <code>catalog.json</code> را آپلود کنید (جایگزین فایل قبلی می‌شود) و Commit changes بزنید.</li>'
+        + '<li>بعد از یکی دو دقیقه صفحه کاتالوگ را با Ctrl+Shift+R تازه کنید.</li></ol>');
+      btn.disabled = false; prog.hidden = true;
+    }).catch(function(err){ $('out').innerHTML = '<p style="color:#a33">خطا در پردازش یکی از عکس‌ها. فرمت عکس را بررسی کنید (JPG/PNG).</p>'; btn.disabled = false; });
+  };
+})();
+</script>
+</body>
+</html>

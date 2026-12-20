@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>کاتالوگ کارها | shelfkhas</title>
+<meta name="description" content="نمونه کارهای شلف‌خاص: میز TV، کنسول، جاکفشی، کمد دیواری، کتابخانه و بیشتر">
+<link rel="icon" href="logo.jpg">
+<style>
+  :root { --bg:#f6efe3; --panel:#fffaf1; --ink:#3b2a1e; --brass:#b5794a; --hi:#8a5a2b; --muted:#8a7566; --line:rgba(181,121,74,.35); }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { background: var(--bg); }
+  body { margin:0; min-height:100vh; color:var(--ink); background: radial-gradient(120% 60% at 50% 0%, #fffaf0, var(--bg) 70%);
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif; line-height:1.8; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 14px 16px 40px; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .back { display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0 14px; border-radius:999px; text-decoration:none; font-weight:700; font-size:13.5px; color:var(--hi); background:rgba(255,255,255,.7); border:1px solid var(--line); }
+  .brand { display:flex; align-items:center; gap:8px; }
+  .brand img { width:44px; height:44px; border-radius:12px; object-fit:cover; }
+  .brand b { font-family: "Bodoni 72", Didot, "Playfair Display", Georgia, serif; font-size:20px; color:var(--hi); letter-spacing:.3px; }
+  h1 { margin:14px 0 2px; font-size:22px; font-weight:800; text-align:center; }
+  .sub { margin:0 0 12px; text-align:center; color:var(--muted); font-size:13.5px; }
+  .chips { position:sticky; top:0; z-index:5; display:flex; gap:8px; overflow-x:auto; padding:8px 16px; margin:0 -16px 12px; scrollbar-width:none;
+    background:linear-gradient(var(--bg) 70%, rgba(246,239,227,0)); }
+  .chips::-webkit-scrollbar { display:none; }
+  .chip { flex:none; min-height:40px; padding:0 16px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.75); color:var(--ink);
+    font:inherit; font-weight:700; font-size:14px; cursor:pointer; white-space:nowrap; }
+  .chip small { color:var(--muted); font-weight:600; margin-inline-start:4px; }
+  .chip[aria-pressed="true"] { color:#fff8ec; border-color:transparent; background:linear-gradient(135deg,#c48f55,#8a5a2b); box-shadow:0 4px 10px rgba(120,70,25,.3); }
+  .chip[aria-pressed="true"] small { color:#fff8ec; opacity:.85; }
+  .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  @media (min-width:640px) { .grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; } }
+  .tile { position:relative; display:block; padding:0; border:0; border-radius:16px; overflow:hidden; cursor:pointer; background:#eadcc4; aspect-ratio:4/5;
+    box-shadow:0 6px 14px rgba(120,80,40,.2); font:inherit; text-align:right; }
+  .tile img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease; }
+  .tile:hover img { transform:scale(1.04); }
+  .tile .cap { position:absolute; inset:auto 0 0 0; padding:26px 10px 8px; color:#fff; font-weight:700; font-size:13px; line-height:1.5;
+    background:linear-gradient(transparent, rgba(40,24,12,.75)); }
+  .tile .cap small { display:block; font-weight:500; opacity:.85; font-size:11.5px; }
+  .tile .multi { position:absolute; top:8px; inset-inline-start:8px; padding:1px 9px; border-radius:999px; font-size:12px; font-weight:800; color:#fff8ec; background:rgba(60,36,18,.65); }
+  .empty { text-align:center; padding:50px 10px; color:var(--muted); }
+  .empty b { display:block; font-size:17px; color:var(--hi); margin-bottom:4px; }
+  .cta { display:flex; align-items:center; justify-content:center; margin-top:22px; min-height:50px; border-radius:14px; text-decoration:none; font-weight:800; font-size:16px; color:#fff8ec;
+    background:linear-gradient(135deg,#c48f55,#8a5a2b); box-shadow:0 6px 14px rgba(120,70,25,.35); }
+  /* lightbox */
+  .lb { position:fixed; inset:0; z-index:50; display:none; flex-direction:column; background:rgba(25,15,8,.94); touch-action:pan-y; }
+  .lb.open { display:flex; }
+  .lb-bar { display:flex; align-items:center; justify-content:space-between; padding:10px 14px; color:#fff; }
+  .lb-bar button { min-width:44px; min-height:44px; border:0; border-radius:50%; background:rgba(255,255,255,.14); color:#fff; font-size:22px; cursor:pointer; }
+  .lb-stage { position:relative; flex:1; display:grid; place-items:center; min-height:0; padding:0 8px; }
+  .lb-stage img { max-width:100%; max-height:100%; object-fit:contain; border-radius:8px; user-select:none; -webkit-user-drag:none; }
+  .nav { position:absolute; top:50%; transform:translateY(-50%); width:46px; height:46px; border:0; border-radius:50%; background:rgba(255,255,255,.16); color:#fff; font-size:24px; cursor:pointer; }
+  .nav.prev { right:8px; } .nav.next { left:8px; }
+  .lb-cap { padding:10px 16px calc(14px + env(safe-area-inset-bottom)); text-align:center; color:#fff; }
+  .lb-cap b { display:block; font-size:15px; } .lb-cap small { opacity:.75; }
+  @media (prefers-reduced-motion: reduce) { .tile img { transition:none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <a class="back" href="index.html">‹ بازگشت به کارت</a>
+    <div class="brand"><img src="logo.jpg" alt="" width="44" height="44"><b lang="en">shelfkhas</b></div>
+  </div>
+  <h1>کاتالوگ کارها</h1>
+  <p class="sub">نمونه کارهای ساخته‌شده، دسته‌بندی‌شده</p>
+  <nav class="chips" id="chips" aria-label="دسته‌بندی"></nav>
+  <section class="grid" id="grid" aria-live="polite"></section>
+  <a class="cta" id="cta" href="tel:09128942988">برای سفارش تماس بگیرید</a>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="نمایش عکس">
+  <div class="lb-bar"><button id="lbClose" aria-label="بستن">✕</button><span id="lbCount"></span></div>
+  <div class="lb-stage">
+    <button class="nav prev" id="lbPrev" aria-label="بعدی">›</button>
+    <img id="lbImg" alt="">
+    <button class="nav next" id="lbNext" aria-label="قبلی">‹</button>
+  </div>
+  <div class="lb-cap"><b id="lbTitle"></b><small id="lbCat"></small></div>
+</div>
+
+<script>
+(function(){
+  var cats = [], works = [], active = 'all', flat = [], cur = 0;
+  var $ = function(id){ return document.getElementById(id); };
+  var grid = $('grid'), chips = $('chips');
+  var catName = function(id){ for (var i=0;i<cats.length;i++) if (cats[i].id===id) return cats[i].name; return ''; };
+
+  function shown(){ return active==='all' ? works : works.filter(function(w){ return w.cat===active; }); }
+
+  function renderChips(){
+    var used = {}; works.forEach(function(w){ used[w.cat] = (used[w.cat]||0)+1; });
+    var list = [{id:'all', name:'همه', n:works.length}].concat(cats.filter(function(c){ return used[c.id]; }).map(function(c){ return {id:c.id, name:c.name, n:used[c.id]}; }));
+    chips.innerHTML = '';
+    list.forEach(function(c){
+      var b = document.createElement('button'); b.className = 'chip'; b.type = 'button';
+      b.setAttribute('aria-pressed', String(c.id===active));
+      b.innerHTML = '<span></span><small></small>';
+      b.firstChild.textContent = c.name; b.lastChild.textContent = c.n;
+      b.onclick = function(){ active = c.id; try{ history.replaceState(null,'', c.id==='all' ? location.pathname : '#'+c.id); }catch(e){} render(); };
+      chips.appendChild(b);
+    });
+    chips.style.display = works.length ? '' : 'none';
+  }
+
+  function render(){
+    renderChips();
+    var list = shown(); flat = []; grid.innerHTML = '';
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><b>به‌زودی</b>نمونه کارها به‌زودی اضافه می‌شود.</div>'; return;
+    }
+    list.forEach(function(w){
+      var start = flat.length;
+      w.images.forEach(function(im){ flat.push({s:im.s, t:im.t||im.s, title:w.title, cat:w.cat}); });
+      var t = document.createElement('button'); t.type = 'button'; t.className = 'tile';
+      var img = document.createElement('img'); img.loading = 'lazy'; img.decoding = 'async'; img.alt = w.title || catName(w.cat); img.src = w.images[0].t || w.images[0].s;
+      t.appendChild(img);
+      if (w.images.length > 1) { var m = document.createElement('span'); m.className = 'multi'; m.textContent = w.images.length + ' عکس'; t.appendChild(m); }
+      var c = document.createElement('div'); c.className = 'cap'; c.innerHTML = '<span></span><small></small>';
+      c.firstChild.textContent = w.title || catName(w.cat); c.lastChild.textContent = w.title ? catName(w.cat) : '';
+      t.appendChild(c);
+      t.onclick = function(){ open(start); };
+      grid.appendChild(t);
+    });
+  }
+
+  var lb = $('lb'), lbImg = $('lbImg');
+  function show(i){
+    if (!flat.length) return; cur = (i + flat.length) % flat.length; var f = flat[cur];
+    lbImg.src = f.s; lbImg.alt = f.title || ''; $('lbTitle').textContent = f.title || catName(f.cat);
+    $('lbCat').textContent = f.title ? catName(f.cat) : ''; $('lbCount').textContent = (cur+1) + ' / ' + flat.length;
+    var n = flat[(cur+1)%flat.length]; if (n) (new Image()).src = n.s;
+  }
+  function open(i){ lb.classList.add('open'); document.body.style.overflow = 'hidden'; show(i); }
+  function close(){ lb.classList.remove('open'); document.body.style.overflow = ''; lbImg.removeAttribute('src'); }
+  $('lbClose').onclick = close;
+  $('lbPrev').onclick = function(){ show(cur+1); };   // RTL: right arrow = next
+  $('lbNext').onclick = function(){ show(cur-1); };
+  lb.addEventListener('click', function(e){ if (e.target===lb || e.target.classList.contains('lb-stage')) close(); });
+  document.addEventListener('keydown', function(e){
+    if (!lb.classList.contains('open')) return;
+    if (e.key==='Escape') close(); else if (e.key==='ArrowLeft') show(cur-1); else if (e.key==='ArrowRight') show(cur+1);
+  });
+  var sx = null;
+  lb.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', function(e){
+    if (sx===null) return; var dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 50) show(dx>0 ? cur+1 : cur-1);   // swipe right -> next (RTL)
+  }, {passive:true});
+
+  function init(d){
+    cats = d.categories || []; works = (d.works || []).filter(function(w){ return w.images && w.images.length; });
+    var h = decodeURIComponent((location.hash||'').slice(1));
+    if (h && cats.some(function(c){ return c.id===h; })) active = h;
+    render();
+  }
+  fetch('catalog.json?v=' + Date.now()).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(init)
+    .catch(function(){ grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><b>بارگذاری نشد</b>صفحه را از لینک اصلی سایت باز کنید.</div>'; });
+})();
+</script>
+</body>
+</html>
