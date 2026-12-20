@@ -4,46 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>افزودن کار به کاتالوگ</title>
+<title>مدیریت کاتالوگ</title>
 <style>
-  :root { --bg:#f6efe3; --panel:#fffaf1; --ink:#3b2a1e; --brass:#b5794a; --hi:#8a5a2b; --muted:#8a7566; --line:rgba(181,121,74,.4); }
+  :root { --bg:#f6efe3; --panel:#fffaf1; --ink:#3b2a1e; --brass:#b5794a; --hi:#8a5a2b; --muted:#8a7566; --line:rgba(181,121,74,.4); --red:#a33; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); line-height:1.8; font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif; }
-  .wrap { max-width:760px; margin:0 auto; padding:16px 16px 60px; }
+  .wrap { max-width:760px; margin:0 auto; padding:16px 16px 70px; }
   h1 { font-size:21px; margin:6px 0 2px; } h2 { font-size:16px; margin:0 0 8px; color:var(--hi); }
   .sub { margin:0 0 14px; color:var(--muted); font-size:13.5px; }
   .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px; margin-bottom:12px; box-shadow:0 4px 10px rgba(120,80,40,.1); }
   label { display:block; font-weight:700; font-size:13.5px; margin:8px 0 3px; }
   input[type=text], select { width:100%; min-height:44px; padding:0 12px; border-radius:11px; border:1px solid var(--line); background:#fff; color:var(--ink); font:inherit; }
-  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 18px; border-radius:12px; border:0; cursor:pointer; font:inherit; font-weight:800; color:#fff8ec; text-decoration:none;
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 16px; border-radius:12px; border:0; cursor:pointer; font:inherit; font-weight:800; color:#fff8ec; text-decoration:none;
     background:linear-gradient(135deg,#c48f55,#8a5a2b); box-shadow:0 4px 10px rgba(120,70,25,.3); }
   .btn.ghost { color:var(--hi); background:#fff; border:1px solid var(--line); box-shadow:none; }
+  .btn.danger { color:var(--red); background:#fff; border:1px solid rgba(170,50,50,.4); box-shadow:none; }
+  .btn.sm { min-height:38px; padding:0 12px; font-size:13.5px; }
   .btn[disabled] { opacity:.5; cursor:not-allowed; }
   .row { display:flex; gap:8px; flex-wrap:wrap; align-items:end; }
   .row > * { flex:1 1 150px; }
   .item { display:grid; grid-template-columns:84px 1fr; gap:10px; padding:10px; border:1px solid var(--line); border-radius:13px; background:#fff; margin-top:8px; position:relative; }
   .item img { width:84px; height:84px; object-fit:cover; border-radius:10px; }
-  .item .x { position:absolute; top:6px; inset-inline-start:6px; width:30px; height:30px; border-radius:50%; border:0; background:rgba(40,24,12,.65); color:#fff; cursor:pointer; }
+  .x { position:absolute; top:6px; inset-inline-start:6px; width:30px; height:30px; border-radius:50%; border:0; background:rgba(40,24,12,.65); color:#fff; cursor:pointer; }
   .item .f { display:grid; gap:6px; }
   .note { font-size:13px; color:var(--muted); }
   .ok { color:#2f6b3a; font-weight:700; }
+  .warn { color:var(--red); font-weight:700; }
   .steps { margin:8px 0 0; padding-inline-start:20px; font-size:14px; }
   .steps li { margin-bottom:4px; }
   progress { width:100%; height:14px; }
   .dl { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
   code { background:#f1e6d2; padding:1px 6px; border-radius:6px; direction:ltr; unicode-bidi:embed; }
+  details.card > summary { cursor:pointer; font-weight:800; color:var(--hi); font-size:16px; min-height:30px; }
+  .work { border:1px solid var(--line); border-radius:13px; background:#fff; padding:10px; margin-top:10px; }
+  .work.gone { opacity:.45; }
+  .thumbs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+  .th { position:relative; width:72px; height:72px; }
+  .th img { width:72px; height:72px; object-fit:cover; border-radius:9px; display:block; background:#eadcc4; }
+  .th .x { width:26px; height:26px; top:3px; inset-inline-start:3px; font-size:12px; }
+  .th.new img { outline:2px solid var(--brass); }
+  .acts { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .addimg { position:relative; overflow:hidden; }
+  .addimg input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; }
+  .bar { position:sticky; bottom:0; margin:0 -16px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:linear-gradient(rgba(246,239,227,0), var(--bg) 35%); }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>افزودن کار به کاتالوگ</h1>
-  <p class="sub">عکس‌ها فقط روی دستگاه خودتان پردازش می‌شوند و جایی ارسال نمی‌شوند.</p>
+  <h1>مدیریت کاتالوگ</h1>
+  <p class="sub">افزودن کار جدید، ویرایش، افزودن عکس به کار قبلی و حذف. عکس‌ها فقط روی دستگاه خودتان پردازش می‌شوند.</p>
 
   <div class="card">
-    <h2>۱. فهرست فعلی کاتالوگ</h2>
+    <h2>۱. فهرست فعلی</h2>
     <div id="status" class="note">در حال خواندن…</div>
     <div id="manual" hidden>
-      <p class="note">فهرست از سایت خوانده نشد. فایل <code>catalog.json</code> فعلی را انتخاب کنید (یا اگر کاتالوگ جدید است، رد شوید):</p>
+      <p class="note warn">فهرست از سایت خوانده نشد. فایل <code>catalog.json</code> فعلی را انتخاب کنید (اگر کاتالوگ تازه است، رد شوید):</p>
       <input type="file" id="catFile" accept=".json,application/json">
     </div>
     <h2 style="margin-top:12px">دسته جدید (اختیاری)</h2>
@@ -51,19 +66,29 @@
   </div>
 
   <div class="card">
-    <h2>۲. انتخاب عکس‌ها</h2>
+    <h2>۲. افزودن کار جدید</h2>
     <input type="file" id="pick" accept="image/*" multiple>
     <div class="row" style="margin-top:8px">
       <div><label for="allCat">دسته برای همه عکس‌ها</label><select id="allCat"></select></div>
       <div><label><input type="checkbox" id="oneWork"> همهٔ عکس‌ها یک کار هستند</label><input type="text" id="oneTitle" placeholder="اسم کار (در حالت یک کار)" hidden></div>
     </div>
-    <label style="margin-top:12px"><input type="checkbox" id="flat"> حالت گوشی (بدون پوشه)</label>
-    <p class="note" style="margin:0">اگر عکس‌ها را از گوشی در گیت‌هاب آپلود می‌کنید، این گزینه را روشن بگذارید. در گوشی آپلود پوشه ممکن نیست.</p>
     <div id="items"></div>
   </div>
 
+  <details class="card" id="mng">
+    <summary>۳. مدیریت کارهای قبلی <span class="note" id="mCount"></span></summary>
+    <p class="note" style="margin:6px 0 0">تغییرات تا زمانی که «ساخت فایل‌ها» را نزده‌اید و فایل را آپلود نکرده‌اید روی سایت اعمال نمی‌شود. اگر همهٔ عکس‌های یک کار حذف شود، خود کار هم حذف می‌شود.</p>
+    <div class="row" style="margin-top:8px">
+      <div><label for="mFilter">نمایش دسته</label><select id="mFilter"></select></div>
+    </div>
+    <div id="works"></div>
+  </details>
+
   <div class="card">
-    <h2>۳. ساخت فایل‌ها</h2>
+    <h2>۴. ساخت فایل‌ها</h2>
+    <label><input type="checkbox" id="flat"> حالت گوشی (بدون پوشه)</label>
+    <p class="note" style="margin:0 0 8px">اگر عکس‌ها را از گوشی در گیت‌هاب آپلود می‌کنید، روشن بگذارید. در گوشی آپلود پوشه ممکن نیست.</p>
+    <div id="summary" class="note"></div>
     <button class="btn" id="build" type="button" disabled>ساخت فایل‌ها</button>
     <progress id="prog" value="0" max="1" hidden></progress>
     <div id="out"></div>
@@ -73,63 +98,110 @@
 <script>
 (function(){
   var $ = function(i){ return document.getElementById(i); };
-  var catalog = {categories:[], works:[]}, items = [];
-  var MAXF = 90;
-
-  function fillSelects(){
-    var html = catalog.categories.map(function(c){ return '<option value="'+c.id+'">'+esc(c.name)+'</option>'; }).join('');
-    $('allCat').innerHTML = html;
-    document.querySelectorAll('.icat').forEach(function(s){ var v = s.value; s.innerHTML = html; s.value = v || catalog.categories[0].id; });
-  }
+  var catalog = {categories:[], works:[]}, items = [], dirty = false, MAXF = 90;
+  var DEFAULT_CATS = [{id:'tvwall',name:'میز TV و TV Wall'},{id:'console',name:'کنسول'},{id:'shoe',name:'جاکفشی'},{id:'vanity',name:'میز آرایش'},{id:'sink',name:'روشوفاژی'},{id:'wardrobe',name:'کمد دیواری'},{id:'shelf',name:'کتابخانه و شلف'},{id:'coffeebar',name:'کافی بار'}];
   function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function catOpts(sel, all){ return (all?'<option value="">همه دسته‌ها</option>':'') + catalog.categories.map(function(c){ return '<option value="'+esc(c.id)+'"'+(c.id===sel?' selected':'')+'>'+esc(c.name)+'</option>'; }).join(''); }
+  function catName(id){ for (var i=0;i<catalog.categories.length;i++) if (catalog.categories[i].id===id) return catalog.categories[i].name; return id; }
+
   function setCatalog(d){
-    catalog = {categories: d.categories || [], works: d.works || []};
+    catalog = {categories: (d.categories && d.categories.length) ? d.categories : DEFAULT_CATS.slice(), works: d.works || []};
+    catalog.works.forEach(function(w){ w.pending = []; w.del = false; });
     $('status').innerHTML = '<span class="ok">فهرست خوانده شد:</span> ' + catalog.works.length + ' کار در ' + catalog.categories.length + ' دسته.';
-    $('manual').hidden = true; fillSelects(); refresh();
+    $('manual').hidden = true; refreshAll();
   }
   fetch('catalog.json?v=' + Date.now()).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(setCatalog)
-    .catch(function(){ $('status').textContent = 'خوانده نشد.'; $('manual').hidden = false;
-      catalog.categories = [{id:'tvwall',name:'میز TV و TV Wall'},{id:'console',name:'کنسول'},{id:'shoe',name:'جاکفشی'},{id:'vanity',name:'میز آرایش'},{id:'sink',name:'روشوفاژی'},{id:'wardrobe',name:'کمد دیواری'},{id:'shelf',name:'کتابخانه و شلف'},{id:'coffeebar',name:'کافی بار'}];
-      fillSelects(); });
+    .catch(function(){ $('status').innerHTML = '<span class="warn">خوانده نشد.</span>'; $('manual').hidden = false; catalog.categories = DEFAULT_CATS.slice(); refreshAll(); });
   $('catFile').onchange = function(e){ var f = e.target.files[0]; if(!f) return;
     f.text().then(function(t){ try { setCatalog(JSON.parse(t)); } catch(x){ alert('فایل معتبر نیست'); } }); };
 
   $('addCat').onclick = function(){
     var n = $('newCat').value.trim(); if (!n) return;
-    catalog.categories.push({id:'c'+Date.now().toString(36), name:n}); $('newCat').value = ''; fillSelects();
+    catalog.categories.push({id:'c'+Date.now().toString(36), name:n}); $('newCat').value = ''; dirty = true; refreshAll();
     $('allCat').value = catalog.categories[catalog.categories.length-1].id;
   };
 
-  $('flat').checked = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  function refreshAll(){ var v = $('allCat').value, f = $('mFilter').value;
+    $('allCat').innerHTML = catOpts(v); $('mFilter').innerHTML = catOpts(f, true); drawItems(); drawWorks(); summary(); }
+
+  /* ---------- new works ---------- */
   $('pick').onchange = function(e){
     Array.prototype.forEach.call(e.target.files, function(f){ items.push({file:f, url:URL.createObjectURL(f), title:'', cat:$('allCat').value}); });
-    e.target.value = ''; draw();
+    e.target.value = ''; drawItems(); summary();
   };
-  $('allCat').onchange = function(){ items.forEach(function(it){ it.cat = $('allCat').value; }); draw(); };
-  $('oneWork').onchange = function(){ $('oneTitle').hidden = !this.checked; draw(); };
-
-  function draw(){
-    var box = $('items'); box.innerHTML = '';
-    var one = $('oneWork').checked;
+  $('allCat').onchange = function(){ items.forEach(function(it){ it.cat = $('allCat').value; }); drawItems(); };
+  $('oneWork').onchange = function(){ $('oneTitle').hidden = !this.checked; drawItems(); };
+  function drawItems(){
+    var box = $('items'); box.innerHTML = ''; var one = $('oneWork').checked;
     items.forEach(function(it, i){
       var d = document.createElement('div'); d.className = 'item';
       d.innerHTML = '<img alt=""><button class="x" type="button" aria-label="حذف">✕</button><div class="f"></div>';
       d.querySelector('img').src = it.url;
-      d.querySelector('.x').onclick = function(){ URL.revokeObjectURL(it.url); items.splice(i,1); draw(); };
+      d.querySelector('.x').onclick = function(){ URL.revokeObjectURL(it.url); items.splice(i,1); drawItems(); summary(); };
       var f = d.querySelector('.f');
       if (!one) {
         var t = document.createElement('input'); t.type = 'text'; t.placeholder = 'اسم کار (اختیاری)'; t.value = it.title; t.oninput = function(){ it.title = t.value; };
-        f.appendChild(t);
-        var s = document.createElement('select'); s.className = 'icat';
-        s.innerHTML = catalog.categories.map(function(c){ return '<option value="'+c.id+'">'+esc(c.name)+'</option>'; }).join('');
-        s.value = it.cat; s.onchange = function(){ it.cat = s.value; }; f.appendChild(s);
+        var s = document.createElement('select'); s.innerHTML = catOpts(it.cat); s.onchange = function(){ it.cat = s.value; };
+        f.appendChild(t); f.appendChild(s);
       } else { f.innerHTML = '<span class="note">عکس '+(i+1)+' از '+items.length+'</span>'; }
       box.appendChild(d);
     });
-    refresh();
   }
-  function refresh(){ $('build').disabled = !items.length; }
 
+  /* ---------- manage existing ---------- */
+  $('mFilter').onchange = drawWorks;
+  function drawWorks(){
+    var box = $('works'); box.innerHTML = ''; var flt = $('mFilter').value;
+    $('mCount').textContent = '(' + catalog.works.length + ' کار)';
+    var shown = 0;
+    catalog.works.forEach(function(w){
+      if (flt && w.cat !== flt) return; shown++;
+      var el = document.createElement('div'); el.className = 'work' + (w.del ? ' gone' : '');
+      var th = document.createElement('div'); th.className = 'thumbs';
+      w.images.forEach(function(im, k){
+        var c = document.createElement('div'); c.className = 'th'; c.innerHTML = '<img alt="" loading="lazy"><button class="x" type="button" aria-label="حذف عکس">✕</button>';
+        c.querySelector('img').src = im.t || im.s;
+        c.querySelector('.x').onclick = function(){ if (confirm('این عکس از کار حذف شود؟')) { w.images.splice(k,1); dirty = true; drawWorks(); summary(); } };
+        th.appendChild(c);
+      });
+      w.pending.forEach(function(p, k){
+        var c = document.createElement('div'); c.className = 'th new'; c.innerHTML = '<img alt=""><button class="x" type="button" aria-label="لغو">✕</button>';
+        c.querySelector('img').src = p.url; c.querySelector('.x').onclick = function(){ w.pending.splice(k,1); drawWorks(); summary(); };
+        th.appendChild(c);
+      });
+      el.appendChild(th);
+      var t = document.createElement('input'); t.type = 'text'; t.placeholder = 'اسم کار'; t.value = w.title || ''; t.disabled = w.del;
+      t.oninput = function(){ w.title = t.value; dirty = true; summary(); };
+      var s = document.createElement('select'); s.innerHTML = catOpts(w.cat); s.disabled = w.del; s.style.marginTop = '6px';
+      s.onchange = function(){ w.cat = s.value; dirty = true; summary(); };
+      el.appendChild(t); el.appendChild(s);
+      var a = document.createElement('div'); a.className = 'acts';
+      var add = document.createElement('label'); add.className = 'btn ghost sm addimg'; add.style.margin = '0';
+      add.innerHTML = '＋ افزودن عکس<input type="file" accept="image/*" multiple>';
+      add.querySelector('input').onchange = function(e){
+        Array.prototype.forEach.call(e.target.files, function(f){ w.pending.push({file:f, url:URL.createObjectURL(f)}); });
+        drawWorks(); summary();
+      };
+      var del = document.createElement('button'); del.type = 'button'; del.className = 'btn danger sm'; del.textContent = w.del ? 'بازگردانی' : 'حذف کار';
+      del.onclick = function(){ if (w.del) { w.del = false; } else if (confirm('کل این کار از کاتالوگ حذف شود؟')) { w.del = true; } else return; dirty = true; drawWorks(); summary(); };
+      a.appendChild(add); a.appendChild(del); el.appendChild(a); box.appendChild(el);
+    });
+    if (!shown) box.innerHTML = '<p class="note">کاری برای نمایش نیست.</p>';
+  }
+
+  function summary(){
+    var pend = 0, del = 0; catalog.works.forEach(function(w){ pend += w.pending.length; if (w.del) del++; });
+    var bits = [];
+    if (items.length) bits.push(items.length + ' عکس جدید برای کار جدید');
+    if (pend) bits.push(pend + ' عکس اضافه به کارهای قبلی');
+    if (del) bits.push(del + ' کار حذف می‌شود');
+    if (dirty && !bits.length) bits.push('ویرایش‌ها ذخیره‌نشده است');
+    $('summary').innerHTML = bits.length ? '<b>تغییرات:</b> ' + bits.join('، ') : 'هنوز تغییری نداده‌اید.';
+    $('build').disabled = !(items.length || pend || dirty);
+  }
+  $('flat').checked = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+
+  /* ---------- image processing ---------- */
   function loadBitmap(file){
     if (window.createImageBitmap) return createImageBitmap(file, {imageOrientation:'from-image'}).catch(function(){ return viaImg(file); });
     return viaImg(file);
@@ -141,12 +213,10 @@
     var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(bm, 0, 0, c.width, c.height);
     return new Promise(function(r){ c.toBlob(function(b){ b.arrayBuffer().then(function(ab){ r(new Uint8Array(ab)); }); }, 'image/jpeg', q); });
   }
-
-  // tiny store-only ZIP writer
   var T = (function(){ var t = new Uint32Array(256); for (var n=0;n<256;n++){ var c=n; for (var k=0;k<8;k++) c = c&1 ? 0xEDB88320^(c>>>1) : c>>>1; t[n]=c>>>0; } return t; })();
   function crc(u){ var c = 0xFFFFFFFF; for (var i=0;i<u.length;i++) c = T[(c^u[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
   function zip(files){
-    var enc = new TextEncoder(), parts = [], cd = [], off = 0;
+    var enc = new TextEncoder(), parts = [], cd = [], off = 0, cdSize = 0;
     files.forEach(function(f){
       var name = enc.encode(f.name), cr = crc(f.data), sz = f.data.length;
       var h = new DataView(new ArrayBuffer(30)); h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true);
@@ -154,55 +224,56 @@
       parts.push(h.buffer, name, f.data);
       var d = new DataView(new ArrayBuffer(46)); d.setUint32(0,0x02014b50,true); d.setUint16(4,20,true); d.setUint16(6,20,true); d.setUint16(8,0x0800,true); d.setUint16(10,0,true);
       d.setUint16(12,0,true); d.setUint16(14,0x21,true); d.setUint32(16,cr,true); d.setUint32(20,sz,true); d.setUint32(24,sz,true); d.setUint16(28,name.length,true); d.setUint32(42,off,true);
-      cd.push(d.buffer, name); off += 30 + name.length + sz;
+      cd.push(d.buffer, name); cdSize += 46 + name.length; off += 30 + name.length + sz;
     });
-    var cdSize = 0; cd.forEach(function(p){ cdSize += p.byteLength !== undefined ? p.byteLength : p.length; });
     var e = new DataView(new ArrayBuffer(22)); e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,cdSize,true); e.setUint32(16,off,true);
     return new Blob(parts.concat(cd, [e.buffer]), {type:'application/zip'});
   }
 
+  /* ---------- build ---------- */
   $('build').onclick = function(){
     var btn = $('build'); btn.disabled = true;
-    var prog = $('prog'); prog.hidden = false; prog.max = items.length; prog.value = 0; $('out').innerHTML = '';
-    var stamp = Date.now().toString(36), files = [], works = [], one = $('oneWork').checked, flat = $('flat').checked;
+    var flat = $('flat').checked, one = $('oneWork').checked, stamp = Date.now().toString(36);
+    var tasks = [], counter = 0;
+    function pathFor(cat){ counter++; var b = flat ? (cat + '-' + stamp + '-' + counter) : ('images/' + cat + '/' + stamp + '-' + counter); return b; }
     var oneObj = one ? {id:'w'+stamp, title:$('oneTitle').value.trim(), cat:$('allCat').value, images:[]} : null;
-    var chain = Promise.resolve();
-    items.forEach(function(it, i){
-      chain = chain.then(function(){ return loadBitmap(it.file); }).then(function(bm){
-        return Promise.all([toJpeg(bm, 1600, 0.82), toJpeg(bm, 640, 0.78)]);
-      }).then(function(r){
-        var cat = one ? oneObj.cat : it.cat, base = flat ? (cat + '-' + stamp + '-' + (i+1)) : ('images/' + cat + '/' + stamp + '-' + (i+1));
-        files.push({name: base + '.jpg', data: r[0]}, {name: base + '-t.jpg', data: r[1]});
-        var im = {s: base + '.jpg', t: base + '-t.jpg'};
-        if (one) oneObj.images.push(im); else works.push({id:'w'+stamp+'-'+(i+1), title:it.title.trim(), cat:cat, images:[im]});
-        prog.value = i+1;
-      });
+    var newWorks = [];
+    items.forEach(function(it){
+      var cat = one ? oneObj.cat : it.cat;
+      tasks.push({file:it.file, cat:cat, done:function(im){
+        if (one) oneObj.images.push(im); else newWorks.push({id:'w'+stamp+'-'+counter+Math.random().toString(36).slice(2,5), title:it.title.trim(), cat:cat, images:[im]});
+      }});
+    });
+    catalog.works.forEach(function(w){ if (w.del) return; w.pending.forEach(function(p){ tasks.push({file:p.file, cat:w.cat, done:function(im){ w.images.push(im); }}); }); });
+    var prog = $('prog'); prog.hidden = false; prog.max = Math.max(1,tasks.length); prog.value = 0; $('out').innerHTML = '';
+    var files = [], chain = Promise.resolve();
+    tasks.forEach(function(t, i){
+      chain = chain.then(function(){ return loadBitmap(t.file); }).then(function(bm){ return Promise.all([toJpeg(bm,1600,0.82), toJpeg(bm,640,0.78)]); })
+        .then(function(r){ var base = pathFor(t.cat); files.push({name:base+'.jpg', data:r[0]}, {name:base+'-t.jpg', data:r[1]}); t.done({s:base+'.jpg', t:base+'-t.jpg'}); prog.value = i+1; });
     });
     chain.then(function(){
-      if (one) works = [oneObj];
-      var out = {categories: catalog.categories, works: works.concat(catalog.works)};
+      if (one && oneObj.images.length) newWorks = [oneObj];
+      var kept = catalog.works.filter(function(w){ return !w.del && w.images.length; });
+      var removed = catalog.works.length - kept.length;
+      var clean = kept.map(function(w){ return {id:w.id, title:(w.title||'').trim(), cat:w.cat, images:w.images}; });
+      var out = {categories: catalog.categories, works: newWorks.concat(clean)};
       var json = new Blob([JSON.stringify(out, null, 2)], {type:'application/json'});
       var parts = [], cur = [];
-      files.forEach(function(f, k){ cur.push(f); if (cur.length >= MAXF) { parts.push(cur); cur = []; } });
+      files.forEach(function(f){ cur.push(f); if (cur.length >= MAXF) { parts.push(cur); cur = []; } });
       if (cur.length) parts.push(cur);
-      var o = $('out'); o.innerHTML = '<p class="ok">آماده شد: ' + works.length + ' کار جدید، ' + files.length + ' فایل عکس.</p><div class="dl"></div>';
+      var o = $('out'); o.innerHTML = '<p class="ok">آماده شد: ' + newWorks.length + ' کار جدید، ' + (files.length/2) + ' عکس جدید' + (removed ? '، ' + removed + ' کار حذف‌شده' : '') + '.</p><div class="dl"></div>';
       var dl = o.querySelector('.dl');
       function link(blob, name, text, ghost){ var a = document.createElement('a'); a.className = 'btn' + (ghost?' ghost':''); a.href = URL.createObjectURL(blob); a.download = name; a.textContent = text; dl.appendChild(a); }
       link(json, 'catalog.json', 'دانلود catalog.json');
       parts.forEach(function(p, n){ link(zip(p), 'images-part' + (n+1) + '.zip', 'دانلود عکس‌ها' + (parts.length>1 ? ' (بخش '+(n+1)+' از '+parts.length+')' : ''), true); });
-      if (flat) {
-        o.insertAdjacentHTML('beforeend', '<ol class="steps"><li>فایل ZIP را باز کنید. عکس‌ها بدون پوشه بیرون می‌آیند.</li>'
-          + '<li>در گیت‌هاب: Add file ← Upload files ← Choose your files، و <b>همهٔ عکس‌های بازشده</b> را یکجا انتخاب کنید (حداکثر ۱۰۰ فایل در هر بار)' + (parts.length>1 ? '؛ هر بخش را جداگانه آپلود و Commit کنید' : '') + '.</li>'
-          + '<li>بعد از Commit، فایل <code>catalog.json</code> را آپلود کنید (جایگزین قبلی می‌شود) و Commit changes بزنید.</li>'
-          + '<li>یکی دو دقیقه بعد کاتالوگ را رفرش کنید.</li></ol>');
-      } else {
-        o.insertAdjacentHTML('beforeend', '<ol class="steps"><li>فایل(های) ZIP را باز (Extract) کنید تا پوشهٔ <code>images</code> بیرون بیاید' + (parts.length>1 ? ' (هر بخش را جداگانه، و پوشه‌ها را ادغام کنید)' : '') + '.</li>'
-          + '<li>در گیت‌هاب: Add file ← Upload files. پوشهٔ <code>images</code> را بکشید و رها کنید' + (parts.length>1 ? ' (هر بخش یک بار آپلود و Commit)' : '') + '.</li>'
-          + '<li>همین‌طور فایل <code>catalog.json</code> را آپلود کنید (جایگزین فایل قبلی می‌شود) و Commit changes بزنید.</li>'
-          + '<li>بعد از یکی دو دقیقه صفحه کاتالوگ را با Ctrl+Shift+R تازه کنید.</li></ol>');
-      }
+      var st = '';
+      if (parts.length) st += flat
+        ? '<li>فایل ZIP را باز کنید (عکس‌ها بدون پوشه بیرون می‌آیند). در گیت‌هاب: Add file ← Upload files ← Choose your files و <b>همهٔ عکس‌های بازشده</b> را یکجا انتخاب و Commit کنید' + (parts.length>1 ? ' (هر بخش جداگانه)' : '') + '.</li>'
+        : '<li>ZIP را باز (Extract) کنید تا پوشهٔ <code>images</code> بیرون بیاید. در گیت‌هاب: Add file ← Upload files، پوشه را بکشید و Commit کنید' + (parts.length>1 ? ' (هر بخش جداگانه)' : '') + '.</li>';
+      st += '<li><b>آخر از همه</b> فایل <code>catalog.json</code> را آپلود کنید (جایگزین قبلی می‌شود) و Commit changes بزنید.</li><li>یکی دو دقیقه بعد کاتالوگ را رفرش کنید. این صفحه را هم رفرش کنید تا فهرست تازه خوانده شود.</li>';
+      o.insertAdjacentHTML('beforeend', '<ol class="steps">' + st + '</ol>' + (removed ? '<p class="note">عکس‌های کارهای حذف‌شده فقط از کاتالوگ برداشته می‌شوند و فایلشان در گیت‌هاب می‌ماند؛ اگر خواستید جا آزاد شود، خودتان از گیت‌هاب پاکشان کنید.</p>' : ''));
       btn.disabled = false; prog.hidden = true;
-    }).catch(function(err){ $('out').innerHTML = '<p style="color:#a33">خطا در پردازش یکی از عکس‌ها. فرمت عکس را بررسی کنید (JPG/PNG).</p>'; btn.disabled = false; });
+    }).catch(function(){ $('out').innerHTML = '<p class="warn">خطا در پردازش یکی از عکس‌ها. فرمت عکس را بررسی کنید (JPG/PNG).</p>'; btn.disabled = false; });
   };
 })();
 </script>
