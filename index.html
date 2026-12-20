@@ -523,6 +523,115 @@ setTimeout(function () { if (!window.__motionOK) document.documentElement.classL
     .inst-badge { animation: instPulse 2.4s ease-in-out infinite; }
     @keyframes instPulse { 0%,100% { box-shadow: 0 2px 6px rgba(120,70,25,.4), 0 0 0 0 rgba(196,143,85,.55); } 50% { box-shadow: 0 2px 6px rgba(120,70,25,.4), 0 0 0 8px rgba(196,143,85,0); } }
   }
+
+  .cat-go { display:flex; align-items:center; gap:12px; margin:12px 0; min-height:60px; padding:10px 14px; border-radius:16px; text-decoration:none; color:var(--ink);
+    background:var(--panel); border:1px solid rgba(181,121,74,.5); box-shadow:0 4px 10px rgba(120,80,40,.15); }
+  .cat-go > svg { flex:none; width:28px; height:28px; fill:none; stroke:#8a5a2b; stroke-width:1.8; stroke-linejoin:round; }
+  .cat-go > svg rect { fill:rgba(196,143,85,.3); }
+  .cat-go .st { flex:1; display:grid; line-height:1.5; }
+  .cat-go .st b { font-size:15.5px; color:var(--ink); } .cat-go .st small { font-size:12.5px; color:var(--muted); }
+  .cat-go .chev { flex:none; width:9px; height:9px; border-left:2px solid #8a5a2b; border-bottom:2px solid #8a5a2b; transform:rotate(45deg); margin-inline-end:4px; }
+  /* ===== Visual instalment tutorial ===== */
+  .inst-flow { list-style: none; margin: 14px 0 6px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .inst-flow li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; }
+  .inst-flow .ic {
+    position: relative; width: 62px; height: 62px; border-radius: 18px; display: grid; place-items: center;
+    background: rgba(255,255,255,.78); border: 1px solid rgba(181,121,74,.5); box-shadow: 0 4px 10px rgba(120,80,40,.2);
+  }
+  .inst-flow .ic svg { width: 36px; height: 36px; fill: none; stroke: #8a5a2b; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .inst-flow .ic svg .fl { fill: rgba(196,143,85,.35); }
+  .inst-flow .num {
+    position: absolute; top: -7px; inset-inline-start: -7px; width: 22px; height: 22px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 800; font-size: 12px; color: #fff8ec; line-height: 1;
+    background: linear-gradient(135deg, #c48f55, #8a5a2b); box-shadow: 0 2px 4px rgba(120,70,25,.4);
+  }
+  .inst-flow b { font-size: 12px; font-weight: 700; line-height: 1.5; color: var(--ink); }
+  .inst-flow li:not(:last-child)::after {
+    content: ""; position: absolute; top: 24px; inset-inline-end: -8px; width: 8px; height: 8px;
+    border-left: 2px solid #b5794a; border-bottom: 2px solid #b5794a; transform: rotate(45deg);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .inst-flow .ic { animation: flowStep 6s ease-in-out infinite; }
+    .inst-flow li:nth-child(2) .ic { animation-delay: 1.5s; }
+    .inst-flow li:nth-child(3) .ic { animation-delay: 3s; }
+    .inst-flow li:nth-child(4) .ic { animation-delay: 4.5s; }
+    @keyframes flowStep {
+      0%, 22%, 100% { transform: none; box-shadow: 0 4px 10px rgba(120,80,40,.2); }
+      8% { transform: translateY(-4px) scale(1.07); box-shadow: 0 10px 18px rgba(120,80,40,.38); background: #fff; }
+    }
+  }
+
+  .inst-flow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 360px) {
+    .inst-flow { gap: 4px; }
+    .inst-flow .ic { width: 52px; height: 52px; border-radius: 15px; }
+    .inst-flow .ic svg { width: 30px; height: 30px; }
+    .inst-flow .num { width: 20px; height: 20px; font-size: 11px; top: -6px; inset-inline-start: -6px; }
+    .inst-flow b { font-size: 11px; }
+    .inst-flow li:not(:last-child)::after { top: 20px; inset-inline-end: -6px; }
+  }
+
+  /* ===== Motion-graphic tutorial ===== */
+  .inst-motion { margin: 14px 0 2px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(181,121,74,.45);
+    background: radial-gradient(90% 90% at 50% 0%, #fffaf0, #f1dcb2); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 6px 14px rgba(120,80,40,.18); }
+  .inst-motion svg { display: block; width: 100%; height: auto; }
+  .inst-motion text { font-family: inherit; text-anchor: middle; }
+  .mg-caps { position: relative; height: 34px; border-top: 1px solid rgba(181,121,74,.25); background: rgba(255,255,255,.55); }
+  .mg-caps span { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 10px; text-align: center; font-weight: 800; font-size: 13.5px; color: #8a5a2b; opacity: 0; }
+  .mg-caps span:first-child { opacity: 1; }
+  .sc { opacity: 0; } .sc.s1 { opacity: 1; }
+  .fb { transform-box: fill-box; transform-origin: center; }
+  @media (prefers-reduced-motion: reduce) { .inst-motion { display: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .sc, .mg-caps span, .mg-anim { animation-duration: 16s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; animation-fill-mode: both; }
+    .sc, .mg-caps span { animation-name: mgFade; }
+    .s2, .c2 { animation-delay: 4s; } .s3, .c3 { animation-delay: 8s; } .s4, .c4 { animation-delay: 12s; }
+    @keyframes mgFade { 0% { opacity: 0; } 2% { opacity: 1; } 23% { opacity: 1; } 25%, 100% { opacity: 0; } }
+    .tap { animation-name: mgTap; opacity: 0; }
+    @keyframes mgTap { 0%, 7% { opacity: 0; transform: scale(.3); } 10% { opacity: .9; transform: scale(1); } 15%, 100% { opacity: 0; transform: scale(1.8); } }
+    .s1 .tap { animation-delay: 0s; } .s2 .tap { animation-delay: 4s; }
+    .fly { animation-name: mgFly; }
+    @keyframes mgFly { 0%, 11% { transform: translate(0,0) scale(1); opacity: 1; } 18% { transform: translate(40px,-34px) scale(.4); opacity: 1; } 19%, 100% { opacity: 0; transform: translate(40px,-34px) scale(.4); } }
+    .badge { animation-name: mgBadge; }
+    @keyframes mgBadge { 0%, 17% { transform: scale(0); } 20% { transform: scale(1.4); } 23%, 100% { transform: scale(1); } }
+    .btnpress { animation-name: mgPress; }
+    @keyframes mgPress { 0%, 8% { transform: scale(1); } 10% { transform: scale(.92); } 13%, 100% { transform: scale(1); } }
+    .rowsel { animation-name: mgSel; animation-delay: 4s; }
+    @keyframes mgSel { 0%, 9% { fill: #fff; stroke: #d9c7a5; } 12%, 100% { fill: #fbe9c6; stroke: #b5794a; } }
+    .seg { animation-name: mgSeg; transform-origin: left center; transform-box: fill-box; }
+    @keyframes mgSeg { 0%, 12% { transform: scaleX(0); } 17%, 100% { transform: scaleX(1); } }
+    .seg:nth-of-type(2) { animation-delay: 4.25s; } .seg:nth-of-type(3) { animation-delay: 4.5s; } .seg:nth-of-type(4) { animation-delay: 4.75s; } .seg:nth-of-type(1) { animation-delay: 4s; }
+    .type { animation-name: mgType; animation-delay: 8s; transform-box: fill-box; transform-origin: 100% 50%; }
+    @keyframes mgType { 0%, 3% { transform: scaleX(1); } 12%, 100% { transform: scaleX(0); } }
+    .code { animation-name: mgCode; }
+    @keyframes mgCode { 0%, 12% { opacity: 0; transform: scale(0); } 14%, 100% { opacity: 1; transform: scale(1); } }
+    .c3a { animation-delay: 8s; } .c3b { animation-delay: 8.3s; } .c3c { animation-delay: 8.6s; } .c3d { animation-delay: 8.9s; }
+    .draw { stroke-dasharray: 60; animation-name: mgDraw; }
+    @keyframes mgDraw { 0%, 15% { stroke-dashoffset: 60; } 21%, 100% { stroke-dashoffset: 0; } }
+    .d3 { animation-delay: 8s; } .d4 { animation-delay: 12s; }
+    .ring4 { animation-name: mgRing; animation-delay: 12s; transform-box: fill-box; transform-origin: center; }
+    @keyframes mgRing { 0%, 2% { transform: scale(0); } 8%, 100% { transform: scale(1); } }
+    .draw4 { stroke-dasharray: 60; animation-name: mgDraw4; }
+    @keyframes mgDraw4 { 0%, 8% { stroke-dashoffset: 60; } 14%, 100% { stroke-dashoffset: 0; } }
+    .conf { animation-name: mgConf; animation-delay: 13.3s; opacity: 0; }
+    @keyframes mgConf { 0% { opacity: 0; transform: translate(0,0); } 2% { opacity: 1; } 14%, 100% { opacity: 0; transform: translate(var(--x), var(--y)); } }
+    .inst-flow .ic { animation-duration: 16s; animation-name: flowOn; }
+    .inst-flow li:nth-child(1) .ic { animation-delay: 0s; } .inst-flow li:nth-child(2) .ic { animation-delay: 4s; }
+    .inst-flow li:nth-child(3) .ic { animation-delay: 8s; } .inst-flow li:nth-child(4) .ic { animation-delay: 12s; }
+    @keyframes flowOn {
+      0%, 24% { transform: translateY(-3px) scale(1.06); background: #fff; border-color: #b5794a; box-shadow: 0 9px 16px rgba(120,80,40,.38); }
+      25%, 100% { transform: none; box-shadow: 0 4px 10px rgba(120,80,40,.2); }
+    }
+  }
+</style>
+<style>
+/* instalment tutorial v2 */
+@media (prefers-reduced-motion: no-preference) {
+  .chip { animation-name: mgChip; }
+  @keyframes mgChip { 0% { fill: #fff; stroke: #d9c7a5; } 2%, 5% { fill: #fbe9c6; stroke: #b5794a; } 8%, 100% { fill: #fff; stroke: #d9c7a5; } }
+  .k1 { animation-delay: 8s; } .k2 { animation-delay: 8.6s; } .k3 { animation-delay: 9.2s; } .k4 { animation-delay: 9.8s; } .k5 { animation-delay: 10.4s; }
+  .e1 { animation-delay: 11.4s; } .e2 { animation-delay: 12.1s; } .e3 { animation-delay: 12.8s; }
+}
 </style>
 </head>
 <body>
@@ -570,19 +679,31 @@ setTimeout(function () { if (!window.__motionOK) document.documentElement.classL
     </a>
   </nav>
 
+  <a class="cat-go reveal" href="https://alisalehe0903-svg.github.io/shelfkhas-card/catalog.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+    <span class="st"><b>کاتالوگ کارها</b><small>نمونه کارهای ساخته‌شده، دسته‌بندی‌شده</small></span>
+    <span class="chev" aria-hidden="true"></span>
+  </a>
+
   <section class="inst reveal" aria-label="خرید قسطی">
     <span class="inst-badge">خرید قسطی</span>
     <h2>همین امروز بخر، قسطی پرداخت کن</h2>
     <p>از طریق باسلام و با سرویس‌های اعتباری، مبلغ خرید را در چند قسط پرداخت کنید.</p>
+    <ol class="inst-flow" aria-label="مراحل خرید قسطی">
+      <li><span class="ic"><span class="num">۱</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 8h6l4 20h20l4-14H13"/><circle cx="19" cy="36" r="2.6" class="fl"/><circle cx="32" cy="36" r="2.6" class="fl"/><path d="M24 17v7M20.5 20.5h7"/></svg></span><b>افزودن به سبد</b></li>
+      <li><span class="ic"><span class="num">۲</span><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="11" width="38" height="26" rx="5"/><path d="M5 19h38"/><rect x="10" y="26" width="6" height="5" rx="1.5" class="fl"/><rect x="19" y="26" width="6" height="5" rx="1.5" class="fl"/></svg></span><b>روش پرداخت</b></li>
+      <li><span class="ic"><span class="num">۳</span><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="5" width="22" height="38" rx="5"/><path d="M21 38h6"/><path d="M19 22l4 4 7-8"/></svg></span><b>انتخاب سرویس</b></li>
+      <li><span class="ic"><span class="num">۴</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l15 6v11c0 10-6 17-15 21C15 39 9 32 9 22V11z" class="fl"/><path d="M17 24l5 5 9-10"/></svg></span><b>تأیید پرداخت</b></li>
+    </ol>
     <details class="inst-how">
-      <summary>نحوهٔ خرید قسطی</summary>
+      <summary>توضیحات</summary>
       <ol>
-        <li>وارد فروشگاه شلف‌خاص در باسلام شوید و محصول مورد نظر را به سبد خرید اضافه کنید.</li>
-        <li>در مرحلهٔ پرداخت، گزینهٔ خرید اقساطی را انتخاب کنید و یکی از سرویس‌های اعتباری متصل به باسلام را برگزینید.</li>
-        <li>با شمارهٔ موبایل خود وارد سرویس انتخابی شوید و اعتبار و تعداد اقساط را تأیید کنید.</li>
-        <li>قسط اول را بپردازید تا سفارش شما ثبت شود؛ بقیهٔ اقساط طبق زمان‌بندی همان سرویس پرداخت می‌شود.</li>
+        <li>محصول مورد نظر را از فروشگاه شلف‌خاص در باسلام انتخاب و به سبد خرید اضافه کنید.</li>
+        <li>وارد سبد خرید شوید و در صفحهٔ پرداخت باسلام، یکی از روش‌های اعتباری یا قسطی (مثل سلام‌پی، اسنپ‌پی، دیجی‌پی، ترب‌پی و تارا) را که برای سفارش شما نمایش داده می‌شود انتخاب کنید.</li>
+        <li>وارد صفحهٔ همان سرویس شوید و در صورت نیاز ورود و احراز هویت را انجام دهید؛ سپس مبلغ و شرایط اقساط را بررسی کنید.</li>
+        <li>مبلغ پرداخت اولیه، تعداد اقساط و تاریخ سررسیدها را دقیق بررسی و پرداخت را تأیید کنید؛ بعد از آن وضعیت سفارش را در باسلام ببینید.</li>
       </ol>
-      <p class="inst-note">برای هماهنگی سفارش یا هر سؤالی، از همین صفحه با ما تماس بگیرید.</p>
+      <p class="inst-note">گزینه‌ها ممکن است بسته به سفارش و حساب کاربری متفاوت باشند. برای سلام‌پی، محصول باید برچسب خرید قسطی داشته باشد و سرویس اعتباری از بخش پروفایل فعال شده باشد. تأیید اعتبار و شرایط پرداخت به سرویس انتخابی و وضعیت حساب شما بستگی دارد.</p>
     </details>
     <a class="inst-go" href="https://basalam.com/shelfkhas" target="_blank" rel="noopener noreferrer">مشاهده محصولات در باسلام</a>
   </section>
