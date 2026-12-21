@@ -14,7 +14,9 @@
   .sub { margin:0 0 14px; color:var(--muted); font-size:13.5px; }
   .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px; margin-bottom:12px; box-shadow:0 4px 10px rgba(120,80,40,.1); }
   label { display:block; font-weight:700; font-size:13.5px; margin:8px 0 3px; }
-  input[type=text], select { width:100%; min-height:44px; padding:0 12px; border-radius:11px; border:1px solid var(--line); background:#fff; color:var(--ink); font:inherit; }
+  input[type=text], select, textarea { width:100%; min-height:44px; padding:0 12px; border-radius:11px; border:1px solid var(--line); background:#fff; color:var(--ink); font:inherit; }
+  textarea { min-height:74px; padding:8px 12px; line-height:1.7; resize:vertical; }
+  .more { margin-top:4px; } .more summary { cursor:pointer; font-size:13.5px; color:var(--hi); font-weight:700; min-height:32px; } .more > * { margin-top:6px; }
   .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 16px; border-radius:12px; border:0; cursor:pointer; font:inherit; font-weight:800; color:#fff8ec; text-decoration:none;
     background:linear-gradient(135deg,#c48f55,#8a5a2b); box-shadow:0 4px 10px rgba(120,70,25,.3); }
   .btn.ghost { color:var(--hi); background:#fff; border:1px solid var(--line); box-shadow:none; }
@@ -70,7 +72,9 @@
     <input type="file" id="pick" accept="image/*" multiple>
     <div class="row" style="margin-top:8px">
       <div><label for="allCat">دسته برای همه عکس‌ها</label><select id="allCat"></select></div>
-      <div><label><input type="checkbox" id="oneWork"> همهٔ عکس‌ها یک کار هستند</label><input type="text" id="oneTitle" placeholder="اسم کار (در حالت یک کار)" hidden></div>
+      <div><label><input type="checkbox" id="oneWork"> همهٔ عکس‌ها یک کار هستند</label></div>
+    </div>
+    <div id="oneBox" hidden style="margin-top:6px"><input type="text" id="oneTitle" placeholder="اسم کار"><div id="oneMeta"></div>
     </div>
     <div id="items"></div>
   </div>
@@ -124,13 +128,27 @@
   function refreshAll(){ var v = $('allCat').value, f = $('mFilter').value;
     $('allCat').innerHTML = catOpts(v); $('mFilter').innerHTML = catOpts(f, true); drawItems(); drawWorks(); summary(); }
 
+  var FIELDS = [['size','ابعاد (مثلاً ۱۸۰×۴۵×۷۵ سانتی‌متر)'],['material','جنس (مثلاً MDF روکش گردو)'],['color','رنگ'],['price','قیمت (اختیاری، مثلاً ۱۲٬۵۰۰٬۰۰۰ تومان)'],['desc','توضیحات']];
+  function detailsUI(obj, onch){
+    var d = document.createElement('details'); d.className = 'more'; d.innerHTML = '<summary>جزئیات (ابعاد، جنس، توضیحات …)</summary>';
+    if (FIELDS.some(function(f){ return obj[f[0]]; })) d.open = true;
+    FIELDS.forEach(function(f){
+      var inp = document.createElement(f[0]==='desc' ? 'textarea' : 'input'); if (inp.tagName==='INPUT') inp.type = 'text';
+      inp.value = obj[f[0]] || ''; inp.placeholder = f[1]; inp.oninput = function(){ obj[f[0]] = inp.value; if (onch) onch(); };
+      d.appendChild(inp);
+    });
+    return d;
+  }
+  function meta(o){ var m = {}; FIELDS.forEach(function(f){ var v = (o[f[0]]||'').trim(); if (v) m[f[0]] = v; }); return m; }
+  var oneMeta = {};
+
   /* ---------- new works ---------- */
   $('pick').onchange = function(e){
     Array.prototype.forEach.call(e.target.files, function(f){ items.push({file:f, url:URL.createObjectURL(f), title:'', cat:$('allCat').value}); });
     e.target.value = ''; drawItems(); summary();
   };
   $('allCat').onchange = function(){ items.forEach(function(it){ it.cat = $('allCat').value; }); drawItems(); };
-  $('oneWork').onchange = function(){ $('oneTitle').hidden = !this.checked; drawItems(); };
+  $('oneWork').onchange = function(){ $('oneBox').hidden = !this.checked; drawItems(); };
   function drawItems(){
     var box = $('items'); box.innerHTML = ''; var one = $('oneWork').checked;
     items.forEach(function(it, i){
@@ -142,7 +160,7 @@
       if (!one) {
         var t = document.createElement('input'); t.type = 'text'; t.placeholder = 'اسم کار (اختیاری)'; t.value = it.title; t.oninput = function(){ it.title = t.value; };
         var s = document.createElement('select'); s.innerHTML = catOpts(it.cat); s.onchange = function(){ it.cat = s.value; };
-        f.appendChild(t); f.appendChild(s);
+        f.appendChild(t); f.appendChild(s); f.appendChild(detailsUI(it));
       } else { f.innerHTML = '<span class="note">عکس '+(i+1)+' از '+items.length+'</span>'; }
       box.appendChild(d);
     });
@@ -174,7 +192,7 @@
       t.oninput = function(){ w.title = t.value; dirty = true; summary(); };
       var s = document.createElement('select'); s.innerHTML = catOpts(w.cat); s.disabled = w.del; s.style.marginTop = '6px';
       s.onchange = function(){ w.cat = s.value; dirty = true; summary(); };
-      el.appendChild(t); el.appendChild(s);
+      el.appendChild(t); el.appendChild(s); el.appendChild(detailsUI(w, function(){ dirty = true; summary(); }));
       var a = document.createElement('div'); a.className = 'acts';
       var add = document.createElement('label'); add.className = 'btn ghost sm addimg'; add.style.margin = '0';
       add.innerHTML = '＋ افزودن عکس<input type="file" accept="image/*" multiple>';
@@ -199,6 +217,7 @@
     $('summary').innerHTML = bits.length ? '<b>تغییرات:</b> ' + bits.join('، ') : 'هنوز تغییری نداده‌اید.';
     $('build').disabled = !(items.length || pend || dirty);
   }
+  $('oneMeta').appendChild(detailsUI(oneMeta));
   $('flat').checked = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
 
   /* ---------- image processing ---------- */
@@ -236,12 +255,12 @@
     var flat = $('flat').checked, one = $('oneWork').checked, stamp = Date.now().toString(36);
     var tasks = [], counter = 0;
     function pathFor(cat){ counter++; var b = flat ? (cat + '-' + stamp + '-' + counter) : ('images/' + cat + '/' + stamp + '-' + counter); return b; }
-    var oneObj = one ? {id:'w'+stamp, title:$('oneTitle').value.trim(), cat:$('allCat').value, images:[]} : null;
+    var oneObj = one ? Object.assign({id:'w'+stamp, title:$('oneTitle').value.trim(), cat:$('allCat').value, images:[]}, meta(oneMeta)) : null;
     var newWorks = [];
     items.forEach(function(it){
       var cat = one ? oneObj.cat : it.cat;
       tasks.push({file:it.file, cat:cat, done:function(im){
-        if (one) oneObj.images.push(im); else newWorks.push({id:'w'+stamp+'-'+counter+Math.random().toString(36).slice(2,5), title:it.title.trim(), cat:cat, images:[im]});
+        if (one) oneObj.images.push(im); else newWorks.push(Object.assign({id:'w'+stamp+'-'+counter+Math.random().toString(36).slice(2,5), title:it.title.trim(), cat:cat, images:[im]}, meta(it)));
       }});
     });
     catalog.works.forEach(function(w){ if (w.del) return; w.pending.forEach(function(p){ tasks.push({file:p.file, cat:w.cat, done:function(im){ w.images.push(im); }}); }); });
@@ -255,7 +274,7 @@
       if (one && oneObj.images.length) newWorks = [oneObj];
       var kept = catalog.works.filter(function(w){ return !w.del && w.images.length; });
       var removed = catalog.works.length - kept.length;
-      var clean = kept.map(function(w){ return {id:w.id, title:(w.title||'').trim(), cat:w.cat, images:w.images}; });
+      var clean = kept.map(function(w){ return Object.assign({id:w.id, title:(w.title||'').trim(), cat:w.cat, images:w.images}, meta(w)); });
       var out = {categories: catalog.categories, works: newWorks.concat(clean)};
       var json = new Blob([JSON.stringify(out, null, 2)], {type:'application/json'});
       var parts = [], cur = [];
