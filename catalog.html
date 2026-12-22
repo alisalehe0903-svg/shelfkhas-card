@@ -166,27 +166,22 @@
   .cta2 svg { margin:0; }
 
 
-  /* ===== premium covers (walnut / black / ivory marble) ===== */
+  /* ===== formal catalogue covers ===== */
   .cvi { display:block; padding:0; background-size:auto; }
-  .cvi::before { display:none; }
-  .cvi.v0 { background:repeating-linear-gradient(95deg,rgba(255,255,255,.035) 0 2px,rgba(0,0,0,.05) 2px 5px), radial-gradient(120% 80% at 70% 20%,#6a4429,#3c2314 70%); --ct:#f0d9ad; --cl:#e0b46a; --tf:linear-gradient(135deg,#f9e4ab,#d3a45a 50%,#f6dc9c); --fl:rgba(0,0,0,.28); --pot:#3b2418; --pb:#38210f; }
-  .cvi.v1 { background:radial-gradient(110% 70% at 70% 15%,#26221c,#0b0a09 75%); --ct:#f0d9ad; --cl:#d9b062; --tf:linear-gradient(135deg,#f9e4ab,#cf9f52 50%,#f6dc9c); --fl:rgba(0,0,0,.45); --pot:#121110; --pb:#0d0c0a; }
-  .cvi.v2 { background:linear-gradient(115deg,transparent 40%,rgba(190,160,110,.18) 48%,transparent 56%), linear-gradient(160deg,#f3ead8,#e4d6b8 70%,#ede1c8); --ct:#6a4720; --cl:#c0903f; --tf:linear-gradient(135deg,#6a430f,#a87423 50%,#6e4710); --fl:rgba(150,110,50,.14); --pot:#e9e0cf; --pb:#f1e7d0; }
-  .cvi .flt { position:absolute; left:0; top:0; bottom:0; width:30%; background:repeating-linear-gradient(90deg,var(--fl) 0 .5em,rgba(255,224,160,.28) .5em .58em,transparent .58em 1.05em); box-shadow:inset -.12em 0 0 rgba(240,200,120,.35); }
-  .cvi .flt::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(255,215,140,.22),transparent 60%); }
-  .cvi .brand { position:absolute; left:2.4%; top:3.8%; width:28%; display:flex; flex-direction:column; align-items:center; }
-  .cvi .brand .sl { width:2.7em; height:2.7em; border-radius:50%; box-shadow:0 0 0 .1em var(--cl), 0 0 0 .22em rgba(0,0,0,.18), 0 .25em .7em rgba(0,0,0,.35); }
-  .cvi .brand b { margin-top:.35em; font:800 .78em/1.2 "Bodoni 72",Didot,"Playfair Display",Georgia,serif; letter-spacing:.04em; color:transparent; background:var(--tf); -webkit-background-clip:text; background-clip:text; }
-  .cvi .brand u { display:block; margin-top:.3em; width:100%; height:1px; background:linear-gradient(90deg,transparent,var(--cl),transparent); text-decoration:none; position:relative; }
-  .cvi .brand u::after { content:""; position:absolute; left:50%; top:-.2em; width:.4em; height:.4em; margin-left:-.2em; background:var(--cl); transform:rotate(45deg); }
-  .cvi .plant { position:absolute; left:2%; bottom:22%; width:26%; height:38%; }
-  .cvi .sw { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-  .cvi .sw path { fill:none; stroke:var(--cl); stroke-linecap:round; vector-effect:non-scaling-stroke; }
-  .cvi .win { position:absolute; flex:none; margin:0; width:auto; left:34%; right:6%; top:9.5%; bottom:27%; border-radius:2.6em .6em .6em 2.6em; box-shadow:0 0 0 .14em var(--cl), 0 0 0 .3em rgba(0,0,0,.25), 0 0 0 .42em var(--cl), 0 .5em 1.2em rgba(0,0,0,.4); }
-  .cvi .pill { position:absolute; left:7%; right:7%; bottom:5%; height:15%; display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:1.6em; border:.1em solid var(--cl); box-shadow:inset 0 0 0 .22em rgba(0,0,0,.14), inset 0 0 0 .3em rgba(224,180,106,.28); background:var(--pb); }
-  .cvi .pill h3 { width:90%; font-size:1.28em; line-height:1.3; text-align:center; }
-  .cvi .pill h3.lg { font-size:1em; }
-  .cvi .pill p { margin:.1em 0 0; font-size:.7em; opacity:.85; color:var(--ct); }
+  .cvi::before { content:""; display:block; position:absolute; inset:.7em; border:1px solid var(--cl); border-radius:.15em; opacity:.85; pointer-events:none; }
+  .cvi.v0 { background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px), #3a2417; --ct:#f4e6c8; --cl:#c9a15a; --sub:#d9c398; --ln:#c9a15a; }
+  .cvi.v1 { background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px), #f2e9d8; --ct:#2f1e12; --cl:#a8793a; --sub:#6d5238; --ln:#a8793a; }
+  .cvi.v2 { background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px), #1a1713; --ct:#f4e6c8; --cl:#c9a15a; --sub:#cdb98f; --ln:#c9a15a; }
+  .cvi .brand { position:absolute; left:0; right:0; top:1.45em; display:flex; flex-direction:column; align-items:center; }
+  .cvi .brand .sl { width:1.55em; height:1.55em; border-radius:50%; box-shadow:0 0 0 .08em var(--cl); }
+  .cvi .brand b { margin-top:.3em; font:700 .5em/1 "Bodoni 72",Didot,"Playfair Display",Georgia,serif; letter-spacing:.5em; text-indent:.5em; color:var(--cl); text-transform:uppercase; }
+  .cvi .win { position:absolute; flex:none; margin:0; width:auto; left:1.9em; right:1.9em; top:4.1em; bottom:5.5em; border-radius:.2em; box-shadow:0 0 0 .22em var(--cl-bg,transparent); outline:1px solid var(--cl); outline-offset:.32em; background-position:center; }
+  .cvi .ttl { position:absolute; left:1.6em; right:1.6em; bottom:1.15em; height:3.6em; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .cvi .ttl h3 { width:100%; margin:0; font-size:1.22em; line-height:1.3; font-weight:800; color:var(--ct); background:none; -webkit-background-clip:border-box; background-clip:border-box; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .cvi .ttl h3.lg { font-size:1em; }
+  .cvi .ttl .ln { display:flex; align-items:center; gap:.45em; width:60%; margin:.15em 0 .1em; color:var(--ln); }
+  .cvi .ttl .ln i { flex:1; height:1px; background:currentColor; opacity:.7; } .cvi .ttl .ln b { width:.38em; height:.38em; background:currentColor; transform:rotate(45deg); }
+  .cvi .ttl p { margin:0; font-size:.7em; letter-spacing:.04em; color:var(--sub); opacity:1; }
   .cvi .sp { z-index:2; }
   /* zoom hint + rows */
   .btrow { display:flex; align-items:flex-end; justify-content:space-between; gap:.6em; }
@@ -446,17 +441,12 @@
   function workUrl(w){ return location.href.split('#')[0] + '#' + w.cat + '/' + w.id; }
 
   /* ---------- cover artwork ---------- */
-  var PLANT = '<svg class="plant" viewBox="0 0 60 100" aria-hidden="true"><defs><linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8a3c"/><stop offset="1" stop-color="#1f4a22"/></linearGradient></defs>'
-    + '<g fill="url(#lf)"><path d="M30 62C14 56 4 40 6 22c14 4 24 18 24 40z"/><path d="M30 62C46 54 56 40 54 20 40 26 30 42 30 62z"/><path d="M30 60C22 44 24 24 34 8c8 14 6 34-4 52z"/><path d="M30 64C10 66 0 56 0 46c14-2 26 6 30 18z" opacity=".9"/><path d="M30 64C50 64 60 54 60 44c-14 0-26 8-30 20z" opacity=".9"/></g>'
-    + '<path d="M28 60v12M31 60v12" stroke="#1f4a22" stroke-width="1.4" fill="none"/><path d="M14 70h32l-3 28H17z" fill="var(--pot)" stroke="var(--cl)" stroke-width=".8"/><path d="M20 72l1.2 24M26 72v24M32 72v24M38 72l-1.2 24" stroke="rgba(255,224,160,.35)" stroke-width=".8"/></svg>';
-  var SWOOSH = '<svg class="sw" viewBox="0 0 130 160" preserveAspectRatio="none" aria-hidden="true"><path d="M48 0C60 14 86 14 130 -2" stroke-width="2"/><path d="M62 0C74 11 96 9 130 3" stroke-width="1" opacity=".6"/><path d="M0 158C40 140 90 148 130 124" stroke-width="2"/><path d="M30 160C66 148 100 154 130 136" stroke-width="1" opacity=".6"/></svg>';
   function coverArt(c, list, v){
     var wrap = el('div','cvr'); var i = el('div','cvi v' + (v%3)); wrap.appendChild(i);
-    i.appendChild(el('div','flt')); i.insertAdjacentHTML('beforeend', SWOOSH);
-    var br = el('div','brand'); br.innerHTML = '<img class="sl" src="logo.jpg" alt=""><b>Shelfkhas</b><u></u>'; i.appendChild(br);
-    i.insertAdjacentHTML('beforeend', PLANT);
-    var win = el('div','win'); win.style.backgroundImage = 'url("' + thumb(list[0].images[0]) + '")'; i.appendChild(win);
-    var pill = el('div','pill'); pill.appendChild(el('h3', c.name.length > 12 ? 'lg' : '', c.name)); pill.appendChild(el('p','','کاتالوگ · ' + fa(list.length) + ' کار')); i.appendChild(pill);
+    var br = el('div','brand'); br.innerHTML = '<img class="sl" src="logo.jpg" alt=""><b>Shelfkhas</b>'; i.appendChild(br);
+    var win = el('div','win'); win.style.backgroundImage = 'url("' + thumb(list[0].images[0]) + '")'; win.style.backgroundSize = 'cover'; i.appendChild(win);
+    var t = el('div','ttl'); t.appendChild(el('h3', c.name.length > 12 ? 'lg' : '', c.name));
+    t.insertAdjacentHTML('beforeend','<div class="ln"><i></i><b></b><i></i></div>'); t.appendChild(el('p','','کاتالوگ · ' + fa(list.length) + ' کار')); i.appendChild(t);
     i.appendChild(el('i','sp'));
     return wrap;
   }
