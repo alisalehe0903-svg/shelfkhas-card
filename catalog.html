@@ -7,6 +7,7 @@
 <meta name="description" content="کاتالوگ نمونه کارهای شلف‌خاص: میز TV، کنسول، جاکفشی، کمد دیواری، کتابخانه، کافی بار و بیشتر">
 <meta name="theme-color" content="#f3eadb">
 <link rel="icon" href="logo.jpg">
+<script>document.documentElement.className='js';</script>
 <style>
   :root { --paper:#fffdf8; --cream:#f3eadb; --ink:#33241a; --brass:#b5794a; --hi:#8a5a2b; --muted:#8a7566; --line:rgba(138,90,43,.28);
     --foil:linear-gradient(135deg,#8a5a2b 0%,#d6a56a 38%,#a2692f 62%,#e4bb82 100%); }
@@ -24,11 +25,11 @@
   /* ================= landing ================= */
   .wrap { max-width:980px; margin:0 auto; padding:14px 18px 46px; }
   .top { display:flex; justify-content:flex-start; }
-  .back { display:inline-flex; align-items:center; gap:6px; min-height:38px; padding:0 14px 0 12px; border-radius:999px; text-decoration:none; font-weight:700; font-size:13px; color:var(--hi); border:1px solid var(--line); background:rgba(255,253,248,.55); }
+  .back { -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); display:inline-flex; align-items:center; gap:6px; min-height:38px; padding:0 14px 0 12px; border-radius:999px; text-decoration:none; font-weight:700; font-size:13px; color:var(--hi); border:1px solid var(--line); background:rgba(255,253,248,.55); }
   .back svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .hero { text-align:center; padding:18px 0 8px; }
   .hero .mark { width:74px; height:74px; margin:0 auto; border-radius:50%; object-fit:cover; box-shadow:0 0 0 3px var(--cream), 0 0 0 4px rgba(181,121,74,.55), 0 10px 22px rgba(90,59,34,.25); }
-  .hero .en { margin:14px 0 0; font-family:"Bodoni 72",Didot,"Playfair Display",Georgia,serif; font-size:13px; letter-spacing:.42em; text-indent:.42em; color:var(--hi); text-transform:uppercase; }
+  .hero .en { margin:9px 0 0; font-weight:800; font-family:"Bodoni 72",Didot,"Playfair Display",Georgia,serif; font-size:13px; letter-spacing:.42em; text-indent:.42em; color:var(--hi); text-transform:uppercase; }
   .hero h1 { margin:2px 0 0; font-size:clamp(26px,7vw,36px); line-height:1.4; font-weight:800; letter-spacing:-.2px; }
   .hero .orn { display:flex; align-items:center; justify-content:center; gap:10px; margin:8px auto 6px; color:var(--brass); }
   .hero .orn i { width:46px; height:1px; background:linear-gradient(90deg,transparent,var(--brass)); } .hero .orn i:last-child { transform:scaleX(-1); }
@@ -72,20 +73,55 @@
 
   .search { position:relative; max-width:460px; margin:22px auto 0; }
   .search > svg { position:absolute; top:50%; right:16px; width:19px; height:19px; margin-top:-9.5px; fill:none; stroke:var(--hi); stroke-width:1.9; stroke-linecap:round; pointer-events:none; }
-  .search input { width:100%; min-height:52px; padding:0 46px 0 16px; border-radius:16px; border:1px solid rgba(181,121,74,.45); background:rgba(255,253,248,.85); color:var(--ink); font:inherit; font-size:15px; box-shadow:0 8px 18px rgba(90,59,34,.1), inset 0 1px 0 #fff; -webkit-appearance:none; appearance:none; }
+  .search input { width:100%; min-height:52px; padding:0 46px 0 16px; border-radius:16px; border:1px solid rgba(255,255,255,.7); background:rgba(255,253,248,.38); -webkit-backdrop-filter:blur(14px) saturate(1.3); backdrop-filter:blur(14px) saturate(1.3); color:var(--ink); font:inherit; font-size:15px; box-shadow:0 8px 20px rgba(90,59,34,.12), inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 1px rgba(181,121,74,.22); -webkit-appearance:none; appearance:none; }
   .search input::placeholder { color:#a39080; font-size:13.5px; }
   .search input:focus { outline:2px solid rgba(181,121,74,.55); outline-offset:2px; }
-  .res { position:absolute; z-index:20; top:58px; left:0; right:0; max-height:340px; overflow:auto; border-radius:16px; background:rgba(255,253,248,.98); border:1px solid rgba(181,121,74,.35); box-shadow:0 18px 36px rgba(58,36,18,.25); padding:6px; }
+  .res { position:absolute; z-index:20; top:58px; left:0; right:0; max-height:340px; overflow:auto; border-radius:16px; background:rgba(255,253,248,.62); -webkit-backdrop-filter:blur(20px) saturate(1.4); backdrop-filter:blur(20px) saturate(1.4); border:1px solid rgba(255,255,255,.75); box-shadow:0 18px 36px rgba(58,36,18,.22); padding:6px; }
   .res button { display:flex; align-items:center; gap:12px; width:100%; padding:7px 8px; border:0; border-radius:11px; background:none; cursor:pointer; text-align:right; }
   .res button:hover, .res button:focus-visible { background:#f3e9d8; outline:none; }
   .res img { flex:none; width:48px; height:48px; border-radius:9px; object-fit:cover; background:#e8dcc6; }
   .res b { display:block; font-size:14px; line-height:1.5; } .res small { display:block; color:var(--muted); font-size:12px; line-height:1.4; }
   .res .none { padding:14px; text-align:center; color:var(--muted); font-size:13.5px; }
-  .orderbox { display:grid; gap:12px; max-width:420px; margin:44px auto 0; }
-  .cta2.big { min-height:68px; font-size:17px; padding:0 20px; border-radius:16px; gap:14px; box-shadow:0 12px 26px rgba(59,42,30,.18), inset 0 1px 0 rgba(255,255,255,.6); }
-  .cta2.big .ct b { font-weight:800; font-size:17px; } .cta2.big .ct small { font-size:14.5px; }
+  .orderbox { display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:440px; margin:38px auto 0; }
+  .cta2.big { min-height:58px; font-size:14px; padding:0 8px; border-radius:14px; gap:8px; box-shadow:0 8px 18px rgba(59,42,30,.16), inset 0 1px 0 rgba(255,255,255,.6); }
+  .cta2.big svg { width:1.2em; height:1.2em; }
+  .cta2.big .ct b { font-weight:800; font-size:14px; } .cta2.big .ct small { font-size:11.5px; }
   .toast { position:fixed; z-index:80; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translate(-50%,20px); opacity:0; pointer-events:none; padding:10px 18px; border-radius:999px; background:rgba(40,26,14,.92); color:#fff8ec; font-size:13.5px; font-weight:700; transition:opacity .3s, transform .3s; }
   .toast.on { opacity:1; transform:translate(-50%,0); }
+
+
+  /* ===== entrance motion (same idea as the main card) ===== */
+  .js .rv { opacity:0; transform:translateY(24px); transition:opacity .85s ease, transform .95s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d,0s); }
+  .js .rv.in { opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce) { .js .rv { opacity:1; transform:none; transition:none; } }
+  .inapp { display:flex; align-items:center; gap:10px; max-width:460px; margin:14px auto 0; padding:10px 12px; border-radius:16px; border:1px solid rgba(255,255,255,.75); background:rgba(255,253,248,.42);
+    -webkit-backdrop-filter:blur(14px) saturate(1.3); backdrop-filter:blur(14px) saturate(1.3); box-shadow:0 8px 20px rgba(90,59,34,.12), 0 0 0 1px rgba(181,121,74,.2); font-size:12.5px; line-height:1.7; color:#5a4332; }
+  .inapp[hidden] { display:none; }
+  .inapp span { flex:1; }
+  .inapp button { flex:none; min-height:36px; padding:0 12px; border-radius:11px; border:1px solid rgba(181,121,74,.5); background:linear-gradient(135deg,#fbf3e4,#e3c795); color:#33241a; font-weight:800; font-size:12.5px; cursor:pointer; }
+  .rb.fv.on svg { fill:#b8442f; stroke:#b8442f; }
+  .rb.fv.pop svg { animation:pop .45s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes pop { 0% { transform:scale(.6); } 100% { transform:scale(1); } }
+  .work .top .tl { display:flex; gap:.55em; }
+  .cta2.alt { background:radial-gradient(120% 160% at 85% -20%, rgba(255,255,255,.35) 0%, rgba(255,255,255,0) 45%), linear-gradient(135deg,#c48f55,#8a5a2b); color:#fff8ec; border-color:rgba(90,50,15,.5); margin-top:.7em; }
+  .cta2.alt::before, .cta2.alt::after { opacity:.55; }
+  .gl .acts { margin-top:.6em; }
+  .cta2.alt + .acts { margin-top:.55em; }
+  .endp .note { font-size:.8em; opacity:.75; }
+
+  /* ===== 3D catalog feel for every page ===== */
+  .book::after { content:""; position:absolute; z-index:-1; inset:-6px -7px -9px -7px; border-radius:9px; opacity:0; transition:opacity .5s ease .9s;
+    background:linear-gradient(135deg,#7a4e2c,#3f2514 70%); box-shadow:0 18px 30px rgba(40,24,10,.38), inset 0 1px 0 rgba(255,220,170,.3), inset 0 0 0 1px rgba(0,0,0,.25); pointer-events:none; }
+  .book.open::after { opacity:1; }
+  .m-single .slot.L { box-shadow:-1px 1px 0 #efe4cc, -2px 2px 0 #cdbb98, -3px 3px 0 #f1e7d0, -4px 4px 0 #c6b38f, -5px 5px 0 #efe4cc; }
+  .m-spread .slot.L { box-shadow:-1px 1px 0 #efe4cc, -2px 2px 0 #cdbb98, -3px 3px 0 #f1e7d0, -4px 4px 0 #c6b38f; }
+  .m-spread .slot.R { box-shadow:1px 1px 0 #efe4cc, 2px 2px 0 #cdbb98, 3px 3px 0 #f1e7d0, 4px 4px 0 #c6b38f; }
+  .page::after { content:""; position:absolute; inset:0; z-index:4; pointer-events:none;
+    background:linear-gradient(100deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 32%,rgba(0,0,0,0) 70%,rgba(60,38,16,.10) 100%),
+               linear-gradient(0deg,rgba(60,38,16,.10),rgba(60,38,16,0) 14%); }
+  .m-single .slot.L .page::before { content:""; position:absolute; z-index:4; top:0; bottom:0; right:0; width:7%; pointer-events:none; background:linear-gradient(270deg,rgba(40,24,10,.34),rgba(40,24,10,.08) 55%,rgba(40,24,10,0)); }
+  .book .page { cursor:grab; }
+  .book.flipping .page { cursor:grabbing; }
 
   /* ================= reader ================= */
   .reader { position:fixed; inset:0; z-index:40; display:none; flex-direction:column; overflow:hidden;
@@ -230,21 +266,22 @@
 </head>
 <body>
 <main class="wrap" id="home">
-  <div class="top"><a class="back" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>بازگشت به خانه</a></div>
+  <div class="top rv"><a class="back" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>بازگشت به خانه</a></div>
   <header class="hero">
-    <img class="mark" src="logo.jpg" alt="" width="74" height="74">
-    <p class="en">shelfkhas</p>
-    <h1>کاتالوگ کارها</h1>
-    <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
-    <p>یک جلد را باز کنید و ورق بزنید</p>
+    <img class="mark rv" style="--d:.05s" src="logo.jpg" alt="" width="74" height="74">
+    <p class="en rv" style="--d:.15s">shelfkhas</p>
+    <h1 class="rv" style="--d:.25s">کاتالوگ کارها</h1>
+    <div class="orn rv" style="--d:.35s" aria-hidden="true"><i></i><b></b><i></i></div>
+    <p class="rv" style="--d:.45s">یک جلد را باز کنید و ورق بزنید</p>
   </header>
-  <div class="search" id="searchbox">
+  <div class="inapp rv" id="inapp" hidden style="--d:.5s"><span>برای اینکه پسندیده‌ها همیشه در گوشی بمانند، کاتالوگ را در مرورگر خود گوشی باز کنید.</span><button type="button" id="inappBtn">باز کردن در مرورگر</button></div>
+  <div class="search rv" id="searchbox" style="--d:.55s">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
     <input id="q" type="search" placeholder="جستجوی کار با اسم یا کد (مثلاً TVW012)" autocomplete="off" enterkeyhint="search" aria-label="جستجوی کار">
     <div class="res" id="res" hidden></div>
   </div>
   <section class="shelf" id="shelf" aria-live="polite"></section>
-  <div class="orderbox">
+  <div class="orderbox rv">
     <a class="cta2 big" href="tel:09128942988"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="ct"><b>تماس برای سفارش</b><small>0912 894 2988</small></span></a>
     <a class="cta2 big" href="https://wa.me/989128942988" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.4 2.4 2.6 4.6 5 5l1.2-1.2-2-1-.8.8c-1-.4-1.8-1.2-2.2-2.2l.8-.8-1-2z"/></svg><span class="ct"><b>پیام در واتساپ</b><small style="direction:rtl">درخواست سفارش و مشاوره</small></span></a>
   </div>
@@ -281,7 +318,24 @@
   var cats = [], works = [];
   var $ = function(id){ return document.getElementById(id); };
   var fa = function(n){ try { return Number(n).toLocaleString('fa-IR', {useGrouping:false}); } catch(e){ return String(n); } };
-  var catName = function(id){ for (var i=0;i<cats.length;i++) if (cats[i].id===id) return cats[i].name; return ''; };
+  var VNAME = {fav:'پسندیده‌ها', inst:'خرید قسطی'};
+  var catName = function(id){ if (VNAME[id]) return VNAME[id]; for (var i=0;i<cats.length;i++) if (cats[i].id===id) return cats[i].name; return ''; };
+  /* favorites: localStorage with in-memory fallback */
+  var memFav = null;
+  function favGet(){ try { var v = JSON.parse(localStorage.getItem('shk_fav') || '[]'); return Array.isArray(v) ? v : []; } catch(e){ return memFav || []; } }
+  function favSet(a){ memFav = a; try { localStorage.setItem('shk_fav', JSON.stringify(a)); } catch(e){} }
+  function isFav(id){ return favGet().indexOf(id) > -1; }
+  function toggleFav(id){ var a = favGet(), i = a.indexOf(id); if (i > -1) a.splice(i,1); else a.unshift(id); favSet(a); return i === -1; }
+  function listFor(id){
+    if (id==='fav') { var f = favGet(); return f.map(function(k){ for (var i=0;i<works.length;i++) if (works[i].id===k) return works[i]; }).filter(Boolean); }
+    if (id==='inst') return works.filter(function(w){ return w.basalam; });
+    return works.filter(function(w){ return w.cat===id; });
+  }
+  function isCat(id){ return !!VNAME[id] || cats.some(function(c){ return c.id===id; }); }
+  function entries(){
+    var e = [], i; for (i in VNAME) if (listFor(i).length) e.push({id:i, name:VNAME[i]});
+    cats.forEach(function(c){ if (listFor(c.id).length) e.push(c); }); return e;
+  }
   var thumb = function(im){ return im.t || im.s; };
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt!=null) e.textContent = txt; return e; }
@@ -289,6 +343,7 @@
   function svg(path){ return '<svg viewBox="0 0 24 24" aria-hidden="true">' + path + '</svg>'; }
   var ICON_WA = svg('<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.4 2.4 2.6 4.6 5 5l1.2-1.2-2-1-.8.8c-1-.4-1.8-1.2-2.2-2.2l.8-.8-1-2z"/>');
   var ICON_TEL = svg('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>');
+  var ICON_HEART = svg('<path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.6 5 6.7 5c1.9 0 3.5 1 5.3 3 1.8-2 3.4-3 5.3-3 3.1 0 5.2 3 4 6.3-1.8 4.6-9.3 9.2-9.3 9.2z"/>');
   var ICON_SHARE = svg('<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/>');
   function toast(msg){ var t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function(){ t.classList.remove('on'); }, 2200); }
 
@@ -321,15 +376,32 @@
   }
   function renderShelf(){
     var shelf = $('shelf'); shelf.innerHTML = ''; var n = 0;
-    cats.forEach(function(c){
-      var list = works.filter(function(w){ return w.cat===c.id; }); if (!list.length) return;
-      var w = el('div','bkw'); var b = el('button','bk'); b.type = 'button'; b.setAttribute('aria-label','باز کردن کاتالوگ ' + c.name);
+    entries().forEach(function(c){
+      var list = listFor(c.id); if (!list.length) return;
+      var w = el('div','bkw rv'); w.style.setProperty('--d', (n * .08 + .6) + 's'); var b = el('button','bk'); b.type = 'button'; b.setAttribute('aria-label','باز کردن کاتالوگ ' + c.name);
       b.appendChild(el('span','pgs')); b.appendChild(coverArt(c, list, n++));
       b.onclick = function(){ try { history.pushState({reader:1}, '', '#' + c.id); } catch(e){} openBook(c.id); };
       w.appendChild(b); shelf.appendChild(w);
     });
+    observe();
     if (!n) { shelf.innerHTML = '<div class="empty"><b>به‌زودی</b>نمونه کارها به‌زودی اضافه می‌شود.</div>'; $('searchbox').style.display = 'none'; }
   }
+
+  /* ---------- entrance reveal ---------- */
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.12}) : null;
+  function observe(){ Array.prototype.forEach.call(document.querySelectorAll('.rv:not(.in)'), function(n){ if (io) io.observe(n); else n.classList.add('in'); }); }
+  setTimeout(function(){ Array.prototype.forEach.call(document.querySelectorAll('.rv'), function(n){ n.classList.add('in'); }); }, 4000);
+
+  /* ---------- open in the phone's own browser ---------- */
+  var UA = navigator.userAgent || '', inApp = /Instagram|FBAN|FBAV|Telegram|Line\/|Snapchat|Twitter|; wv\)|WebView/i.test(UA);
+  function openExternal(){
+    var u = location.href;
+    if (/Android/i.test(UA)) location.href = 'intent://' + u.replace(/^https?:\/\//,'') + '#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url=' + encodeURIComponent(u) + ';end';
+    else if (/iPhone|iPad/i.test(UA)) { var t = setTimeout(function(){ toast('از منوی ⋯ گزینهٔ «Open in Safari» یا «باز کردن در مرورگر» را بزنید'); }, 1000);
+      document.addEventListener('visibilitychange', function(){ clearTimeout(t); }, {once:true}); location.href = 'x-safari-' + u; }
+    else toast('لینک را در مرورگر گوشی باز کنید');
+  }
+  if (inApp) { $('inapp').hidden = false; $('inappBtn').onclick = openExternal; }
 
   /* ---------- search ---------- */
   var q = $('q'), res = $('res');
@@ -382,7 +454,12 @@
     img.onclick = function(){ openZoom(w.images, S.imgIdx || 0); }; p.appendChild(img); tint(p, img);
     var top = el('div','top'); var sh = el('button','rb'); sh.type = 'button'; sh.setAttribute('aria-label','اشتراک‌گذاری این کار'); sh.innerHTML = ICON_SHARE;
     sh.onclick = function(e){ e.stopPropagation(); shareWork(w); };
-    var code = el('span','chip', w.code); top.appendChild(sh); top.appendChild(code); p.appendChild(top);
+    var hb = el('button','rb fv' + (isFav(w.id) ? ' on' : '')); hb.type = 'button'; hb.setAttribute('aria-label','افزودن به پسندیده‌ها'); hb.setAttribute('aria-pressed', isFav(w.id) ? 'true' : 'false'); hb.innerHTML = ICON_HEART;
+    hb.onclick = function(e){ e.stopPropagation(); var on = toggleFav(w.id); hb.classList.toggle('on', on); hb.setAttribute('aria-pressed', on ? 'true' : 'false'); hb.classList.remove('pop'); void hb.offsetWidth; hb.classList.add('pop');
+      var seen = false; try { seen = !!localStorage.getItem('shk_favnote'); } catch(x){}
+      if (on && !seen) { try { localStorage.setItem('shk_favnote','1'); } catch(x){} toast('به پسندیده‌ها اضافه شد؛ در همین مرورگر ذخیره می‌شود'); } else toast(on ? 'به پسندیده‌ها اضافه شد' : 'از پسندیده‌ها برداشته شد'); };
+    var tl = el('div','tl'); tl.appendChild(sh); tl.appendChild(hb);
+    var code = el('span','chip', w.code); top.appendChild(tl); top.appendChild(code); p.appendChild(top);
     var bt = el('div','bt');
     if (w.images.length > 1) {
       var th = el('div','thumbs');
@@ -400,6 +477,7 @@
       gl.appendChild(el('p','d', w.desc));
       var mb = el('button','more'); mb.type = 'button'; mb.setAttribute('aria-label','جزئیات بیشتر'); mb.onclick = function(e){ e.stopPropagation(); gl.classList.toggle('ex'); }; gl.appendChild(mb);
     }
+    if (w.basalam) { var bs = el('a','cta2 alt'); bs.innerHTML = '<span>خرید قسطی از باسلام</span>'; bs.href = w.basalam; bs.target = '_blank'; bs.rel = 'noopener noreferrer'; gl.appendChild(bs); }
     var acts = el('div','acts');
     var wa = el('a','cta2 wa'); wa.innerHTML = ICON_WA + '<span>ثبت درخواست سفارش</span>'; wa.target = '_blank'; wa.rel = 'noopener';
     wa.href = 'https://wa.me/989128942988?text=' + encodeURIComponent(orderText(w));
@@ -414,6 +492,11 @@
     var a = el('div','acts');
     var t = el('a','cta2'); t.innerHTML = ICON_TEL + '<span class="ct"><b>تماس برای سفارش</b><small>0912 894 2988</small></span>'; t.href = 'tel:09128942988';
     var w = el('a','cta2'); w.innerHTML = ICON_WA + '<span class="ct"><b>پیام در واتساپ</b></span>'; w.href = 'https://wa.me/989128942988'; w.target = '_blank'; w.rel = 'noopener';
+    if (S.cat==='fav') {
+      var fl = el('a','cta2'); fl.innerHTML = ICON_WA + '<span class="ct"><b>ارسال لیست پسندیده‌ها</b><small style="direction:rtl">به واتساپ شلف‌خاص</small></span>'; fl.target = '_blank'; fl.rel = 'noopener';
+      fl.href = 'https://wa.me/989128942988?text=' + encodeURIComponent(['سلام، این کارها را از کاتالوگ پسندیده‌ام:', ''].concat(S.list.map(function(x, i){ return fa(i+1) + '. ' + titleOf(x) + ' (' + x.code + ')\n' + workUrl(x); })).concat(['', 'لطفاً راهنمایی کنید.']).join('\n'));
+      a.insertBefore(fl, a.firstChild); p.appendChild(a); p.appendChild(el('p','note','پسندیده‌ها فقط در همین مرورگر روی همین دستگاه ذخیره می‌شوند.')); return p;
+    }
     a.appendChild(t); a.appendChild(w); p.appendChild(a); return p;
   }
   function pageFor(idx){
@@ -435,9 +518,9 @@
     return spread ? 'spread' : 'single';
   }
   function total(){ return S.mode==='spread' ? Math.ceil(S.pages.length / 2) : S.pages.length; }
-  function pageAt(idx){ return addCurl(addCurl(pageFor(idx), 'nx'), 'pv'); }
+  function pageAt(idx){ return addCurl(pageFor(idx), 'nx'); }
   function leftPage(c){ return addCurl(pageFor(2*c + 1), 'nx'); }     // Persian book: first page on the right
-  function rightPage(c){ return addCurl(pageFor(2*c), 'pv'); }
+  function rightPage(c){ return pageFor(2*c); }
   function render(){
     S.imgIdx = 0;
     if (S.mode==='spread') { setKid(slotL, leftPage(S.cur)); setKid(slotR, rightPage(S.cur)); }
@@ -458,21 +541,20 @@
   /* ---------- open / close ---------- */
   var openT;
   function openBook(catId, workId){
-    var list = works.filter(function(w){ return w.cat===catId; }); if (!list.length) return;
+    var list = listFor(catId); if (!list.length) return;
     cancelFlip();
     S.cat = catId; S.list = list; S.pages = list.concat([{end:true}]);
     var start = 0; if (workId) list.forEach(function(w, i){ if (w.id===workId) start = i; });
     book.style.transition = 'none'; $('cover').style.transition = 'none'; S.mode = layout(); book.className = 'book m-' + S.mode;
     S.cur = S.mode==='spread' ? (start >> 1) : start;
-    var ci = 0; cats.forEach(function(c, i){ if (c.id===catId) ci = i; });
-    var before = cats.slice(0, ci).filter(function(c){ return works.some(function(w){ return w.cat===c.id; }); }).length;
+    var before = 0; entries().forEach(function(c, i){ if (c.id===catId) before = i; });
     $('rTitle').textContent = catName(catId); setKid($('cvFront'), coverArt({name: catName(catId)}, list, before));
     render();
     reader.classList.add('on'); document.body.style.overflow = 'hidden';
     void book.offsetWidth; book.style.transition = ''; $('cover').style.transition = ''; void book.offsetWidth; clearTimeout(openT);
     openT = setTimeout(function(){ book.classList.add('open'); showHint(); }, reduce ? 20 : 700);
   }
-  function closeBook(){ cancelFlip(); reader.classList.remove('on'); book.classList.remove('open'); document.body.style.overflow = ''; clearTimeout(openT); S.cat = null; }
+  function closeBook(){ var wasFav = S.cat==='fav' || reader.classList.contains('on'); cancelFlip(); reader.classList.remove('on'); book.classList.remove('open'); document.body.style.overflow = ''; clearTimeout(openT); S.cat = null; if (wasFav && cats.length) renderShelf(); }
   function leave(){ if (history.state && history.state.reader) history.back(); else { try { history.replaceState(null, '', location.pathname); } catch(e){} closeBook(); } }
   $('rClose').onclick = leave;
   var hintT; function showHint(){ var h = $('hint'); h.classList.add('on'); clearTimeout(hintT); hintT = setTimeout(function(){ h.classList.remove('on'); }, 4200); }
@@ -545,10 +627,11 @@
   function bump(dir){ if (book.animate) book.animate([{transform:'translateX(0)'},{transform:'translateX(' + (dir>0?10:-10) + 'px)'},{transform:'translateX(0)'}], {duration:260, easing:'ease-out'}); }
 
   /* drag to turn */
-  var drag = null;
+  var drag = null, swallow = false;
+  book.addEventListener('click', function(e){ if (swallow) { e.preventDefault(); e.stopPropagation(); swallow = false; } }, true);
+  book.addEventListener('dragstart', function(e){ e.preventDefault(); });
   book.addEventListener('pointerdown', function(e){
     if (!book.classList.contains('open') || S.flip || e.button > 0) return;
-    if (e.target.closest && e.target.closest('a,button,input,.thumbs,.gl')) { drag = null; return; }
     drag = {x:e.clientX, y:e.clientY, id:e.pointerId, on:false, lastX:e.clientX, lastT:performance.now(), v:0};
   });
   window.addEventListener('pointermove', function(e){
@@ -558,7 +641,7 @@
       if (Math.abs(dx) < 9 || Math.abs(dx) < Math.abs(dy) * 1.1) { if (Math.abs(dy) > 14) drag = null; return; }
       drag.dir = dx > 0 ? 1 : -1;
       if (!beginFlip(drag.dir)) { drag = null; return; }
-      drag.on = true; drag.x = e.clientX - (dx > 0 ? 9 : -9); try { book.setPointerCapture(e.pointerId); } catch(x){}
+      drag.on = true; swallow = true; drag.x = e.clientX - (dx > 0 ? 9 : -9); try { book.setPointerCapture(e.pointerId); } catch(x){}
       $('hint').classList.remove('on');
     }
     var span = (S.mode==='spread' ? book.offsetWidth / 2 : book.offsetWidth) * .85;
@@ -567,7 +650,7 @@
     setT(p);
   });
   function dragEnd(e){
-    if (!drag || (e && e.pointerId !== drag.id)) return; var d = drag; drag = null; if (!d.on || !S.flip) return;
+    if (!drag || (e && e.pointerId !== drag.id)) return; var d = drag; drag = null; if (d.on) setTimeout(function(){ swallow = false; }, 60); if (!d.on || !S.flip) return;
     var commit = S.flip.t > .32 || d.v > .6; if (d.v < -.6) commit = false;
     tween(commit ? 1 : 0, Math.max(160, 650 * (commit ? 1 - S.flip.t : S.flip.t) + 120), function(){ endFlip(commit); });
   }
@@ -592,14 +675,15 @@
 
   function fromHash(){
     var h = decodeURIComponent((location.hash||'').slice(1)).split('/'), cid = h[0], wid = h[1];
-    if (cid && cats.some(function(c){ return c.id===cid; })) { if (!reader.classList.contains('on') || S.cat !== cid) openBook(cid, wid); }
+    if (cid && isCat(cid)) { if (!reader.classList.contains('on') || S.cat !== cid) openBook(cid, wid); }
     else closeBook();
   }
   window.addEventListener('popstate', fromHash); window.addEventListener('hashchange', fromHash);
 
+  observe();
   fetch('catalog.json?v=' + Date.now()).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
     cats = d.categories || []; works = (d.works || []).filter(function(w){ return w.images && w.images.length; });
-    assignCodes(); renderShelf(); fromHash();
+    assignCodes(); renderShelf(); observe(); fromHash();
   }).catch(function(){ $('shelf').innerHTML = '<div class="empty"><b>بارگذاری نشد</b>صفحه را از لینک اصلی سایت باز کنید.</div>'; });
 })();
 </script>
