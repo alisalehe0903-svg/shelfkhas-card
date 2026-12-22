@@ -69,6 +69,24 @@
     background:linear-gradient(135deg,#c48f55,#8a5a2b); box-shadow:0 10px 20px rgba(120,70,25,.3), inset 0 1px 0 rgba(255,255,255,.3); }
   .call svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 
+
+  .search { position:relative; max-width:460px; margin:22px auto 0; }
+  .search > svg { position:absolute; top:50%; right:16px; width:19px; height:19px; margin-top:-9.5px; fill:none; stroke:var(--hi); stroke-width:1.9; stroke-linecap:round; pointer-events:none; }
+  .search input { width:100%; min-height:52px; padding:0 46px 0 16px; border-radius:16px; border:1px solid rgba(181,121,74,.45); background:rgba(255,253,248,.85); color:var(--ink); font:inherit; font-size:15px; box-shadow:0 8px 18px rgba(90,59,34,.1), inset 0 1px 0 #fff; -webkit-appearance:none; appearance:none; }
+  .search input::placeholder { color:#a39080; font-size:13.5px; }
+  .search input:focus { outline:2px solid rgba(181,121,74,.55); outline-offset:2px; }
+  .res { position:absolute; z-index:20; top:58px; left:0; right:0; max-height:340px; overflow:auto; border-radius:16px; background:rgba(255,253,248,.98); border:1px solid rgba(181,121,74,.35); box-shadow:0 18px 36px rgba(58,36,18,.25); padding:6px; }
+  .res button { display:flex; align-items:center; gap:12px; width:100%; padding:7px 8px; border:0; border-radius:11px; background:none; cursor:pointer; text-align:right; }
+  .res button:hover, .res button:focus-visible { background:#f3e9d8; outline:none; }
+  .res img { flex:none; width:48px; height:48px; border-radius:9px; object-fit:cover; background:#e8dcc6; }
+  .res b { display:block; font-size:14px; line-height:1.5; } .res small { display:block; color:var(--muted); font-size:12px; line-height:1.4; }
+  .res .none { padding:14px; text-align:center; color:var(--muted); font-size:13.5px; }
+  .orderbox { display:grid; gap:12px; max-width:420px; margin:44px auto 0; }
+  .cta2.big { min-height:68px; font-size:17px; padding:0 20px; border-radius:16px; gap:14px; box-shadow:0 12px 26px rgba(59,42,30,.18), inset 0 1px 0 rgba(255,255,255,.6); }
+  .cta2.big .ct b { font-weight:800; font-size:17px; } .cta2.big .ct small { font-size:14.5px; }
+  .toast { position:fixed; z-index:80; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translate(-50%,20px); opacity:0; pointer-events:none; padding:10px 18px; border-radius:999px; background:rgba(40,26,14,.92); color:#fff8ec; font-size:13.5px; font-weight:700; transition:opacity .3s, transform .3s; }
+  .toast.on { opacity:1; transform:translate(-50%,0); }
+
   /* ================= reader ================= */
   .reader { position:fixed; inset:0; z-index:40; display:none; flex-direction:column; overflow:hidden;
     background:radial-gradient(80% 60% at 30% 10%, #f1e8d8, rgba(241,232,216,0) 70%), radial-gradient(90% 70% at 50% 100%, #b8aa95, rgba(184,170,149,0) 70%), #d9cfbf; }
@@ -120,54 +138,73 @@
 
   /* ----- pages ----- */
   .page { position:absolute; inset:0; overflow:hidden; background:var(--paper); }
-  .page .folio { position:absolute; bottom:.7em; left:0; right:0; text-align:center; font-size:.78em; color:var(--muted); letter-spacing:.1em; pointer-events:none; }
-  .photo { background:#e8dcc6; }
-  .photo .ph { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:opacity .35s ease; cursor:zoom-in; }
-  .photo .ph.sw { opacity:0; }
-  .photo::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(30,18,8,0) 62%,rgba(30,18,8,.4)); }
-  .photo .plate { position:absolute; z-index:2; right:1.1em; bottom:2.2em; max-width:62%; padding:.7em 1em .75em; background:rgba(255,253,248,.93); border-radius:.3em; box-shadow:0 .5em 1.2em rgba(30,18,8,.25); }
-  .photo .plate small { display:block; font-size:.72em; color:var(--hi); letter-spacing:.14em; font-weight:700; }
-  .photo .plate b { display:block; font-size:1.05em; line-height:1.5; font-weight:800; }
-  .photo .thumbs { position:absolute; z-index:2; left:1em; bottom:2.1em; display:flex; gap:.45em; }
-  .photo .thumbs button { width:2.8em; height:2.8em; padding:0; border:2px solid rgba(255,255,255,.75); border-radius:.35em; overflow:hidden; cursor:pointer; background:#ccc; opacity:.85; box-shadow:0 .2em .5em rgba(0,0,0,.3); }
-  .photo .thumbs button[aria-current="true"] { border-color:#fff; opacity:1; transform:translateY(-.2em); }
-  .photo .thumbs img { width:100%; height:100%; object-fit:cover; display:block; }
-  .photo .folio { color:#fff; z-index:2; }
+  .blank { background:linear-gradient(90deg,#f7f0e2,#fffdf8); }
+  .work { background:linear-gradient(160deg,#efe6d6,#d9ccb6); }
+  .work .ph { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:center 38%; transition:opacity .35s ease; cursor:zoom-in; }
+  .work .ph.sw { opacity:0; }
+  .work .top { position:absolute; z-index:3; top:.8em; left:.8em; right:.8em; display:flex; justify-content:space-between; align-items:center; pointer-events:none; }
+  .work .top > * { pointer-events:auto; }
+  .chip, .rb { background:rgba(255,250,242,.55); border:1px solid rgba(255,255,255,.6); box-shadow:0 .3em .9em rgba(30,18,8,.16); }
+  .chip { padding:.15em .8em; border-radius:999px; font-size:.82em; font-weight:800; letter-spacing:.06em; color:#3b2a1e; direction:ltr; }
+  .rb { width:2.7em; height:2.7em; padding:0; border-radius:50%; display:grid; place-items:center; cursor:pointer; color:#3b2a1e; }
+  .rb svg { width:1.25em; height:1.25em; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .bt { position:absolute; z-index:3; left:.8em; right:.8em; bottom:.8em; display:flex; flex-direction:column; gap:.6em; pointer-events:none; }
+  .bt > * { pointer-events:auto; }
+  .thumbs { display:flex; gap:.45em; }
+  .thumbs button { width:2.9em; height:2.9em; padding:0; border:2px solid rgba(255,255,255,.8); border-radius:.4em; overflow:hidden; cursor:pointer; background:#ccc; opacity:.85; box-shadow:0 .2em .5em rgba(0,0,0,.3); }
+  .thumbs button[aria-current="true"] { border-color:#fff; opacity:1; transform:translateY(-.2em); }
+  .thumbs img { width:100%; height:100%; object-fit:cover; display:block; }
+  .gl { padding:.85em 1em .9em; border-radius:1em; color:#2a1b10; background:rgba(255,250,242,.6); border:1px solid rgba(255,255,255,.65); box-shadow:0 .6em 1.6em rgba(30,18,8,.22);
+    -webkit-backdrop-filter:blur(16px) saturate(1.35); backdrop-filter:blur(16px) saturate(1.35); max-height:72%; overflow:hidden; }
+  .book.flipping .gl { -webkit-backdrop-filter:none; backdrop-filter:none; background:rgba(255,250,242,.82); }
+  .gl.ex { overflow-y:auto; scrollbar-width:none; } .gl.ex::-webkit-scrollbar { display:none; }
+  .gl .row1 { display:flex; align-items:baseline; justify-content:space-between; gap:.8em; }
+  .gl .cat { font-size:.78em; font-weight:800; letter-spacing:.12em; color:var(--hi); }
+  .gl .pr { font-size:.95em; font-weight:800; color:var(--hi); white-space:nowrap; }
+  .gl h2 { margin:.05em 0 0; font-size:1.4em; line-height:1.4; font-weight:800; letter-spacing:-.01em; }
+  .gl .meta { margin:.1em 0 0; font-size:.88em; color:#5a4332; font-weight:600; }
+  .gl .d { margin:.3em 0 0; font-size:.9em; line-height:1.85; color:#4a3626; white-space:pre-line; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .gl.ex .d { -webkit-line-clamp:unset; display:block; }
+  .gl .more { display:block; margin:.1em auto -.2em; width:2.2em; height:.9em; border:0; background:none; cursor:pointer; padding:0; color:#6a4a2e; }
+  .gl .more::before { content:""; display:block; width:.55em; height:.55em; margin:.1em auto 0; border-left:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(-45deg); transition:transform .3s; }
+  .gl.ex .more::before { transform:rotate(135deg); margin-top:.3em; }
+  .gl .acts { display:flex; gap:.55em; margin-top:.7em; }
+  .gl .acts .wa { flex:1.7; } .gl .acts .tel { flex:1; }
 
-  .info { display:flex; flex-direction:column; padding:1.6em 1.8em 2.6em; gap:.7em; background:linear-gradient(180deg,#fffdf8,#faf3e6); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; }
-  .info::-webkit-scrollbar { display:none; }
-  .info .hd { display:flex; align-items:center; justify-content:space-between; font-size:.8em; color:var(--muted); }
-  .info .hd .lg { display:flex; align-items:center; gap:.5em; color:var(--ink); font-weight:800; font-family:"Bodoni 72",Didot,Georgia,serif; letter-spacing:.06em; }
-  .info .hd .lg img { width:1.9em; height:1.9em; border-radius:50%; object-fit:cover; }
-  .info .tag { margin-top:.9em; font-size:.8em; font-weight:800; letter-spacing:.14em; color:var(--hi); }
-  .info h2 { margin:0; font-size:1.95em; line-height:1.4; font-weight:800; letter-spacing:-.01em; }
-  .info .rule { width:3.4em; height:2px; background:var(--foil); border-radius:2px; margin:.1em 0 .1em; flex:none; }
-  .info .desc { margin:0; font-size:.98em; line-height:2; color:#5d4a3b; white-space:pre-line; }
-  .specs { margin:.3em 0 0; border-top:1px solid var(--line); flex:none; }
-  .specs div { display:flex; justify-content:space-between; gap:1em; padding:.55em 0; border-bottom:1px solid var(--line); font-size:.95em; }
-  .specs dt { color:var(--muted); } .specs dd { margin:0; font-weight:700; text-align:left; }
-  .price { display:flex; align-items:baseline; gap:.6em; margin-top:.2em; flex:none; }
-  .price small { color:var(--muted); font-size:.82em; } .price b { font-size:1.6em; background:var(--foil); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .acts { margin-top:auto; padding-top:.8em; display:flex; gap:.6em; flex:none; }
-  .acts a { flex:1; white-space:nowrap; min-width:0; display:flex; align-items:center; justify-content:center; gap:.5em; min-height:3.1em; border-radius:.5em; text-decoration:none; font-weight:800; font-size:.95em; }
-  .acts .wa { flex:2; color:#fff8ec; background:linear-gradient(135deg,#c48f55,#8a5a2b); box-shadow:0 .4em .9em rgba(120,70,25,.28), inset 0 1px 0 rgba(255,255,255,.28); }
-  .acts .tel { color:var(--hi); border:1px solid rgba(138,90,43,.45); background:transparent; }
-  .acts svg { width:1.25em; height:1.25em; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-  .endp { align-items:center; justify-content:center; text-align:center; }
-  .endp img.big { width:6.4em; height:6.4em; border-radius:50%; object-fit:cover; box-shadow:0 0 0 .2em var(--paper), 0 0 0 .26em rgba(181,121,74,.6), 0 .8em 1.6em rgba(90,59,34,.25); }
-  .endp .acts { width:100%; } .endp h2 { font-size:1.6em; } .endp .desc { max-width:22em; }
-  .endp.brandpg { background:linear-gradient(160deg,#4a2d1a,#2e1b0f); color:#f4e1bd; }
-  .endp.brandpg h2 { color:#f4e1bd; } .endp.brandpg .desc { color:#e3c9a0; }
+  /* same look and motion as the main call button of the card */
+  .cta2 { position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:.55em; min-height:3em; padding:0 1em; border-radius:1em; text-decoration:none; font-weight:800; font-size:.95em; color:#33241a; white-space:nowrap; min-width:0;
+    background:radial-gradient(120% 160% at 85% -20%, rgba(255,255,255,.6) 0%, rgba(255,255,255,0) 45%), linear-gradient(135deg,#fbf3e4 0%,#f3e4c8 46%,#e3c795 100%);
+    border:1px solid rgba(181,121,74,.45); box-shadow:0 .6em 1.3em rgba(59,42,30,.18), inset 0 1px 0 rgba(255,255,255,.6); transition:transform .12s ease; }
+  .cta2:active { transform:scale(.985); }
+  .cta2::before { content:""; position:absolute; inset:-40%; pointer-events:none; background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(138,90,43,.16) 50%,rgba(255,255,255,0) 60%); }
+  .cta2::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%); transform:translateX(130%); }
+  .cta2 svg { flex:none; width:1.35em; height:1.35em; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .cta2 .ct { display:block; line-height:1.5; text-align:center; }
+  .cta2 .ct small { display:block; font-weight:600; font-size:.88em; opacity:.82; letter-spacing:.03em; direction:ltr; }
+  @media (prefers-reduced-motion: no-preference) {
+    .cta2::before { animation:cardSheen 5.5s ease-in-out infinite; }
+    .cta2::after { animation:sweep 6.5s ease-in-out 2.2s infinite; }
+    .book.flipping .cta2::before, .book.flipping .cta2::after { animation-play-state:paused; }
+  }
+  @keyframes cardSheen { 0%,100% { transform:translateX(-30%); } 50% { transform:translateX(30%); } }
+  @keyframes sweep { 0% { transform:translateX(130%); } 20%,100% { transform:translateX(-130%); } }
+
+  .endp { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:.8em; padding:2em 1.6em; background:linear-gradient(160deg,#4a2d1a,#2e1b0f); color:#f4e1bd; }
+  .endp img.big { width:6.4em; height:6.4em; border-radius:50%; object-fit:cover; box-shadow:0 0 0 .2em #3a2412, 0 0 0 .26em rgba(214,165,106,.7), 0 .8em 1.6em rgba(0,0,0,.4); }
+  .endp h2 { margin:.2em 0 0; font-size:1.7em; color:#f4e1bd; }
+  .endp p { margin:0; max-width:22em; line-height:2; color:#e3c9a0; font-size:.95em; }
+  .endp .acts { display:flex; flex-direction:column; gap:.6em; width:min(100%,18em); margin-top:.6em; }
+  .endp .cta2 { font-size:1em; }
+  .page .folio { position:absolute; z-index:2; bottom:.25em; left:0; right:0; text-align:center; font-size:.7em; color:rgba(60,40,24,.55); letter-spacing:.1em; pointer-events:none; }
 
   /* dog-ear corners (page turn handles) */
   .curl { position:absolute; z-index:7; bottom:0; width:3.4em; height:3.4em; padding:0; border:0; background:none; cursor:pointer; }
-  .curl::before { content:""; position:absolute; bottom:0; width:1.7em; height:1.7em; transition:width .25s ease,height .25s ease; box-shadow:0 0 .5em rgba(0,0,0,.25); }
+  .curl::before { content:""; position:absolute; bottom:0; width:1.7em; height:1.7em; transition:width .25s ease,height .25s ease; }
   .curl.nx { left:0; } .curl.pv { right:0; }
   .curl.nx::before { left:0; background:linear-gradient(45deg,#c9b99b 0 50%,rgba(0,0,0,0) 50%); border-top-right-radius:.5em; box-shadow:.15em -.15em .4em rgba(0,0,0,.2); }
   .curl.pv::before { right:0; background:linear-gradient(315deg,#c9b99b 0 50%,rgba(0,0,0,0) 50%); border-top-left-radius:.5em; box-shadow:-.15em -.15em .4em rgba(0,0,0,.2); }
   @media (hover:hover) { .curl:hover::before { width:2.5em; height:2.5em; } }
   .curl[disabled] { display:none; }
-  .page .curl { }
 
   /* cover that opens */
   .cover { position:absolute; top:0; height:100%; z-index:9; transform-origin:right center; transform-style:preserve-3d; transition:transform 1.4s cubic-bezier(.55,.04,.2,1), opacity .4s ease 1.05s; will-change:transform; }
@@ -201,8 +238,16 @@
     <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
     <p>یک جلد را باز کنید و ورق بزنید</p>
   </header>
+  <div class="search" id="searchbox">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    <input id="q" type="search" placeholder="جستجوی کار با اسم یا کد (مثلاً TVW012)" autocomplete="off" enterkeyhint="search" aria-label="جستجوی کار">
+    <div class="res" id="res" hidden></div>
+  </div>
   <section class="shelf" id="shelf" aria-live="polite"></section>
-  <a class="call" href="tel:09128942988"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>برای سفارش تماس بگیرید</a>
+  <div class="orderbox">
+    <a class="cta2 big" href="tel:09128942988"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="ct"><b>تماس برای سفارش</b><small>0912 894 2988</small></span></a>
+    <a class="cta2 big" href="https://wa.me/989128942988" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.4 2.4 2.6 4.6 5 5l1.2-1.2-2-1-.8.8c-1-.4-1.8-1.2-2.2-2.2l.8-.8-1-2z"/></svg><span class="ct"><b>پیام در واتساپ</b><small style="direction:rtl">درخواست سفارش و مشاوره</small></span></a>
+  </div>
 </main>
 
 <div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="کاتالوگ">
@@ -223,6 +268,8 @@
   <div class="foot"><span class="pn" id="pn"></span><span class="hint" id="hint">برای ورق زدن صفحه را بکشید</span></div>
 </div>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="نمایش عکس">
   <div class="lb-bar"><button id="lbClose" type="button" aria-label="بستن">✕</button><span id="lbCount"></span></div>
   <div class="lb-stage"><button class="nav prev" id="lbPrev" type="button" aria-label="قبلی">›</button><img id="lbImg" alt=""><button class="nav next" id="lbNext" type="button" aria-label="بعدی">‹</button></div>
@@ -240,19 +287,38 @@
   function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt!=null) e.textContent = txt; return e; }
   function setKid(slot, node){ while (slot.firstChild) slot.removeChild(slot.firstChild); if (node) slot.appendChild(node); }
   function svg(path){ return '<svg viewBox="0 0 24 24" aria-hidden="true">' + path + '</svg>'; }
-  var ICON_WA = svg('<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.4 2.4 2.600 4.600 5 5l1.200-1.200-2-1-.8.800c-1-.4-1.800-1.200-2.200-2.200l.8-.8-1-2z"/>');
-  var ICON_TEL = svg('<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>');
+  var ICON_WA = svg('<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.4 2.4 2.6 4.6 5 5l1.2-1.2-2-1-.8.8c-1-.4-1.8-1.2-2.2-2.2l.8-.8-1-2z"/>');
+  var ICON_TEL = svg('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>');
+  var ICON_SHARE = svg('<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/>');
+  function toast(msg){ var t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function(){ t.classList.remove('on'); }, 2200); }
 
-  /* ================= cover artwork ================= */
+  /* ---------- codes (TVW012 ...) : stable, oldest work = 001 ---------- */
+  function prefixOf(id){ return (String(id).replace(/[^a-z]/gi,'').slice(0,3) || 'WRK').toUpperCase(); }
+  function assignCodes(){
+    cats.forEach(function(c){
+      var list = works.filter(function(w){ return w.cat===c.id; }), max = 0;
+      list.forEach(function(w){ var m = /(\d+)$/.exec(w.code || ''); if (m) max = Math.max(max, +m[1]); });
+      for (var i = list.length - 1; i >= 0; i--) { var w = list[i]; if (!w.code) { max++; w.code = prefixOf(c.id) + ('000' + max).slice(-3); } }
+    });
+  }
+  function norm(s){
+    return String(s||'').toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\u200c/g,' ')
+      .replace(/[۰-۹]/g,function(d){ return d.charCodeAt(0)-1776; }).replace(/[٠-٩]/g,function(d){ return d.charCodeAt(0)-1632; }).replace(/\s+/g,' ').trim();
+  }
+  function hay(w){ var code = (w.code||'').toLowerCase(), m = /^([a-z]+)0*(\d+)$/.exec(code);
+    return norm([w.title, w.code, m ? m[1] + m[2] : '', catName(w.cat), w.desc, w.material, w.color, w.size].join(' ')); }
+  var titleOf = function(w){ return w.title || (catName(w.cat) + ' ' + fa(parseInt((/(\d+)$/.exec(w.code||'')||[0,0])[1],10) || 1)); };
+  function workUrl(w){ return location.href.split('#')[0] + '#' + w.cat + '/' + w.id; }
+
+  /* ---------- cover artwork ---------- */
   function coverArt(c, list, v){
     var wrap = el('div','cvr'); var i = el('div','cvi v' + (v%3)); wrap.appendChild(i);
     var win = el('div','win'); win.style.backgroundImage = 'url("' + thumb(list[0].images[0]) + '")';
     var seal = el('img','sl'); seal.src = 'logo.jpg'; seal.alt = '';
-    var h3 = el('h3', c.name.length > 12 ? 'lg' : '', c.name); i.appendChild(seal); i.appendChild(win); i.appendChild(h3); i.appendChild(el('p','','کاتالوگ · ' + fa(list.length) + ' کار')); i.appendChild(el('i','sp'));
+    var h3 = el('h3', c.name.length > 12 ? 'lg' : '', c.name); i.appendChild(seal); i.appendChild(win); i.appendChild(h3);
+    i.appendChild(el('p','','کاتالوگ · ' + fa(list.length) + ' کار')); i.appendChild(el('i','sp'));
     return wrap;
   }
-
-  /* ================= landing shelf ================= */
   function renderShelf(){
     var shelf = $('shelf'); shelf.innerHTML = ''; var n = 0;
     cats.forEach(function(c){
@@ -262,21 +328,62 @@
       b.onclick = function(){ try { history.pushState({reader:1}, '', '#' + c.id); } catch(e){} openBook(c.id); };
       w.appendChild(b); shelf.appendChild(w);
     });
-    if (!n) shelf.innerHTML = '<div class="empty"><b>به‌زودی</b>نمونه کارها به‌زودی اضافه می‌شود.</div>';
+    if (!n) { shelf.innerHTML = '<div class="empty"><b>به‌زودی</b>نمونه کارها به‌زودی اضافه می‌شود.</div>'; $('searchbox').style.display = 'none'; }
   }
 
-  /* ================= pages ================= */
+  /* ---------- search ---------- */
+  var q = $('q'), res = $('res');
+  function runSearch(){
+    var t = norm(q.value); if (!t) { res.hidden = true; return []; }
+    var toks = t.split(' '); var hits = works.filter(function(w){ var h = w._h || (w._h = hay(w)); return toks.every(function(k){ return h.indexOf(k) > -1; }); }).slice(0, 8);
+    res.innerHTML = '';
+    if (!hits.length) { res.appendChild(el('div','none','کاری با این مشخصات پیدا نشد.')); }
+    hits.forEach(function(w){
+      var b = el('button'); b.type = 'button'; var im = el('img'); im.src = thumb(w.images[0]); im.alt = ''; im.loading = 'lazy';
+      var d = el('span'); d.appendChild(el('b','',titleOf(w))); d.appendChild(el('small','', catName(w.cat) + ' · ' + w.code));
+      b.appendChild(im); b.appendChild(d);
+      b.onclick = function(){ res.hidden = true; q.blur(); try { history.pushState({reader:1}, '', '#' + w.cat + '/' + w.id); } catch(e){} openBook(w.cat, w.id); };
+      res.appendChild(b);
+    });
+    res.hidden = false; return hits;
+  }
+  q.addEventListener('input', runSearch); q.addEventListener('focus', function(){ if (q.value) runSearch(); });
+  q.addEventListener('keydown', function(e){ if (e.key==='Enter') { e.preventDefault(); var b = res.querySelector('button'); if (b) b.click(); } else if (e.key==='Escape') { res.hidden = true; } });
+  document.addEventListener('click', function(e){ if (!$('searchbox').contains(e.target)) res.hidden = true; });
+
+  /* ---------- images ---------- */
   var cache = {};
   function warm(src){ if (!src || cache[src]) return; var im = new Image(); im.decoding = 'async'; im.src = src; cache[src] = im; if (im.decode) im.decode().catch(function(){}); }
-  function titleOf(w, k){ return w.title || (catName(w.cat) + ' ' + fa(k+1)); }
+  function tint(page, img){
+    function go(){ try { var c = document.createElement('canvas'); c.width = c.height = 6; var x = c.getContext('2d'); x.drawImage(img, 0, 0, 6, 6); var d = x.getImageData(0,0,6,6).data, r=0,g=0,b=0,n=0;
+      for (var i=0;i<d.length;i+=4){ r+=d[i]; g+=d[i+1]; b+=d[i+2]; n++; } r/=n; g/=n; b/=n;
+      var mx = function(v,k){ return Math.round(v*(1-k) + 244*k); }, mn = function(v,k){ return Math.round(v*(1-k) + 60*k); };
+      page.style.background = 'linear-gradient(160deg, rgb(' + mx(r,.55) + ',' + mx(g,.55) + ',' + mx(b,.55) + '), rgb(' + mn(r,.18) + ',' + mn(g,.18) + ',' + mn(b,.18) + '))'; } catch(e){} }
+    if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, {once:true});
+  }
 
-  function photoPage(w, k, folioN){
-    var p = el('div','page photo');
-    if (w.end) { return brandPage(); }
-    var img = el('img','ph'); img.src = w.images[0].s; img.alt = titleOf(w,k); img.decoding = 'async'; img.draggable = false;
-    img.onclick = function(){ openZoom(w.images, S.imgIdx || 0); };
-    p.appendChild(img);
-    var plate = el('div','plate'); plate.appendChild(el('small','',catName(w.cat))); plate.appendChild(el('b','',titleOf(w,k))); p.appendChild(plate);
+  /* ---------- pages ---------- */
+  var S = {mode:'single', list:[], pages:[], cur:0, flip:null, imgIdx:0, cat:null, raf:0};
+  function orderText(w){
+    var l = ['سلام، درخواست سفارش این کار رو دارم:', '', 'نام: ' + titleOf(w), 'کد: ' + w.code, 'دسته: ' + catName(w.cat)];
+    if (w.size) l.push('ابعاد: ' + w.size); if (w.material) l.push('جنس: ' + w.material); if (w.color) l.push('رنگ: ' + w.color);
+    l.push('لینک: ' + workUrl(w), '', 'لطفاً راهنمایی کنید.'); return l.join('\n');
+  }
+  function shareWork(w){
+    var data = {title: titleOf(w) + ' | شلف‌خاص', text: titleOf(w) + ' (' + w.code + ') از کاتالوگ شلف‌خاص', url: workUrl(w)};
+    if (navigator.share) { navigator.share(data).catch(function(){}); return; }
+    var url = data.url, done = function(){ toast('لینک این کار کپی شد'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function(){ prompt('لینک کار:', url); });
+    else { var ta = el('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch(e){ prompt('لینک کار:', url); } document.body.removeChild(ta); }
+  }
+  function workPage(w, idx){
+    var p = el('div','page work');
+    var img = el('img','ph'); img.src = w.images[0].s; img.alt = titleOf(w); img.decoding = 'async'; img.draggable = false;
+    img.onclick = function(){ openZoom(w.images, S.imgIdx || 0); }; p.appendChild(img); tint(p, img);
+    var top = el('div','top'); var sh = el('button','rb'); sh.type = 'button'; sh.setAttribute('aria-label','اشتراک‌گذاری این کار'); sh.innerHTML = ICON_SHARE;
+    sh.onclick = function(e){ e.stopPropagation(); shareWork(w); };
+    var code = el('span','chip', w.code); top.appendChild(sh); top.appendChild(code); p.appendChild(top);
+    var bt = el('div','bt');
     if (w.images.length > 1) {
       var th = el('div','thumbs');
       w.images.forEach(function(im, j){ var b = el('button'); b.type = 'button'; b.setAttribute('aria-label','عکس ' + fa(j+1)); if (!j) b.setAttribute('aria-current','true');
@@ -284,45 +391,41 @@
         b.onclick = function(e){ e.stopPropagation(); S.imgIdx = j; img.classList.add('sw'); setTimeout(function(){ img.src = im.s; img.classList.remove('sw'); }, 160);
           Array.prototype.forEach.call(th.children, function(x){ x.removeAttribute('aria-current'); }); b.setAttribute('aria-current','true'); };
         th.appendChild(b); });
-      p.appendChild(th);
+      bt.appendChild(th);
     }
-    p.appendChild(el('div','folio', fa(folioN)));
-    return p;
-  }
-  function brandPage(){
-    var p = el('div','page info endp brandpg'); var i = el('img','big'); i.src = 'logo.jpg'; i.alt = ''; p.appendChild(i);
-    var t = el('h2','','شلف‌خاص'); p.appendChild(t); p.appendChild(el('p','desc','طراحی و ساخت سفارشی\nمحصولات MDF و دکوراسیون منزل')); return p;
-  }
-  function infoPage(w, k, folioN){
-    if (w.end) {
-      var e = el('div','page info endp'); e.appendChild(el('div','tag','پایان کاتالوگ')); e.appendChild(el('h2','','کار بعدی، کار شماست'));
-      e.appendChild(el('div','rule')); e.appendChild(el('p','desc','اگر طرحی در ذهن دارید یا یکی از این کارها را پسندیده‌اید، با ما در تماس باشید تا متناسب با فضای شما بسازیم.'));
-      var a = el('div','acts'); var wa = el('a','wa'); wa.innerHTML = ICON_WA + '<span>گفتگو در واتساپ</span>'; wa.href = 'https://wa.me/989128942988'; wa.target = '_blank'; wa.rel = 'noopener';
-      var tel = el('a','tel'); tel.innerHTML = ICON_TEL + '<span>تماس</span>'; tel.href = 'tel:09128942988'; a.appendChild(wa); a.appendChild(tel); e.appendChild(a); e.appendChild(el('div','folio',fa(folioN))); return e;
+    var gl = el('div','gl'); var r1 = el('div','row1'); r1.appendChild(el('span','cat', catName(w.cat))); if (w.price) r1.appendChild(el('span','pr', w.price)); gl.appendChild(r1);
+    gl.appendChild(el('h2','', titleOf(w)));
+    var meta = [w.size, w.material, w.color].filter(Boolean).join(' · '); if (meta) gl.appendChild(el('p','meta', meta));
+    if (w.desc) {
+      gl.appendChild(el('p','d', w.desc));
+      var mb = el('button','more'); mb.type = 'button'; mb.setAttribute('aria-label','جزئیات بیشتر'); mb.onclick = function(e){ e.stopPropagation(); gl.classList.toggle('ex'); }; gl.appendChild(mb);
     }
-    var p = el('div','page info');
-    var hd = el('div','hd'); var lg = el('span','lg'); var li = el('img'); li.src = 'logo.jpg'; li.alt = ''; lg.appendChild(li); var nm = el('span','','shelfkhas'); nm.setAttribute('lang','en'); lg.appendChild(nm);
-    hd.appendChild(lg); hd.appendChild(el('span','', fa(k+1) + ' / ' + fa(S.list.length))); p.appendChild(hd);
-    p.appendChild(el('div','tag', catName(w.cat)));
-    p.appendChild(el('h2','', titleOf(w,k))); p.appendChild(el('div','rule'));
-    p.appendChild(el('p','desc', w.desc || 'طراحی و ساخت سفارشی، متناسب با ابعاد و نیاز فضای شما.'));
-    var dl = el('dl','specs');
-    [['دسته', catName(w.cat)], ['ابعاد', w.size], ['جنس', w.material], ['رنگ', w.color]].forEach(function(r){ if (!r[1]) return; var d = el('div'); d.appendChild(el('dt','',r[0])); d.appendChild(el('dd','',r[1])); dl.appendChild(d); });
-    p.appendChild(dl);
-    if (w.price) { var pr = el('div','price'); pr.appendChild(el('small','','قیمت')); pr.appendChild(el('b','',w.price)); p.appendChild(pr); }
     var acts = el('div','acts');
-    var wa2 = el('a','wa'); wa2.innerHTML = ICON_WA + '<span>سفارش مشابه در واتساپ</span>'; wa2.target = '_blank'; wa2.rel = 'noopener';
-    wa2.href = 'https://wa.me/989128942988?text=' + encodeURIComponent('سلام، درباره‌ی «' + titleOf(w,k) + '» از کاتالوگ شلف‌خاص می‌خوام اطلاعات بگیرم.');
-    var tl = el('a','tel'); tl.innerHTML = ICON_TEL + '<span>تماس</span>'; tl.href = 'tel:09128942988';
-    acts.appendChild(wa2); acts.appendChild(tl); p.appendChild(acts);
-    p.appendChild(el('div','folio', fa(folioN)));
+    var wa = el('a','cta2 wa'); wa.innerHTML = ICON_WA + '<span>ثبت درخواست سفارش</span>'; wa.target = '_blank'; wa.rel = 'noopener';
+    wa.href = 'https://wa.me/989128942988?text=' + encodeURIComponent(orderText(w));
+    var tl = el('a','cta2 tel'); tl.innerHTML = ICON_TEL + '<span>تماس</span>'; tl.href = 'tel:09128942988';
+    acts.appendChild(wa); acts.appendChild(tl); gl.appendChild(acts); bt.appendChild(gl); p.appendChild(bt);
     return p;
+  }
+  function endPage(){
+    var p = el('div','page endp'); var i = el('img','big'); i.src = 'logo.jpg'; i.alt = ''; p.appendChild(i);
+    p.appendChild(el('h2','','پایان کاتالوگ'));
+    p.appendChild(el('p','','اگر طرحی در ذهن دارید یا یکی از این کارها را پسندیده‌اید، با ما در تماس باشید.'));
+    var a = el('div','acts');
+    var t = el('a','cta2'); t.innerHTML = ICON_TEL + '<span class="ct"><b>تماس برای سفارش</b><small>0912 894 2988</small></span>'; t.href = 'tel:09128942988';
+    var w = el('a','cta2'); w.innerHTML = ICON_WA + '<span class="ct"><b>پیام در واتساپ</b></span>'; w.href = 'https://wa.me/989128942988'; w.target = '_blank'; w.rel = 'noopener';
+    a.appendChild(t); a.appendChild(w); p.appendChild(a); return p;
+  }
+  function pageFor(idx){
+    var w = S.pages[idx]; if (!w) return el('div','page blank');
+    var pg = w.end ? endPage() : workPage(w, idx);
+    pg.appendChild(el('div','folio', fa(idx+1)));
+    return pg;
   }
   function addCurl(page, kind){ var b = el('button','curl ' + kind); b.type = 'button'; b.setAttribute('aria-label', kind==='nx' ? 'صفحهٔ بعد' : 'صفحهٔ قبل');
     b.onclick = function(e){ e.stopPropagation(); go(kind==='nx' ? 1 : -1); }; page.appendChild(b); return page; }
 
-  /* ================= state / layout ================= */
-  var S = {mode:'single', list:[], seq:[], cur:0, flip:null, imgIdx:0, cat:null, raf:0};
+  /* ---------- layout / state ---------- */
   var book = $('book'), slotL = $('slotL'), slotR = $('slotR'), leaf = $('leaf'), lfF = $('lfF'), lfB = $('lfB'), shL = $('shL'), shR = $('shR'), reader = $('reader');
   function layout(){
     var vw = window.innerWidth, vh = window.innerHeight, availH = vh - 54 - 56, spread = vw >= 860, W, H;
@@ -331,67 +434,62 @@
     book.style.setProperty('--W', Math.round(W) + 'px'); book.style.setProperty('--H', Math.round(H) + 'px');
     return spread ? 'spread' : 'single';
   }
-  function total(){ return S.mode==='spread' ? S.seq.length : S.seq.length * 2; }
-  function pageAt(idx){ // single mode page
-    var k = idx >> 1, w = S.seq[k], isPhoto = (idx % 2 === 0);
-    var pg = isPhoto ? photoPage(w, k, idx+1) : infoPage(w, k, idx+1);
-    return addCurl(addCurl(pg, 'nx'), 'pv');
-  }
-  function leftPage(k){ return addCurl(photoPage(S.seq[k], k, 2*k+1), 'nx'); }
-  function rightPage(k){ return addCurl(infoPage(S.seq[k], k, 2*k+2), 'pv'); }
+  function total(){ return S.mode==='spread' ? Math.ceil(S.pages.length / 2) : S.pages.length; }
+  function pageAt(idx){ return addCurl(addCurl(pageFor(idx), 'nx'), 'pv'); }
+  function leftPage(c){ return addCurl(pageFor(2*c + 1), 'nx'); }     // Persian book: first page on the right
+  function rightPage(c){ return addCurl(pageFor(2*c), 'pv'); }
   function render(){
     S.imgIdx = 0;
     if (S.mode==='spread') { setKid(slotL, leftPage(S.cur)); setKid(slotR, rightPage(S.cur)); }
     else { setKid(slotL, pageAt(S.cur)); setKid(slotR, null); }
-    updateUI(); prefetch();
+    updateUI(); prefetch(); syncHash();
   }
+  function curIdx(){ return S.mode==='spread' ? S.cur * 2 : S.cur; }
   function updateUI(){
-    var t = total(); $('pn').textContent = S.mode==='spread' ? (fa(S.cur+1) + ' از ' + fa(S.seq.length)) : (fa(Math.floor(S.cur/2)+1) + ' از ' + fa(S.seq.length));
-    var nx = reader.querySelectorAll('.curl.nx'), pv = reader.querySelectorAll('.curl.pv');
-    Array.prototype.forEach.call(nx, function(b){ b.disabled = S.cur >= t-1; }); Array.prototype.forEach.call(pv, function(b){ b.disabled = S.cur <= 0; });
+    var t = total(), n = S.list.length, i = curIdx();
+    if (S.mode==='spread') { var a = i + 1, b = Math.min(i + 2, n); $('pn').textContent = i >= n ? 'پایان' : (a === b ? fa(a) : fa(a) + ' – ' + fa(b)) + ' از ' + fa(n); }
+    else $('pn').textContent = i >= n ? 'پایان' : fa(i + 1) + ' از ' + fa(n);
+    Array.prototype.forEach.call(reader.querySelectorAll('.curl.nx'), function(b){ b.disabled = S.cur >= t - 1; });
+    Array.prototype.forEach.call(reader.querySelectorAll('.curl.pv'), function(b){ b.disabled = S.cur <= 0; });
   }
-  function prefetch(){
-    var k = S.mode==='spread' ? S.cur : S.cur >> 1;
-    [k+1, k+2, k-1].forEach(function(j){ var w = S.seq[j]; if (w && !w.end) warm(w.images[0].s); });
-  }
+  function prefetch(){ var i = curIdx(); [i, i+1, i+2, i+3, i-1].forEach(function(j){ var w = S.pages[j]; if (w && !w.end) warm(w.images[0].s); }); }
+  function syncHash(){ var w = S.pages[curIdx()]; if (!w || !S.cat) return; try { history.replaceState(history.state, '', '#' + S.cat + (w.end ? '' : '/' + w.id)); } catch(e){} }
 
-  /* ================= open / close ================= */
+  /* ---------- open / close ---------- */
   var openT;
-  function openBook(catId){
+  function openBook(catId, workId){
     var list = works.filter(function(w){ return w.cat===catId; }); if (!list.length) return;
-    cancelFlip(true);
-    S.cat = catId; S.list = list; S.seq = list.concat([{end:true}]); S.cur = 0;
-    var ci = 0; cats.forEach(function(c, i){ if (c.id===catId) ci = i; });
-    var usedBefore = cats.slice(0, ci).filter(function(c){ return works.some(function(w){ return w.cat===c.id; }); }).length;
+    cancelFlip();
+    S.cat = catId; S.list = list; S.pages = list.concat([{end:true}]);
+    var start = 0; if (workId) list.forEach(function(w, i){ if (w.id===workId) start = i; });
     book.style.transition = 'none'; $('cover').style.transition = 'none'; S.mode = layout(); book.className = 'book m-' + S.mode;
-    $('rTitle').textContent = catName(catId);
-    var cv = coverArt({name: catName(catId)}, list, usedBefore); setKid($('cvFront'), cv);
-    warm(list[0].images[0].s); render();
+    S.cur = S.mode==='spread' ? (start >> 1) : start;
+    var ci = 0; cats.forEach(function(c, i){ if (c.id===catId) ci = i; });
+    var before = cats.slice(0, ci).filter(function(c){ return works.some(function(w){ return w.cat===c.id; }); }).length;
+    $('rTitle').textContent = catName(catId); setKid($('cvFront'), coverArt({name: catName(catId)}, list, before));
+    render();
     reader.classList.add('on'); document.body.style.overflow = 'hidden';
     void book.offsetWidth; book.style.transition = ''; $('cover').style.transition = ''; void book.offsetWidth; clearTimeout(openT);
     openT = setTimeout(function(){ book.classList.add('open'); showHint(); }, reduce ? 20 : 700);
   }
-  function closeBook(){ cancelFlip(true); reader.classList.remove('on'); book.classList.remove('open'); document.body.style.overflow = ''; clearTimeout(openT); }
+  function closeBook(){ cancelFlip(); reader.classList.remove('on'); book.classList.remove('open'); document.body.style.overflow = ''; clearTimeout(openT); S.cat = null; }
   function leave(){ if (history.state && history.state.reader) history.back(); else { try { history.replaceState(null, '', location.pathname); } catch(e){} closeBook(); } }
   $('rClose').onclick = leave;
   var hintT; function showHint(){ var h = $('hint'); h.classList.add('on'); clearTimeout(hintT); hintT = setTimeout(function(){ h.classList.remove('on'); }, 4200); }
 
-  /* ================= page turn engine ================= */
+  /* ---------- page turn engine ---------- */
   function setShade(node, v){ node.style.opacity = v < 0.002 ? 0 : v; }
   function beginFlip(dir){
     if (S.flip) return false;
     var spread = S.mode==='spread', k = S.cur, n = k + dir, t = total();
     if (n < 0 || n >= t) return false;
     var F = {dir:dir, t:0, spread:spread};
-    leaf.className = 'leaf on';
+    leaf.className = 'leaf on'; book.classList.add('flipping');
     if (spread) {
-      if (dir > 0) { // left page turns over to the right (Persian book)
-        leaf.classList.add('lh'); F.cur = slotL.firstChild; F.back = rightPage(n); F.under = leftPage(n);
-        setKid(lfF, F.cur); lfF.appendChild(el('i','fs')); setKid(lfB, F.back); lfB.appendChild(el('i','fs')); setKid(slotL, F.under);
-      } else {
-        leaf.classList.add('rh'); F.cur = slotR.firstChild; F.back = leftPage(n); F.under = rightPage(n);
-        setKid(lfF, F.cur); lfF.appendChild(el('i','fs')); setKid(lfB, F.back); lfB.appendChild(el('i','fs')); setKid(slotR, F.under);
-      }
+      if (dir > 0) { leaf.classList.add('lh'); F.cur = slotL.firstChild; F.back = rightPage(n); F.under = leftPage(n);
+        setKid(lfF, F.cur); lfF.appendChild(el('i','fs')); setKid(lfB, F.back); lfB.appendChild(el('i','fs')); setKid(slotL, F.under); }
+      else { leaf.classList.add('rh'); F.cur = slotR.firstChild; F.back = leftPage(n); F.under = rightPage(n);
+        setKid(lfF, F.cur); lfF.appendChild(el('i','fs')); setKid(lfB, F.back); lfB.appendChild(el('i','fs')); setKid(slotR, F.under); }
     } else {
       leaf.classList.add('full'); F.cur = slotL.firstChild;
       if (dir > 0) { F.under = pageAt(n); setKid(lfF, F.cur); setKid(lfB, null); lfF.appendChild(el('i','fs')); lfB.classList.add('pap'); setKid(slotL, F.under); }
@@ -404,8 +502,7 @@
     var F = S.flip; if (!F) return; F.t = t;
     var ff = lfF.lastChild, fb = lfB.lastChild;
     if (F.spread) {
-      var ang = (F.dir > 0 ? 1 : -1) * 180 * t;
-      leaf.style.transform = 'rotateY(' + ang.toFixed(2) + 'deg)';
+      leaf.style.transform = 'rotateY(' + ((F.dir > 0 ? 1 : -1) * 180 * t).toFixed(2) + 'deg)';
       if (ff && ff.className === 'fs') setShade(ff, .42 * t);
       if (fb && fb.className === 'fs') setShade(fb, .42 * (1 - t));
       if (F.dir > 0) { setShade(shL, .34 * (1 - t)); setShade(shR, .28 * t); } else { setShade(shR, .34 * (1 - t)); setShade(shL, .28 * t); }
@@ -421,39 +518,37 @@
     var F = S.flip; if (!F) return;
     cancelAnimationFrame(S.raf);
     if (F.spread) {
-      if (F.dir > 0) { if (commit) { setKid(slotR, F.back); } else { setKid(slotL, F.cur); } }
-      else { if (commit) { setKid(slotL, F.back); } else { setKid(slotR, F.cur); } }
+      if (F.dir > 0) { if (commit) setKid(slotR, F.back); else setKid(slotL, F.cur); }
+      else { if (commit) setKid(slotL, F.back); else setKid(slotR, F.cur); }
     } else {
-      if (F.dir > 0) { if (!commit) setKid(slotL, F.cur); }
-      else { if (commit) setKid(slotL, F.front); }
+      if (F.dir > 0) { if (!commit) setKid(slotL, F.cur); } else { if (commit) setKid(slotL, F.front); }
     }
     if (commit) S.cur += F.dir;
     leaf.className = 'leaf'; leaf.style.transform = ''; leaf.style.opacity = ''; setKid(lfF, null); setKid(lfB, null); lfB.className = 'lf bk2';
-    setShade(shL, 0); setShade(shR, 0); S.flip = null; S.imgIdx = 0;
-    updateUI(); prefetch();
+    setShade(shL, 0); setShade(shR, 0); S.flip = null; S.imgIdx = 0; book.classList.remove('flipping');
+    updateUI(); prefetch(); syncHash();
   }
   function tween(to, ms, done){
-    var F = S.flip, from = F.t, t0 = performance.now();
-    cancelAnimationFrame(S.raf);
+    var F = S.flip, from = F.t, t0 = performance.now(); cancelAnimationFrame(S.raf);
     S.raf = requestAnimationFrame(function step(now){
       if (!S.flip) return; var p = Math.min(1, (now - t0) / ms); setT(from + (to - from) * ease(p));
       if (p < 1) S.raf = requestAnimationFrame(step); else done();
     });
   }
-  function cancelFlip(hard){ if (S.flip) { endFlip(false); } }
+  function cancelFlip(){ if (S.flip) endFlip(false); }
   function go(dir){
     if (S.flip) return;
     if (reduce) { if (beginFlip(dir)) endFlip(true); return; }
     if (!beginFlip(dir)) { bump(dir); return; }
     tween(1, 900, function(){ endFlip(true); });
   }
-  function bump(dir){ /* end of book: small nudge */ book.animate && book.animate([{transform:'translateX(0)'},{transform:'translateX(' + (dir>0?10:-10) + 'px)'},{transform:'translateX(0)'}], {duration:260, easing:'ease-out'}); }
+  function bump(dir){ if (book.animate) book.animate([{transform:'translateX(0)'},{transform:'translateX(' + (dir>0?10:-10) + 'px)'},{transform:'translateX(0)'}], {duration:260, easing:'ease-out'}); }
 
   /* drag to turn */
   var drag = null;
   book.addEventListener('pointerdown', function(e){
     if (!book.classList.contains('open') || S.flip || e.button > 0) return;
-    if (e.target.closest && e.target.closest('a,button,input,.thumbs')) { drag = null; return; }
+    if (e.target.closest && e.target.closest('a,button,input,.thumbs,.gl')) { drag = null; return; }
     drag = {x:e.clientX, y:e.clientY, id:e.pointerId, on:false, lastX:e.clientX, lastT:performance.now(), v:0};
   });
   window.addEventListener('pointermove', function(e){
@@ -461,10 +556,10 @@
     var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (!drag.on) {
       if (Math.abs(dx) < 9 || Math.abs(dx) < Math.abs(dy) * 1.1) { if (Math.abs(dy) > 14) drag = null; return; }
-      drag.dir = dx > 0 ? 1 : -1; // swipe right = next (Persian book), left = previous
+      drag.dir = dx > 0 ? 1 : -1;
       if (!beginFlip(drag.dir)) { drag = null; return; }
       drag.on = true; drag.x = e.clientX - (dx > 0 ? 9 : -9); try { book.setPointerCapture(e.pointerId); } catch(x){}
-      var h = $('hint'); h.classList.remove('on');
+      $('hint').classList.remove('on');
     }
     var span = (S.mode==='spread' ? book.offsetWidth / 2 : book.offsetWidth) * .85;
     var p = Math.max(0, Math.min(1, ((e.clientX - drag.x) * drag.dir) / span));
@@ -473,23 +568,21 @@
   });
   function dragEnd(e){
     if (!drag || (e && e.pointerId !== drag.id)) return; var d = drag; drag = null; if (!d.on || !S.flip) return;
-    var commit = S.flip.t > .32 || d.v > .6;
-    if (d.v < -.6) commit = false;
+    var commit = S.flip.t > .32 || d.v > .6; if (d.v < -.6) commit = false;
     tween(commit ? 1 : 0, Math.max(160, 650 * (commit ? 1 - S.flip.t : S.flip.t) + 120), function(){ endFlip(commit); });
   }
   window.addEventListener('pointerup', dragEnd); window.addEventListener('pointercancel', dragEnd);
-
   document.addEventListener('keydown', function(e){
     if ($('lb').classList.contains('open')) { if (e.key==='Escape') closeZoom(); else if (e.key==='ArrowLeft') zshow(zi-1); else if (e.key==='ArrowRight') zshow(zi+1); return; }
     if (!reader.classList.contains('on') || !book.classList.contains('open')) return;
     if (e.key==='Escape') leave(); else if (e.key==='ArrowLeft') go(1); else if (e.key==='ArrowRight') go(-1);
   });
   var rz; window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(function(){
-    if (!reader.classList.contains('on')) return; cancelFlip(true);
+    if (!reader.classList.contains('on')) return; cancelFlip();
     var m = layout(); if (m !== S.mode) { S.cur = m==='spread' ? (S.cur >> 1) : S.cur * 2; S.mode = m; var open = book.classList.contains('open'); book.className = 'book m-' + m + (open ? ' open' : ''); render(); }
   }, 150); });
 
-  /* ================= zoom viewer ================= */
+  /* ---------- zoom viewer ---------- */
   var lb = $('lb'), zl = [], zi = 0;
   function zshow(i){ zi = (i + zl.length) % zl.length; $('lbImg').src = zl[zi].s; $('lbCount').textContent = fa(zi+1) + ' / ' + fa(zl.length); }
   function openZoom(list, i){ zl = list; lb.classList.add('open'); zshow(i); }
@@ -498,15 +591,15 @@
   lb.addEventListener('click', function(e){ if (e.target===lb || e.target.classList.contains('lb-stage')) closeZoom(); });
 
   function fromHash(){
-    var h = decodeURIComponent((location.hash||'').slice(1));
-    if (h && cats.some(function(c){ return c.id===h; })) { if (!reader.classList.contains('on') || S.cat !== h) openBook(h); }
+    var h = decodeURIComponent((location.hash||'').slice(1)).split('/'), cid = h[0], wid = h[1];
+    if (cid && cats.some(function(c){ return c.id===cid; })) { if (!reader.classList.contains('on') || S.cat !== cid) openBook(cid, wid); }
     else closeBook();
   }
   window.addEventListener('popstate', fromHash); window.addEventListener('hashchange', fromHash);
 
   fetch('catalog.json?v=' + Date.now()).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
     cats = d.categories || []; works = (d.works || []).filter(function(w){ return w.images && w.images.length; });
-    renderShelf(); fromHash();
+    assignCodes(); renderShelf(); fromHash();
   }).catch(function(){ $('shelf').innerHTML = '<div class="empty"><b>بارگذاری نشد</b>صفحه را از لینک اصلی سایت باز کنید.</div>'; });
 })();
 </script>

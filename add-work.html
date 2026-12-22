@@ -188,6 +188,7 @@
         th.appendChild(c);
       });
       el.appendChild(th);
+      if (w.code) { var cd = document.createElement('div'); cd.className = 'note'; cd.style.cssText = 'font-weight:800;direction:ltr;text-align:right;margin-bottom:4px'; cd.textContent = 'کد: ' + w.code; el.appendChild(cd); }
       var t = document.createElement('input'); t.type = 'text'; t.placeholder = 'اسم کار'; t.value = w.title || ''; t.disabled = w.del;
       t.oninput = function(){ w.title = t.value; dirty = true; summary(); };
       var s = document.createElement('select'); s.innerHTML = catOpts(w.cat); s.disabled = w.del; s.style.marginTop = '6px';
@@ -249,6 +250,16 @@
     return new Blob(parts.concat(cd, [e.buffer]), {type:'application/zip'});
   }
 
+  /* stable work codes (TVW012): oldest work in a category = 001, never renumbered */
+  function prefixOf(id){ return (String(id).replace(/[^a-z]/gi,'').slice(0,3) || 'WRK').toUpperCase(); }
+  function assignCodes(o){
+    o.categories.forEach(function(c){
+      var list = o.works.filter(function(w){ return w.cat===c.id; }), max = 0;
+      list.forEach(function(w){ var m = /(\d+)$/.exec(w.code || ''); if (m) max = Math.max(max, +m[1]); });
+      for (var i = list.length - 1; i >= 0; i--) if (!list[i].code) { max++; list[i].code = prefixOf(c.id) + ('000' + max).slice(-3); }
+    });
+  }
+
   /* ---------- build ---------- */
   $('build').onclick = function(){
     var btn = $('build'); btn.disabled = true;
@@ -274,8 +285,9 @@
       if (one && oneObj.images.length) newWorks = [oneObj];
       var kept = catalog.works.filter(function(w){ return !w.del && w.images.length; });
       var removed = catalog.works.length - kept.length;
-      var clean = kept.map(function(w){ return Object.assign({id:w.id, title:(w.title||'').trim(), cat:w.cat, images:w.images}, meta(w)); });
+      var clean = kept.map(function(w){ return Object.assign({id:w.id, title:(w.title||'').trim(), cat:w.cat, images:w.images}, w.code ? {code:w.code} : {}, meta(w)); });
       var out = {categories: catalog.categories, works: newWorks.concat(clean)};
+      assignCodes(out);
       var json = new Blob([JSON.stringify(out, null, 2)], {type:'application/json'});
       var parts = [], cur = [];
       files.forEach(function(f){ cur.push(f); if (cur.length >= MAXF) { parts.push(cur); cur = []; } });
