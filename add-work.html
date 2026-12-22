@@ -63,8 +63,12 @@
       <p class="note warn">فهرست از سایت خوانده نشد. فایل <code>catalog.json</code> فعلی را انتخاب کنید (اگر کاتالوگ تازه است، رد شوید):</p>
       <input type="file" id="catFile" accept=".json,application/json">
     </div>
-    <h2 style="margin-top:12px">دسته جدید (اختیاری)</h2>
+    <details class="more" id="catMng" style="margin-top:10px"><summary>ویرایش دسته‌ها (تغییر نام، حذف، افزودن)</summary>
+    <p class="note" style="margin:0 0 6px">برای تغییر نام، اسم را ویرایش کنید. برای حذف، دکمهٔ ✕ را بزنید (اگر کار داشته باشد، می‌پرسد به کدام دسته منتقل شوند).</p>
+    <div id="catList"></div>
+    <label>دستهٔ جدید (اختیاری)</label>
     <div class="row"><input type="text" id="newCat" placeholder="مثلاً: سرویس خواب"><button class="btn ghost" id="addCat" type="button" style="flex:0 0 auto">افزودن دسته</button></div>
+    </details>
   </div>
 
   <div class="card">
@@ -85,6 +89,8 @@
     <div class="row" style="margin-top:8px">
       <div><label for="mFilter">نمایش دسته</label><select id="mFilter"></select></div>
     </div>
+    <label for="mSearch">جستجوی کار (اسم، کد، توضیحات …)</label>
+    <input type="text" id="mSearch" placeholder="مثلاً TVW012 یا آرتا" autocomplete="off">
     <div id="works"></div>
   </details>
 
@@ -111,6 +117,7 @@
   function setCatalog(d){
     catalog = {categories: (d.categories && d.categories.length) ? d.categories : DEFAULT_CATS.slice(), works: d.works || []};
     catalog.works.forEach(function(w){ w.pending = []; w.del = false; });
+    assignCodes(catalog);
     $('status').innerHTML = '<span class="ok">فهرست خوانده شد:</span> ' + catalog.works.length + ' کار در ' + catalog.categories.length + ' دسته.';
     $('manual').hidden = true; refreshAll();
   }
@@ -126,20 +133,49 @@
   };
 
   function refreshAll(){ var v = $('allCat').value, f = $('mFilter').value;
-    $('allCat').innerHTML = catOpts(v); $('mFilter').innerHTML = catOpts(f, true); drawItems(); drawWorks(); summary(); }
+    $('allCat').innerHTML = catOpts(v); $('mFilter').innerHTML = catOpts(f, true); drawCats(); drawItems(); drawWorks(); summary(); }
+  function drawCats(){
+    var box = $('catList'); box.innerHTML = '';
+    catalog.categories.forEach(function(c, i){
+      var n = catalog.works.filter(function(w){ return w.cat===c.id && !w.del; }).length;
+      var row = document.createElement('div'); row.className = 'row'; row.style.marginBottom = '6px';
+      var t = document.createElement('input'); t.type = 'text'; t.value = c.name; t.setAttribute('aria-label','نام دسته');
+      t.onchange = function(){ var v = t.value.trim(); if (!v) { t.value = c.name; return; } c.name = v; dirty = true; refreshAll(); };
+      var cnt = document.createElement('span'); cnt.className = 'note'; cnt.style.cssText = 'flex:0 0 auto;align-self:center;white-space:nowrap'; cnt.textContent = n + ' کار';
+      var x = document.createElement('button'); x.type = 'button'; x.className = 'btn danger sm'; x.style.flex = '0 0 auto'; x.textContent = '✕'; x.setAttribute('aria-label','حذف دسته');
+      x.onclick = function(){
+        var others = catalog.categories.filter(function(k){ return k.id !== c.id; });
+        if (!n) { if (confirm('دستهٔ «' + c.name + '» حذف شود؟')) { removeCat(c.id, null); } return; }
+        if (!others.length) { alert('این تنها دسته است و کار دارد؛ اول یک دستهٔ دیگر بسازید.'); return; }
+        row.innerHTML = '<span class="note" style="flex:1 1 100%">کارهای «' + esc(c.name) + '» به کدام دسته بروند؟</span>';
+        var sel = document.createElement('select'); sel.innerHTML = others.map(function(k){ return '<option value="'+esc(k.id)+'">'+esc(k.name)+'</option>'; }).join('');
+        var ok = document.createElement('button'); ok.type = 'button'; ok.className = 'btn danger sm'; ok.style.flex = '0 0 auto'; ok.textContent = 'انتقال و حذف دسته';
+        var no = document.createElement('button'); no.type = 'button'; no.className = 'btn ghost sm'; no.style.flex = '0 0 auto'; no.textContent = 'انصراف';
+        ok.onclick = function(){ removeCat(c.id, sel.value); }; no.onclick = drawCats;
+        row.style.flexWrap = 'wrap'; row.appendChild(sel); row.appendChild(ok); row.appendChild(no);
+      };
+      row.appendChild(t); row.appendChild(cnt); row.appendChild(x); box.appendChild(row);
+    });
+  }
+  function removeCat(id, to){
+    if (to) { catalog.works.forEach(function(w){ if (w.cat===id) w.cat = to; }); items.forEach(function(it){ if (it.cat===id) it.cat = to; }); }
+    catalog.categories = catalog.categories.filter(function(k){ return k.id !== id; });
+    dirty = true; refreshAll();
+  }
 
-  var FIELDS = [['size','ابعاد (مثلاً ۱۸۰×۴۵×۷۵ سانتی‌متر)'],['material','جنس (مثلاً MDF روکش گردو)'],['color','رنگ'],['price','قیمت (اختیاری، مثلاً ۱۲٬۵۰۰٬۰۰۰ تومان)'],['desc','توضیحات']];
+  var FIELDS = [['size','ابعاد (مثلاً ۱۸۰×۴۵×۷۵ سانتی‌متر)'],['material','جنس (مثلاً MDF روکش گردو)'],['color','رنگ'],['price','قیمت (اختیاری، مثلاً ۱۲٬۵۰۰٬۰۰۰ تومان)'],['desc','توضیحات'],['basalam','لینک همین محصول در باسلام (اختیاری — دکمهٔ «خرید قسطی» روی کار نمایش داده می‌شود)']];
   function detailsUI(obj, onch){
     var d = document.createElement('details'); d.className = 'more'; d.innerHTML = '<summary>جزئیات (ابعاد، جنس، توضیحات …)</summary>';
     if (FIELDS.some(function(f){ return obj[f[0]]; })) d.open = true;
     FIELDS.forEach(function(f){
       var inp = document.createElement(f[0]==='desc' ? 'textarea' : 'input'); if (inp.tagName==='INPUT') inp.type = 'text';
-      inp.value = obj[f[0]] || ''; inp.placeholder = f[1]; inp.oninput = function(){ obj[f[0]] = inp.value; if (onch) onch(); };
+      inp.value = obj[f[0]] || ''; inp.placeholder = f[1]; if (f[0]==='basalam') { inp.dir = 'ltr'; inp.inputMode = 'url'; } inp.oninput = function(){ obj[f[0]] = inp.value; if (onch) onch(); };
       d.appendChild(inp);
     });
     return d;
   }
-  function meta(o){ var m = {}; FIELDS.forEach(function(f){ var v = (o[f[0]]||'').trim(); if (v) m[f[0]] = v; }); return m; }
+  function meta(o){ var m = {}; FIELDS.forEach(function(f){ var v = (o[f[0]]||'').trim(); if (v) m[f[0]] = v; });
+    if (m.basalam && !/^https?:\/\//i.test(m.basalam)) m.basalam = 'https://' + m.basalam.replace(/^\/+/, ''); return m; }
   var oneMeta = {};
 
   /* ---------- new works ---------- */
@@ -167,13 +203,16 @@
   }
 
   /* ---------- manage existing ---------- */
-  $('mFilter').onchange = drawWorks;
+  $('mFilter').onchange = drawWorks; $('mSearch').oninput = drawWorks;
+  function nz(t){ return String(t||'').toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[۰-۹]/g,function(d){ return d.charCodeAt(0)-1776; }).replace(/[٠-٩]/g,function(d){ return d.charCodeAt(0)-1632; }).replace(/\s+/g,' ').trim(); }
+  function workHay(w){ var c = (w.code||'').toLowerCase(), m = /^([a-z]+)0*(\d+)$/.exec(c); return nz([w.title, w.code, m ? m[1]+m[2] : '', catName(w.cat), w.desc, w.material, w.color, w.size, w.price].join(' ')); }
   function drawWorks(){
-    var box = $('works'); box.innerHTML = ''; var flt = $('mFilter').value;
+    var box = $('works'); box.innerHTML = ''; var flt = $('mFilter').value, sqt = nz($('mSearch').value), sq = sqt ? sqt.split(' ') : null;
     $('mCount').textContent = '(' + catalog.works.length + ' کار)';
     var shown = 0;
     catalog.works.forEach(function(w){
-      if (flt && w.cat !== flt) return; shown++;
+      if (flt && w.cat !== flt) return;
+      if (sq && !sq.every(function(k){ return workHay(w).indexOf(k) > -1; })) return; shown++;
       var el = document.createElement('div'); el.className = 'work' + (w.del ? ' gone' : '');
       var th = document.createElement('div'); th.className = 'thumbs';
       w.images.forEach(function(im, k){

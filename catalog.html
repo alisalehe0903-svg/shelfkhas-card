@@ -123,6 +123,47 @@
   .book .page { cursor:grab; }
   .book.flipping .page { cursor:grabbing; }
 
+
+  /* ===== collapsing header (logo + name move into a sticky glass bar) ===== */
+  .top { justify-content:space-between; align-items:center; }
+  .brandblk { transform:translateY(calc(var(--p,0) * -34px)) scale(calc(1 - var(--p,0) * .3)); opacity:calc(1 - var(--p,0) * 1.15); transform-origin:50% 0; will-change:transform,opacity; }
+  .hdr { position:fixed; z-index:30; top:0; left:0; right:0; transform:translateY(-110%); opacity:0; transition:transform .5s cubic-bezier(.2,.7,.2,1), opacity .4s ease; pointer-events:none; }
+  .hdr.on { transform:none; opacity:1; pointer-events:auto; }
+  .hdr-in { max-width:980px; margin:0 auto; padding:max(8px, env(safe-area-inset-top)) 16px 8px; display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:rgba(250,244,232,.55); -webkit-backdrop-filter:blur(18px) saturate(1.5); backdrop-filter:blur(18px) saturate(1.5); border-bottom:1px solid rgba(255,255,255,.7); box-shadow:0 8px 22px rgba(90,59,34,.14); }
+  .hdr-brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--hi); }
+  .hdr-brand img { width:36px; height:36px; border-radius:50%; object-fit:cover; box-shadow:0 0 0 2px var(--cream), 0 0 0 3px rgba(181,121,74,.55), 0 4px 8px rgba(90,59,34,.25); }
+  .hdr-brand b { font-family:"Bodoni 72",Didot,"Playfair Display",Georgia,serif; font-weight:800; font-size:15px; letter-spacing:.3em; text-transform:uppercase; }
+  .hdr-tools { display:flex; gap:8px; }
+  .ib { position:relative; width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,.8); background:rgba(255,253,248,.5); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); color:var(--hi); display:grid; place-items:center; cursor:pointer; padding:0;
+    box-shadow:0 5px 12px rgba(90,59,34,.18), inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -3px 5px rgba(130,80,35,.2); }
+  .ib svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+  .ib.has svg { fill:#b8442f; stroke:#b8442f; }
+  .ib .bdg { position:absolute; top:-4px; inset-inline-start:-4px; min-width:18px; height:18px; padding:0 4px; border-radius:9px; background:linear-gradient(135deg,#c48f55,#8a5a2b); color:#fff8ec; font:800 11px/18px inherit; font-style:normal; text-align:center; box-shadow:0 2px 4px rgba(120,70,25,.4); }
+  .ib .bdg:empty { display:none; }
+  .ib.bump { animation:pop .45s cubic-bezier(.3,1.6,.5,1); }
+  /* favorites list */
+  .favp { position:fixed; inset:0; z-index:45; display:flex; flex-direction:column; opacity:0; visibility:hidden; transform:translateY(18px); transition:opacity .35s ease, transform .45s cubic-bezier(.2,.7,.2,1), visibility 0s .45s;
+    background:rgba(246,238,222,.78); -webkit-backdrop-filter:blur(22px) saturate(1.4); backdrop-filter:blur(22px) saturate(1.4); }
+  .favp.on { opacity:1; visibility:visible; transform:none; transition-delay:0s; }
+  .favp .fb { max-width:620px; width:100%; margin:0 auto; padding:max(12px,env(safe-area-inset-top)) 16px 10px; display:flex; align-items:center; gap:12px; }
+  .favp .fb h2 { margin:0; flex:1; font-size:18px; font-weight:800; color:var(--hi); }
+  .favp .fl { flex:1; overflow:auto; -webkit-overflow-scrolling:touch; max-width:620px; width:100%; margin:0 auto; padding:4px 16px 12px; display:grid; gap:10px; align-content:start; }
+  .fi { display:flex; align-items:center; gap:12px; padding:8px; border-radius:16px; border:1px solid rgba(255,255,255,.8); background:rgba(255,253,248,.5); box-shadow:0 6px 14px rgba(90,59,34,.12), inset 0 1.5px 0 rgba(255,255,255,.9); cursor:pointer; }
+  .fi img { width:66px; height:66px; border-radius:12px; object-fit:cover; flex:none; background:#e9dcc0; }
+  .fi .tx { flex:1; min-width:0; } .fi .tx b { display:block; font-size:14.5px; line-height:1.5; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .fi .tx span { display:block; font-size:12px; color:var(--muted); }
+  .fi .tx i { font-style:normal; direction:ltr; unicode-bidi:embed; font-weight:700; color:var(--hi); }
+  .favp .ff { max-width:620px; width:100%; margin:0 auto; padding:10px 16px max(16px,env(safe-area-inset-bottom)); }
+  .favp .ff .cta2 { font-size:16px; min-height:56px; width:100%; }
+  .favp .ff p { margin:8px 0 0; text-align:center; font-size:12px; color:var(--muted); }
+  .favp .empty { text-align:center; color:var(--muted); padding:60px 20px; font-size:14px; line-height:2; }
+  /* order buttons: centred icon + text */
+  .cta2 { line-height:1.2; text-align:center; font-weight:800; }
+  .cta2 > span, .cta2 .ct { display:flex; align-items:center; justify-content:center; padding-top:.14em; line-height:1.3; }
+  .cta2 .ct { flex-direction:column; }
+  .cta2 svg { margin:0; }
+
   /* ================= reader ================= */
   .reader { position:fixed; inset:0; z-index:40; display:none; flex-direction:column; overflow:hidden;
     background:radial-gradient(80% 60% at 30% 10%, #f1e8d8, rgba(241,232,216,0) 70%), radial-gradient(90% 70% at 50% 100%, #b8aa95, rgba(184,170,149,0) 70%), #d9cfbf; }
@@ -265,11 +306,15 @@
 </style>
 </head>
 <body>
+<div class="hdr" id="hdr"><div class="hdr-in">
+  <a class="hdr-brand" href="#" id="hBrand"><img src="logo.jpg" alt="" width="36" height="36"><b>shelfkhas</b></a>
+  <div class="hdr-tools"><button class="ib" type="button" id="hSearch" aria-label="جستجو"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button><button class="ib favbtn" type="button" aria-label="پسندیده‌ها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.6 5 6.7 5c1.9 0 3.5 1 5.3 3 1.8-2 3.4-3 5.3-3 3.1 0 5.2 3 4 6.3-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><i class="bdg"></i></button></div>
+</div></div>
 <main class="wrap" id="home">
-  <div class="top rv"><a class="back" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>بازگشت به خانه</a></div>
-  <header class="hero">
+  <div class="top rv"><a class="back" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>بازگشت به خانه</a><button class="ib favbtn" type="button" aria-label="پسندیده‌ها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.6 5 6.7 5c1.9 0 3.5 1 5.3 3 1.8-2 3.4-3 5.3-3 3.1 0 5.2 3 4 6.3-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><i class="bdg"></i></button></div>
+  <header class="hero" id="hero"><div class="brandblk">
     <img class="mark rv" style="--d:.05s" src="logo.jpg" alt="" width="74" height="74">
-    <p class="en rv" style="--d:.15s">shelfkhas</p>
+    <p class="en rv" style="--d:.15s">shelfkhas</p></div>
     <h1 class="rv" style="--d:.25s">کاتالوگ کارها</h1>
     <div class="orn rv" style="--d:.35s" aria-hidden="true"><i></i><b></b><i></i></div>
     <p class="rv" style="--d:.45s">یک جلد را باز کنید و ورق بزنید</p>
@@ -305,6 +350,11 @@
   <div class="foot"><span class="pn" id="pn"></span><span class="hint" id="hint">برای ورق زدن صفحه را بکشید</span></div>
 </div>
 
+<div class="favp" id="favp" role="dialog" aria-modal="true" aria-label="پسندیده‌ها">
+  <div class="fb"><h2>پسندیده‌ها</h2><button class="ib" type="button" id="favClose" aria-label="بستن"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="fl" id="favList"></div>
+  <div class="ff" id="favFoot"></div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="نمایش عکس">
@@ -318,12 +368,12 @@
   var cats = [], works = [];
   var $ = function(id){ return document.getElementById(id); };
   var fa = function(n){ try { return Number(n).toLocaleString('fa-IR', {useGrouping:false}); } catch(e){ return String(n); } };
-  var VNAME = {fav:'پسندیده‌ها', inst:'خرید قسطی'};
+  var VNAME = {inst:'خرید قسطی'};
   var catName = function(id){ if (VNAME[id]) return VNAME[id]; for (var i=0;i<cats.length;i++) if (cats[i].id===id) return cats[i].name; return ''; };
   /* favorites: localStorage with in-memory fallback */
   var memFav = null;
   function favGet(){ try { var v = JSON.parse(localStorage.getItem('shk_fav') || '[]'); return Array.isArray(v) ? v : []; } catch(e){ return memFav || []; } }
-  function favSet(a){ memFav = a; try { localStorage.setItem('shk_fav', JSON.stringify(a)); } catch(e){} }
+  function favSet(a){ memFav = a; try { localStorage.setItem('shk_fav', JSON.stringify(a)); } catch(e){} favUI(true); }
   function isFav(id){ return favGet().indexOf(id) > -1; }
   function toggleFav(id){ var a = favGet(), i = a.indexOf(id); if (i > -1) a.splice(i,1); else a.unshift(id); favSet(a); return i === -1; }
   function listFor(id){
@@ -386,6 +436,42 @@
     observe();
     if (!n) { shelf.innerHTML = '<div class="empty"><b>به‌زودی</b>نمونه کارها به‌زودی اضافه می‌شود.</div>'; $('searchbox').style.display = 'none'; }
   }
+
+  /* ---------- favorites UI (header + list) ---------- */
+  function favUI(bump){
+    var n = favGet().filter(function(k){ return works.some(function(w){ return w.id===k; }); }).length;
+    Array.prototype.forEach.call(document.querySelectorAll('.favbtn'), function(b){
+      b.classList.toggle('has', n > 0); b.querySelector('.bdg').textContent = n ? fa(n) : '';
+      if (bump) { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
+    });
+  }
+  function drawFav(){
+    var list = listFor('fav'), box = $('favList'), foot = $('favFoot'); box.innerHTML = ''; foot.innerHTML = '';
+    if (!list.length) { box.innerHTML = '<div class="empty">هنوز کاری را نپسندیده‌اید.<br>روی ♡ بالای هر کار بزنید تا اینجا جمع شود.</div>'; return; }
+    list.forEach(function(w){
+      var r = el('div','fi'); var im = w.images[0] || {};
+      r.innerHTML = '<img alt="" loading="lazy" src="'+(im.t || im.s || '')+'"><div class="tx"><b></b><span></span></div>';
+      r.querySelector('b').textContent = titleOf(w); var sp = r.querySelector('span'); sp.innerHTML = '<i></i> · '; sp.querySelector('i').textContent = w.code; sp.appendChild(document.createTextNode(catName(w.cat)));
+      var x = el('button','ib'); x.type = 'button'; x.setAttribute('aria-label','حذف از پسندیده‌ها'); x.innerHTML = ICON_HEART; x.classList.add('has');
+      x.onclick = function(e){ e.stopPropagation(); toggleFav(w.id); drawFav(); };
+      r.onclick = function(){ closeFav(); openBook(w.cat, w.id); };
+      r.appendChild(x); box.appendChild(r);
+    });
+    var wa = el('a','cta2'); wa.innerHTML = ICON_WA + '<span>ارسال لیست پسندیده‌ها به واتساپ</span>'; wa.target = '_blank'; wa.rel = 'noopener';
+    wa.href = 'https://wa.me/989128942988?text=' + encodeURIComponent(['سلام، این کارها را از کاتالوگ پسندیده‌ام:', ''].concat(list.map(function(x, i){ return fa(i+1) + '. ' + titleOf(x) + ' (' + x.code + ')\n' + workUrl(x); })).concat(['', 'لطفاً راهنمایی کنید.']).join('\n'));
+    foot.appendChild(wa); foot.appendChild(el('p','', 'پسندیده‌ها فقط در همین مرورگر روی همین دستگاه ذخیره می‌شوند.'));
+  }
+  function openFav(){ drawFav(); $('favp').classList.add('on'); document.body.style.overflow = 'hidden'; }
+  function closeFav(){ $('favp').classList.remove('on'); if (!reader.classList.contains('on')) document.body.style.overflow = ''; }
+  Array.prototype.forEach.call(document.querySelectorAll('.favbtn'), function(b){ b.onclick = openFav; });
+  $('favClose').onclick = closeFav;
+  document.addEventListener('keydown', function(e){ if (e.key==='Escape' && $('favp').classList.contains('on')) closeFav(); });
+  $('hSearch').onclick = function(){ window.scrollTo({top:0, behavior:'smooth'}); setTimeout(function(){ $('q').focus({preventScroll:true}); }, 450); };
+  $('hBrand').onclick = function(e){ e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); };
+  /* header collapse on scroll */
+  var hero = $('hero'), hdr = $('hdr'), tick = false;
+  function onScroll(){ tick = false; var y = window.pageYOffset || 0, p = Math.max(0, Math.min(1, y / 110)); hero.style.setProperty('--p', p.toFixed(3)); hdr.classList.toggle('on', p > .8); }
+  window.addEventListener('scroll', function(){ if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, {passive:true}); onScroll();
 
   /* ---------- entrance reveal ---------- */
   var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.12}) : null;
@@ -683,7 +769,7 @@
   observe();
   fetch('catalog.json?v=' + Date.now()).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
     cats = d.categories || []; works = (d.works || []).filter(function(w){ return w.images && w.images.length; });
-    assignCodes(); renderShelf(); observe(); fromHash();
+    assignCodes(); renderShelf(); observe(); favUI(); fromHash();
   }).catch(function(){ $('shelf').innerHTML = '<div class="empty"><b>بارگذاری نشد</b>صفحه را از لینک اصلی سایت باز کنید.</div>'; });
 })();
 </script>

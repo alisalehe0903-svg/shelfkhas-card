@@ -505,9 +505,9 @@ setTimeout(function () { if (!window.__motionOK) document.documentElement.classL
   .inst-how summary::-webkit-details-marker { display: none; }
   .inst-how summary::after { content: ""; width: 8px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg) translateY(-2px); transition: transform .25s ease; }
   .inst-how[open] summary::after { transform: rotate(135deg) translate(-2px, 0); }
-  .inst-how ol { list-style: none; counter-reset: s; margin: 6px 0 0; padding: 0; display: grid; gap: 8px; }
-  .inst-how li { counter-increment: s; display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.7; color: var(--ink); }
-  .inst-how li::before {
+  .inst-how > ol:not(.inst-flow) { list-style: none; counter-reset: s; margin: 6px 0 0; padding: 0; display: grid; gap: 8px; }
+  .inst-how > ol:not(.inst-flow) > li { counter-increment: s; display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.7; color: var(--ink); }
+  .inst-how > ol:not(.inst-flow) > li::before {
     content: counter(s, persian); flex: none; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%;
     display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #fff8ec;
     background: linear-gradient(135deg, #c48f55, #8a5a2b);
@@ -632,6 +632,14 @@ setTimeout(function () { if (!window.__motionOK) document.documentElement.classL
   .k1 { animation-delay: 8s; } .k2 { animation-delay: 8.6s; } .k3 { animation-delay: 9.2s; } .k4 { animation-delay: 9.8s; } .k5 { animation-delay: 10.4s; }
   .e1 { animation-delay: 11.4s; } .e2 { animation-delay: 12.1s; } .e3 { animation-delay: 12.8s; }
 }
+
+  /* raised bevel like the logo — no size/layout change */
+  .cta { box-shadow: 0 12px 24px rgba(59,42,30,.22), 0 2px 0 rgba(150,100,50,.35), inset 0 2px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(255,255,255,.35), inset 0 -4px 7px rgba(130,80,35,.26); }
+  .qbtn, .copy, .btn, .cat-go { background-image: linear-gradient(180deg, rgba(255,255,255,.85), rgba(244,230,205,.55)); box-shadow: 0 7px 14px rgba(90,60,30,.2), 0 2px 0 rgba(150,100,50,.28), inset 0 2px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(255,255,255,.35), inset 0 -4px 7px rgba(130,80,35,.26); }
+  .qbtn:active, .copy:active, .btn:active, .cat-go:active { box-shadow: 0 2px 5px rgba(90,60,30,.2), inset 0 2px 5px rgba(130,80,35,.3); transform: translateY(1px); }
+  .inst-go { box-shadow: 0 8px 16px rgba(120,70,25,.38), 0 2px 0 rgba(70,35,8,.5), inset 0 2px 0 rgba(255,235,200,.6), inset 0 -4px 7px rgba(60,30,5,.35); }
+  .fab .fab-call, .fab .fab-wa { box-shadow: 0 8px 22px rgba(59,42,30,.25), 0 2px 0 rgba(150,100,50,.35), inset 0 2px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(255,255,255,.35), inset 0 -4px 7px rgba(130,80,35,.26); }
+  .fab .fab-wa { background-image: linear-gradient(180deg, rgba(255,255,255,.85), rgba(244,230,205,.6)); }
 </style>
 </head>
 <body>
@@ -679,7 +687,7 @@ setTimeout(function () { if (!window.__motionOK) document.documentElement.classL
     </a>
   </nav>
 
-  <a class="cat-go reveal" href="https://alisalehe0903-svg.github.io/shelfkhas-card/catalog.html">
+  <a id="catLink" class="cat-go reveal" href="https://alisalehe0903-svg.github.io/shelfkhas-card/catalog.html">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
     <span class="st"><b>کاتالوگ کارها</b><small>نمونه کارهای ساخته‌شده، دسته‌بندی‌شده</small></span>
     <span class="chev" aria-hidden="true"></span>
@@ -689,14 +697,14 @@ setTimeout(function () { if (!window.__motionOK) document.documentElement.classL
     <span class="inst-badge">خرید قسطی</span>
     <h2>همین امروز بخر، قسطی پرداخت کن</h2>
     <p>از طریق باسلام و با سرویس‌های اعتباری، مبلغ خرید را در چند قسط پرداخت کنید.</p>
-    <ol class="inst-flow" aria-label="مراحل خرید قسطی">
-      <li><span class="ic"><span class="num">۱</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 8h6l4 20h20l4-14H13"/><circle cx="19" cy="36" r="2.6" class="fl"/><circle cx="32" cy="36" r="2.6" class="fl"/><path d="M24 17v7M20.5 20.5h7"/></svg></span><b>افزودن به سبد</b></li>
-      <li><span class="ic"><span class="num">۲</span><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="11" width="38" height="26" rx="5"/><path d="M5 19h38"/><rect x="10" y="26" width="6" height="5" rx="1.5" class="fl"/><rect x="19" y="26" width="6" height="5" rx="1.5" class="fl"/></svg></span><b>روش پرداخت</b></li>
-      <li><span class="ic"><span class="num">۳</span><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="5" width="22" height="38" rx="5"/><path d="M21 38h6"/><path d="M19 22l4 4 7-8"/></svg></span><b>انتخاب سرویس</b></li>
-      <li><span class="ic"><span class="num">۴</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l15 6v11c0 10-6 17-15 21C15 39 9 32 9 22V11z" class="fl"/><path d="M17 24l5 5 9-10"/></svg></span><b>تأیید پرداخت</b></li>
-    </ol>
     <details class="inst-how">
       <summary>توضیحات</summary>
+      <ol class="inst-flow" aria-label="مراحل خرید قسطی">
+        <li><span class="ic"><span class="num">۱</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 8h6l4 20h20l4-14H13"/><circle cx="19" cy="36" r="2.6" class="fl"/><circle cx="32" cy="36" r="2.6" class="fl"/><path d="M24 17v7M20.5 20.5h7"/></svg></span><b>افزودن به سبد</b></li>
+        <li><span class="ic"><span class="num">۲</span><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="11" width="38" height="26" rx="5"/><path d="M5 19h38"/><rect x="10" y="26" width="6" height="5" rx="1.5" class="fl"/><rect x="19" y="26" width="6" height="5" rx="1.5" class="fl"/></svg></span><b>روش پرداخت</b></li>
+        <li><span class="ic"><span class="num">۳</span><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="5" width="22" height="38" rx="5"/><path d="M21 38h6"/><path d="M19 22l4 4 7-8"/></svg></span><b>انتخاب سرویس</b></li>
+        <li><span class="ic"><span class="num">۴</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l15 6v11c0 10-6 17-15 21C15 39 9 32 9 22V11z" class="fl"/><path d="M17 24l5 5 9-10"/></svg></span><b>تأیید پرداخت</b></li>
+      </ol>
       <ol>
         <li>محصول مورد نظر را از فروشگاه شلف‌خاص در باسلام انتخاب و به سبد خرید اضافه کنید.</li>
         <li>وارد سبد خرید شوید و در صفحهٔ پرداخت باسلام، یکی از روش‌های اعتباری یا قسطی (مثل سلام‌پی، اسنپ‌پی، دیجی‌پی، ترب‌پی و تارا) را که برای سفارش شما نمایش داده می‌شود انتخاب کنید.</li>
@@ -1163,6 +1171,16 @@ setTimeout(function () { if (!window.__motionOK) document.documentElement.classL
   });
 
 })();
+</script>
+<script>
+(function(){var a=document.getElementById('catLink');if(!a)return;
+var ua=navigator.userAgent||'',inApp=/Instagram|FBAN|FBAV|Telegram|Line\/|; wv\)|WebView/i.test(ua);
+if(!inApp)return;
+a.addEventListener('click',function(e){var u=a.href;
+if(/Android/i.test(ua)){e.preventDefault();location.href='intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url='+encodeURIComponent(u)+';end';}
+else if(/iPhone|iPad/i.test(ua)){e.preventDefault();var t=setTimeout(function(){location.href=u},900);location.href='x-safari-'+u;
+document.addEventListener('visibilitychange',function(){clearTimeout(t)},{once:true});}
+});})();
 </script>
 </body>
 </html>
