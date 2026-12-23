@@ -393,7 +393,7 @@
   var cats = [], works = [];
   var $ = function(id){ return document.getElementById(id); };
   var fa = function(n){ try { return Number(n).toLocaleString('fa-IR', {useGrouping:false}); } catch(e){ return String(n); } };
-  var VNAME = {inst:'خرید قسطی'};
+  var VNAME = {};
   var catName = function(id){ if (VNAME[id]) return VNAME[id]; for (var i=0;i<cats.length;i++) if (cats[i].id===id) return cats[i].name; return ''; };
   /* favorites: localStorage with in-memory fallback */
   var memFav = null;
