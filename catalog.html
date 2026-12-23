@@ -199,9 +199,6 @@
   .simb { margin-inline-start:auto; min-height:1.9em; padding:0 .85em; border-radius:999px; border:1px solid rgba(138,90,43,.35); background:rgba(255,250,242,.5); color:#6a4320; font-weight:800; font-size:.82em; cursor:pointer; display:inline-flex; align-items:center; gap:.35em; }
   .simb svg { width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .gl .row1 { align-items:center; }
-  .rsnd { position:absolute; inset-inline-end:12px; top:7px; width:40px; height:40px; display:grid; place-items:center; border-radius:50%; border:1px solid rgba(90,59,34,.22); background:rgba(255,253,248,.7); cursor:pointer; color:#4a2f1b; padding:0; }
-  .rsnd svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
-  .rsnd.off .wv { display:none; } .rsnd:not(.off) .mt { display:none; }
   .instchip { display:flex; align-items:center; justify-content:center; gap:8px; margin:12px auto 0; min-height:42px; padding:0 16px; max-width:440px; width:100%; border-radius:14px; border:1px solid rgba(255,255,255,.75); background:rgba(255,253,248,.4); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
     color:var(--hi); font-weight:800; font-size:13px; cursor:pointer; box-shadow:0 6px 16px rgba(90,59,34,.12), 0 0 0 1px rgba(181,121,74,.2); }
   .instchip[hidden] { display:none; }
@@ -221,7 +218,7 @@
     .res { background:rgba(36,27,20,.78); border-color:rgba(255,230,190,.15); color:#f1e6d3; }
     .favp { background:rgba(24,18,13,.86); } .fi { background:rgba(60,44,30,.55); border-color:rgba(255,230,190,.12); color:#f1e6d3; box-shadow:none; }
     .favp .ff .ask, .sheet { color:#e8d9c0; } .sheet { background:rgba(36,27,20,.88); border-color:rgba(255,230,190,.15); }
-    .reader { background:radial-gradient(90% 60% at 50% 0%,#3a2c20,#17120e 80%) !important; } .rtitle, .rtitle span, .rclose, .rsnd { color:#ecd9b8 !important; } .rclose, .rsnd { background:rgba(60,44,30,.8) !important; border-color:rgba(255,230,190,.2); }
+    .reader { background:radial-gradient(90% 60% at 50% 0%,#3a2c20,#17120e 80%) !important; } .rtitle, .rtitle span, .rclose { color:#ecd9b8 !important; } .rclose { background:rgba(60,44,30,.8) !important; border-color:rgba(255,230,190,.2); }
     .hero .en { color:var(--hi); }
   }
 
@@ -396,7 +393,6 @@
 
 <div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="کاتالوگ">
   <div class="rbar">
-    <button class="rsnd" id="rSnd" type="button" aria-label="صدای ورق زدن"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wv" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mt" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
     <button class="rclose" id="rClose" type="button" aria-label="بستن کاتالوگ"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="rtitle"><i></i><span id="rTitle"></span><i></i></div>
   </div>
@@ -543,24 +539,6 @@
   window.addEventListener('scroll', function(){ if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, {passive:true}); onScroll();
 
 
-  /* ---------- page-turn sound (synthesised, no files) ---------- */
-  var snd = true; try { snd = localStorage.getItem('shk_snd') !== '0'; } catch(e){}
-  var actx = null;
-  function sndUI(){ $('rSnd').classList.toggle('off', !snd); $('rSnd').setAttribute('aria-pressed', snd ? 'true' : 'false'); }
-  $('rSnd').onclick = function(e){ e.stopPropagation(); snd = !snd; try { localStorage.setItem('shk_snd', snd ? '1' : '0'); } catch(x){} sndUI(); if (snd) flipSound(); };
-  sndUI();
-  function flipSound(){
-    if (!snd || reduce) return;
-    try {
-      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; actx = actx || new AC(); if (actx.state === 'suspended') actx.resume();
-      var dur = .34, n = Math.floor(actx.sampleRate * dur), buf = actx.createBuffer(1, n, actx.sampleRate), d = buf.getChannelData(0);
-      for (var i = 0; i < n; i++) { var t = i / n; d[i] = (Math.random()*2 - 1) * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.15)), 1.6) * (1 - t * .55); }
-      var src = actx.createBufferSource(); src.buffer = buf;
-      var bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = .9; bp.frequency.setValueAtTime(1500, actx.currentTime); bp.frequency.exponentialRampToValueAtTime(5200, actx.currentTime + dur);
-      var g = actx.createGain(); g.gain.value = .22; src.connect(bp); bp.connect(g); g.connect(actx.destination); src.start();
-    } catch(e){}
-  }
-
   /* ---------- similar works ---------- */
   function sigDist(a, b){ if (!a || !b || a.length !== b.length) return null; var t = 0; for (var i = 0; i < a.length; i++) { var x = parseInt(a[i],16) - parseInt(b[i],16); t += x*x; } return Math.sqrt(t); }
   function nums(t){ var m = String(t||'').replace(/[۰-۹]/g,function(d){ return d.charCodeAt(0)-1776; }).replace(/[,،٬\s]/g,'').match(/\d+/); return m ? +m[0] : 0; }
@@ -594,7 +572,7 @@
   $('simClose').onclick = closeSim;
   function jumpTo(x){
     var i = -1; S.list.forEach(function(k, j){ if (k.id === x.id) i = j; }); if (i < 0) return;
-    S.cur = S.mode === 'spread' ? (i >> 1) : i; flipSound(); render(); updateUI(); syncHash();
+    S.cur = S.mode === 'spread' ? (i >> 1) : i; render(); updateUI(); syncHash();
   }
 
   /* ---------- install to home screen ---------- */
@@ -796,7 +774,7 @@
     if (S.flip) return false;
     var spread = S.mode==='spread', k = S.cur, n = k + dir, t = total();
     if (n < 0 || n >= t) return false;
-    var F = {dir:dir, t:0, spread:spread}; flipSound();
+    var F = {dir:dir, t:0, spread:spread};
     leaf.className = 'leaf on'; book.classList.add('flipping');
     if (spread) {
       if (dir > 0) { leaf.classList.add('lh'); F.cur = slotL.firstChild; F.back = rightPage(n); F.under = leftPage(n);
