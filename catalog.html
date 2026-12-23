@@ -380,6 +380,20 @@
   .lb .nav.prev { right:8px; } .lb .nav.next { left:8px; }
 
   @media (prefers-reduced-motion: reduce) { .book, .cover, .bk, .slot.R { transition-duration:.01s !important; transition-delay:0s !important; } .reader.on, .lb.open { animation:none; } }
+
+  /* ===== refined order buttons (work page + landing) ===== */
+  .acts .cta2, .orderbox .cta2 { min-height:3.2em; padding:0 .8em; border-radius:.95em; gap:.55em; font-size:.95em; font-weight:800; letter-spacing:0; line-height:1; }
+  .orderbox .cta2 { min-height:56px; font-size:14.5px; gap:9px; }
+  .acts .cta2 svg, .orderbox .cta2 svg { width:1.3em; height:1.3em; stroke-width:1.9; margin:0; }
+  .acts .cta2 > span, .orderbox .cta2 > span { display:flex; align-items:center; line-height:1; padding:0; transform:translateY(.04em); }
+  .orderbox .cta2 .ct { display:flex; flex-direction:column; align-items:center; text-align:center; justify-content:center; gap:.3em; padding:0; transform:translateY(.04em); }
+  .orderbox .cta2 .ct b { font-size:1em; line-height:1; } .orderbox .cta2 .ct small { font-size:.8em; line-height:1; }
+  .cta2.wa, .orderbox .cta2:last-child { background:linear-gradient(180deg,#5b3a24,#34200f); color:#f7e5bd; border:1px solid rgba(214,168,98,.75);
+    box-shadow:0 7px 16px rgba(40,24,10,.38), inset 0 1px 0 rgba(255,225,170,.38), inset 0 -3px 6px rgba(0,0,0,.35), inset 0 0 0 1px rgba(0,0,0,.2); }
+  .cta2.wa svg, .orderbox .cta2:last-child svg { color:#e8c57f; }
+  .cta2.wa::before, .orderbox .cta2:last-child::before { background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,225,170,.16) 50%,rgba(255,255,255,0) 60%); }
+  .cta2.wa::after, .orderbox .cta2:last-child::after { background:linear-gradient(105deg,transparent 35%,rgba(255,230,180,.28) 50%,transparent 65%); }
+  .cta2.tel, .orderbox .cta2:first-child { box-shadow:0 7px 16px rgba(59,42,30,.22), inset 0 2px 0 rgba(255,255,255,.9), inset 0 -3px 6px rgba(150,100,50,.25); }
 </style>
 </head>
 <body>
@@ -406,7 +420,7 @@
   <button class="instchip rv" id="instBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg>افزودن کاتالوگ به صفحهٔ اصلی گوشی</button>
   <div class="orderbox rv">
     <a class="cta2 big" href="tel:09128942988"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="ct"><b>تماس برای سفارش</b><small>0912 894 2988</small></span></a>
-    <a class="cta2 big" href="https://wa.me/989128942988" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.4 2.4 2.6 4.6 5 5l1.2-1.2-2-1-.8.8c-1-.4-1.8-1.2-2.2-2.2l.8-.8-1-2z"/></svg><span class="ct"><b>پیام در واتساپ</b><small style="direction:rtl">درخواست سفارش و مشاوره</small></span></a>
+    <a class="cta2 big" href="https://wa.me/989128942988" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.4 2.4 2.6 4.6 5 5l1.2-1.2-2-1-.8.8c-1-.4-1.8-1.2-2.2-2.2l.8-.8-1-2z"/></svg><span class="ct"><b>پیام در واتساپ</b><small style="direction:rtl">مشاوره و ثبت سفارش</small></span></a>
   </div>
 </main>
 
