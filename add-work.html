@@ -49,6 +49,9 @@
   .addimg { position:relative; overflow:hidden; }
   .addimg input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; }
   .bar { position:sticky; bottom:0; margin:0 -16px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:linear-gradient(rgba(246,239,227,0), var(--bg) 35%); }
+  .th { position:relative; }
+  .th .mk { position:absolute; bottom:3px; left:3px; font-size:10px; font-weight:800; padding:1px 6px; border-radius:8px; border:0; background:rgba(255,255,255,.92); color:#6a4320; cursor:pointer; }
+  .th .mk.on { background:#b5794a; color:#fff; cursor:default; }
 </style>
 </head>
 <body>
@@ -89,6 +92,7 @@
     <div class="row" style="margin-top:8px">
       <div><label for="mFilter">نمایش دسته</label><select id="mFilter"></select></div>
     </div>
+    <div style="margin:6px 0 10px"><button type="button" class="btn ghost sm" id="sigBtn">محاسبهٔ شباهت کارهای قبلی (یک بار)</button> <span class="note" id="sigSt"></span></div>
     <label for="mSearch">جستجوی کار (اسم، کد، توضیحات …)</label>
     <input type="text" id="mSearch" placeholder="مثلاً TVW012 یا آرتا" autocomplete="off">
     <div id="works"></div>
@@ -203,6 +207,15 @@
   }
 
   /* ---------- manage existing ---------- */
+  $('sigBtn').onclick = function(){
+    var todo = catalog.works.filter(function(w){ return !w.sig && w.images.length && !w.del; }), st = $('sigSt'), i = 0, ok = 0, btn = $('sigBtn'); btn.disabled = true;
+    if (!todo.length) { st.textContent = 'همهٔ کارها شباهت دارند.'; btn.disabled = false; return; }
+    (function next(){
+      if (i >= todo.length) { st.textContent = ok + ' کار انجام شد' + (ok < todo.length ? ' (' + (todo.length - ok) + ' کار خطا داد؛ شاید این صفحه از روی خود سایت باز نشده)' : '') + '. حالا «ساخت فایل‌ها» را بزنید.'; if (ok) { dirty = true; summary(); } btn.disabled = false; return; }
+      var w = todo[i++], im = new Image(); st.textContent = i + ' از ' + todo.length + ' …';
+      im.onload = function(){ try { w.sig = sigOf(im); ok++; } catch(e){} next(); }; im.onerror = next; im.src = w.images[0].t || w.images[0].s;
+    })();
+  };
   $('mFilter').onchange = drawWorks; $('mSearch').oninput = drawWorks;
   function nz(t){ return String(t||'').toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[۰-۹]/g,function(d){ return d.charCodeAt(0)-1776; }).replace(/[٠-٩]/g,function(d){ return d.charCodeAt(0)-1632; }).replace(/\s+/g,' ').trim(); }
   function workHay(w){ var c = (w.code||'').toLowerCase(), m = /^([a-z]+)0*(\d+)$/.exec(c); return nz([w.title, w.code, m ? m[1]+m[2] : '', catName(w.cat), w.desc, w.material, w.color, w.size, w.price].join(' ')); }
@@ -216,7 +229,8 @@
       var el = document.createElement('div'); el.className = 'work' + (w.del ? ' gone' : '');
       var th = document.createElement('div'); th.className = 'thumbs';
       w.images.forEach(function(im, k){
-        var c = document.createElement('div'); c.className = 'th'; c.innerHTML = '<img alt="" loading="lazy"><button class="x" type="button" aria-label="حذف عکس">✕</button>';
+        var c = document.createElement('div'); c.className = 'th'; c.innerHTML = '<img alt="" loading="lazy"><button class="x" type="button" aria-label="حذف عکس">✕</button>' + (k ? '<button class="mk" type="button">★ اصلی</button>' : '<span class="mk on">اصلی</span>');
+        var mk = c.querySelector('button.mk'); if (mk) mk.onclick = function(){ w.images.unshift(w.images.splice(k,1)[0]); delete w.sig; dirty = true; drawWorks(); summary(); };
         c.querySelector('img').src = im.t || im.s;
         c.querySelector('.x').onclick = function(){ if (confirm('این عکس از کار حذف شود؟')) { w.images.splice(k,1); dirty = true; drawWorks(); summary(); } };
         th.appendChild(c);
@@ -272,6 +286,15 @@
     var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(bm, 0, 0, c.width, c.height);
     return new Promise(function(r){ c.toBlob(function(b){ b.arrayBuffer().then(function(ab){ r(new Uint8Array(ab)); }); }, 'image/jpeg', q); });
   }
+  /* colour fingerprint: 3x3 grid, each cell mean R,G,B (0-15) -> 27 hex chars; used for "similar works" */
+  function sigOf(src, w, h){
+    var c = document.createElement('canvas'); c.width = 12; c.height = 12; var x = c.getContext('2d'); x.drawImage(src, 0, 0, 12, 12);
+    var d = x.getImageData(0,0,12,12).data, out = '';
+    for (var gy = 0; gy < 3; gy++) for (var gx = 0; gx < 3; gx++) { var r = 0, g = 0, b = 0, n = 0;
+      for (var y = gy*4; y < gy*4+4; y++) for (var xx = gx*4; xx < gx*4+4; xx++) { var i = (y*12+xx)*4; r += d[i]; g += d[i+1]; b += d[i+2]; n++; }
+      [r,g,b].forEach(function(v){ out += Math.min(15, Math.floor(v / n / 16)).toString(16); }); }
+    return out;
+  }
   var T = (function(){ var t = new Uint32Array(256); for (var n=0;n<256;n++){ var c=n; for (var k=0;k<8;k++) c = c&1 ? 0xEDB88320^(c>>>1) : c>>>1; t[n]=c>>>0; } return t; })();
   function crc(u){ var c = 0xFFFFFFFF; for (var i=0;i<u.length;i++) c = T[(c^u[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
   function zip(files){
@@ -309,22 +332,22 @@
     var newWorks = [];
     items.forEach(function(it){
       var cat = one ? oneObj.cat : it.cat;
-      tasks.push({file:it.file, cat:cat, done:function(im){
-        if (one) oneObj.images.push(im); else newWorks.push(Object.assign({id:'w'+stamp+'-'+counter+Math.random().toString(36).slice(2,5), title:it.title.trim(), cat:cat, images:[im]}, meta(it)));
+      tasks.push({file:it.file, cat:cat, done:function(im, sg){
+        if (one) { oneObj.images.push(im); if (!oneObj.sig && sg) oneObj.sig = sg; } else newWorks.push(Object.assign({id:'w'+stamp+'-'+counter+Math.random().toString(36).slice(2,5), title:it.title.trim(), cat:cat, images:[im], sig:sg}, meta(it)));
       }});
     });
     catalog.works.forEach(function(w){ if (w.del) return; w.pending.forEach(function(p){ tasks.push({file:p.file, cat:w.cat, done:function(im){ w.images.push(im); }}); }); });
     var prog = $('prog'); prog.hidden = false; prog.max = Math.max(1,tasks.length); prog.value = 0; $('out').innerHTML = '';
     var files = [], chain = Promise.resolve();
     tasks.forEach(function(t, i){
-      chain = chain.then(function(){ return loadBitmap(t.file); }).then(function(bm){ return Promise.all([toJpeg(bm,1600,0.82), toJpeg(bm,640,0.78)]); })
-        .then(function(r){ var base = pathFor(t.cat); files.push({name:base+'.jpg', data:r[0]}, {name:base+'-t.jpg', data:r[1]}); t.done({s:base+'.jpg', t:base+'-t.jpg'}); prog.value = i+1; });
+      chain = chain.then(function(){ return loadBitmap(t.file); }).then(function(bm){ t.sg = ''; try { t.sg = sigOf(bm); } catch(e){} return Promise.all([toJpeg(bm,1600,0.82), toJpeg(bm,640,0.78)]); })
+        .then(function(r){ var base = pathFor(t.cat); files.push({name:base+'.jpg', data:r[0]}, {name:base+'-t.jpg', data:r[1]}); t.done({s:base+'.jpg', t:base+'-t.jpg'}, t.sg); prog.value = i+1; });
     });
     chain.then(function(){
       if (one && oneObj.images.length) newWorks = [oneObj];
       var kept = catalog.works.filter(function(w){ return !w.del && w.images.length; });
       var removed = catalog.works.length - kept.length;
-      var clean = kept.map(function(w){ return Object.assign({id:w.id, title:(w.title||'').trim(), cat:w.cat, images:w.images}, w.code ? {code:w.code} : {}, meta(w)); });
+      var clean = kept.map(function(w){ return Object.assign({id:w.id, title:(w.title||'').trim(), cat:w.cat, images:w.images}, w.code ? {code:w.code} : {}, w.sig ? {sig:w.sig} : {}, meta(w)); });
       var out = {categories: catalog.categories, works: newWorks.concat(clean)};
       assignCodes(out);
       var json = new Blob([JSON.stringify(out, null, 2)], {type:'application/json'});

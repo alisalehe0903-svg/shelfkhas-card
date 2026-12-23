@@ -1,0 +1,16 @@
+{
+  "name": "کاتالوگ شلف‌خاص",
+  "short_name": "شلف‌خاص",
+  "description": "کاتالوگ نمونه کارهای شلف‌خاص",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "catalog.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3eadb",
+  "theme_color": "#f3eadb",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}

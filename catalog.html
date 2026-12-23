@@ -7,6 +7,11 @@
 <meta name="description" content="کاتالوگ نمونه کارهای شلف‌خاص: میز TV، کنسول، جاکفشی، کمد دیواری، کتابخانه، کافی بار و بیشتر">
 <meta name="theme-color" content="#f3eadb">
 <link rel="icon" href="logo.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="شلف‌خاص">
 <script>document.documentElement.className='js';</script>
 <style>
   :root { --paper:#fffdf8; --cream:#f3eadb; --ink:#33241a; --brass:#b5794a; --hi:#8a5a2b; --muted:#8a7566; --line:rgba(138,90,43,.28);
@@ -189,6 +194,37 @@
   .zm svg { width:1.1em; height:1.1em; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; }
   .favp .ff .ask { margin:0 0 8px; text-align:center; font-size:13px; line-height:1.9; color:#5a4332; font-weight:700; }
 
+
+  /* ===== similar works / install / sound ===== */
+  .simb { margin-inline-start:auto; min-height:1.9em; padding:0 .85em; border-radius:999px; border:1px solid rgba(138,90,43,.35); background:rgba(255,250,242,.5); color:#6a4320; font-weight:800; font-size:.82em; cursor:pointer; display:inline-flex; align-items:center; gap:.35em; }
+  .simb svg { width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .gl .row1 { align-items:center; }
+  .rsnd { position:absolute; inset-inline-end:12px; top:7px; width:40px; height:40px; display:grid; place-items:center; border-radius:50%; border:1px solid rgba(90,59,34,.22); background:rgba(255,253,248,.7); cursor:pointer; color:#4a2f1b; padding:0; }
+  .rsnd svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+  .rsnd.off .wv { display:none; } .rsnd:not(.off) .mt { display:none; }
+  .instchip { display:flex; align-items:center; justify-content:center; gap:8px; margin:12px auto 0; min-height:42px; padding:0 16px; max-width:440px; width:100%; border-radius:14px; border:1px solid rgba(255,255,255,.75); background:rgba(255,253,248,.4); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+    color:var(--hi); font-weight:800; font-size:13px; cursor:pointer; box-shadow:0 6px 16px rgba(90,59,34,.12), 0 0 0 1px rgba(181,121,74,.2); }
+  .instchip[hidden] { display:none; }
+  .instchip svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+  .sheet { position:fixed; z-index:60; left:12px; right:12px; bottom:12px; max-width:460px; margin:0 auto; padding:16px; border-radius:20px; border:1px solid rgba(255,255,255,.8); background:rgba(255,250,242,.8); -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px);
+    box-shadow:0 18px 40px rgba(40,24,10,.3); transform:translateY(130%); transition:transform .45s cubic-bezier(.2,.7,.2,1); font-size:14px; line-height:2; color:#33241a; }
+  .sheet.on { transform:none; } .sheet b { color:var(--hi); } .sheet button { margin-top:8px; width:100%; min-height:44px; border-radius:12px; border:1px solid rgba(181,121,74,.5); background:linear-gradient(135deg,#fbf3e4,#e3c795); font-weight:800; cursor:pointer; color:#33241a; }
+  .sim-empty { text-align:center; color:var(--muted); padding:50px 20px; }
+
+  /* ===== dark mode (landing, header, panels) ===== */
+  @media (prefers-color-scheme: dark) {
+    :root { --paper:#2a211a; --cream:#17120e; --ink:#f1e6d3; --muted:#b4a08c; --hi:#e3b878; --line:rgba(227,184,120,.3); }
+    body { background: radial-gradient(70% 38% at 85% 0%, rgba(90,62,36,.45), rgba(0,0,0,0) 70%), radial-gradient(60% 30% at 8% 18%, rgba(70,48,28,.4), rgba(0,0,0,0) 70%), var(--cream); }
+    .back, .ib, .inapp, .instchip, .search input, .zm { background:rgba(60,44,30,.5); color:#f1e6d3; border-color:rgba(255,230,190,.18); box-shadow:0 6px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,230,190,.12); }
+    .hdr-in { background:rgba(30,22,16,.62); border-bottom-color:rgba(255,230,190,.12); }
+    .hdr-brand, .hero h1 { color:var(--hi); }
+    .res { background:rgba(36,27,20,.78); border-color:rgba(255,230,190,.15); color:#f1e6d3; }
+    .favp { background:rgba(24,18,13,.86); } .fi { background:rgba(60,44,30,.55); border-color:rgba(255,230,190,.12); color:#f1e6d3; box-shadow:none; }
+    .favp .ff .ask, .sheet { color:#e8d9c0; } .sheet { background:rgba(36,27,20,.88); border-color:rgba(255,230,190,.15); }
+    .reader { background:radial-gradient(90% 60% at 50% 0%,#3a2c20,#17120e 80%) !important; } .rtitle, .rtitle span, .rclose, .rsnd { color:#ecd9b8 !important; } .rclose, .rsnd { background:rgba(60,44,30,.8) !important; border-color:rgba(255,230,190,.2); }
+    .hero .en { color:var(--hi); }
+  }
+
   /* ================= reader ================= */
   .reader { position:fixed; inset:0; z-index:40; display:none; flex-direction:column; overflow:hidden;
     background:radial-gradient(80% 60% at 30% 10%, #f1e8d8, rgba(241,232,216,0) 70%), radial-gradient(90% 70% at 50% 100%, #b8aa95, rgba(184,170,149,0) 70%), #d9cfbf; }
@@ -351,6 +387,7 @@
     <div class="res" id="res" hidden></div>
   </div>
   <section class="shelf" id="shelf" aria-live="polite"></section>
+  <button class="instchip rv" id="instBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg>افزودن کاتالوگ به صفحهٔ اصلی گوشی</button>
   <div class="orderbox rv">
     <a class="cta2 big" href="tel:09128942988"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="ct"><b>تماس برای سفارش</b><small>0912 894 2988</small></span></a>
     <a class="cta2 big" href="https://wa.me/989128942988" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.4 2.4 2.6 4.6 5 5l1.2-1.2-2-1-.8.8c-1-.4-1.8-1.2-2.2-2.2l.8-.8-1-2z"/></svg><span class="ct"><b>پیام در واتساپ</b><small style="direction:rtl">درخواست سفارش و مشاوره</small></span></a>
@@ -359,6 +396,7 @@
 
 <div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="کاتالوگ">
   <div class="rbar">
+    <button class="rsnd" id="rSnd" type="button" aria-label="صدای ورق زدن"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wv" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mt" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
     <button class="rclose" id="rClose" type="button" aria-label="بستن کاتالوگ"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="rtitle"><i></i><span id="rTitle"></span><i></i></div>
   </div>
@@ -380,6 +418,11 @@
   <div class="fl" id="favList"></div>
   <div class="ff" id="favFoot"></div>
 </div>
+<div class="favp" id="simp" role="dialog" aria-modal="true" aria-label="کارهای مشابه">
+  <div class="fb"><h2 id="simTitle">کارهای مشابه</h2><button class="ib" type="button" id="simClose" aria-label="بستن"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="fl" id="simList"></div>
+</div>
+<div class="sheet" id="insSheet" role="dialog"><div id="insTxt"></div><button type="button" id="insOk">متوجه شدم</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="نمایش عکس">
@@ -499,6 +542,77 @@
   function onScroll(){ tick = false; var y = window.pageYOffset || 0, p = Math.max(0, Math.min(1, y / 110)); hero.style.setProperty('--p', p.toFixed(3)); hdr.classList.toggle('on', p > .8); }
   window.addEventListener('scroll', function(){ if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, {passive:true}); onScroll();
 
+
+  /* ---------- page-turn sound (synthesised, no files) ---------- */
+  var snd = true; try { snd = localStorage.getItem('shk_snd') !== '0'; } catch(e){}
+  var actx = null;
+  function sndUI(){ $('rSnd').classList.toggle('off', !snd); $('rSnd').setAttribute('aria-pressed', snd ? 'true' : 'false'); }
+  $('rSnd').onclick = function(e){ e.stopPropagation(); snd = !snd; try { localStorage.setItem('shk_snd', snd ? '1' : '0'); } catch(x){} sndUI(); if (snd) flipSound(); };
+  sndUI();
+  function flipSound(){
+    if (!snd || reduce) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; actx = actx || new AC(); if (actx.state === 'suspended') actx.resume();
+      var dur = .34, n = Math.floor(actx.sampleRate * dur), buf = actx.createBuffer(1, n, actx.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) { var t = i / n; d[i] = (Math.random()*2 - 1) * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.15)), 1.6) * (1 - t * .55); }
+      var src = actx.createBufferSource(); src.buffer = buf;
+      var bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = .9; bp.frequency.setValueAtTime(1500, actx.currentTime); bp.frequency.exponentialRampToValueAtTime(5200, actx.currentTime + dur);
+      var g = actx.createGain(); g.gain.value = .22; src.connect(bp); bp.connect(g); g.connect(actx.destination); src.start();
+    } catch(e){}
+  }
+
+  /* ---------- similar works ---------- */
+  function sigDist(a, b){ if (!a || !b || a.length !== b.length) return null; var t = 0; for (var i = 0; i < a.length; i++) { var x = parseInt(a[i],16) - parseInt(b[i],16); t += x*x; } return Math.sqrt(t); }
+  function nums(t){ var m = String(t||'').replace(/[۰-۹]/g,function(d){ return d.charCodeAt(0)-1776; }).replace(/[,،٬\s]/g,'').match(/\d+/); return m ? +m[0] : 0; }
+  function words(t){ return norm(String(t||'')).split(' ').filter(function(x){ return x.length > 2; }); }
+  function similarTo(w, n){
+    var pool = works.filter(function(x){ return x.cat === w.cat && x.id !== w.id && x.images && x.images.length; });
+    var wi = works.indexOf(w), tw = words(w.title), pr = nums(w.price);
+    return pool.map(function(x){
+      var sc = 0, d = sigDist(w.sig, x.sig);
+      if (d !== null) sc += Math.max(0, 1 - d / 55) * 6; else sc += 1.5 / (1 + Math.abs(works.indexOf(x) - wi) / 6);
+      if (w.color && x.color && norm(w.color) === norm(x.color)) sc += 2;
+      if (w.material && x.material && norm(w.material) === norm(x.material)) sc += 2;
+      if (w.size && x.size && norm(w.size) === norm(x.size)) sc += 1;
+      var px = nums(x.price); if (pr && px && Math.abs(px - pr) / pr < .25) sc += 1;
+      var ov = words(x.title).filter(function(k){ return tw.indexOf(k) > -1; }).length; sc += Math.min(2, ov);
+      return {w:x, sc:sc};
+    }).sort(function(a, b){ return b.sc - a.sc; }).slice(0, n || 6).map(function(r){ return r.w; });
+  }
+  function openSim(w){
+    var l = similarTo(w, 6), box = $('simList'); box.innerHTML = ''; $('simTitle').textContent = 'کارهای مشابه ' + (w.code || '');
+    if (!l.length) box.innerHTML = '<div class="sim-empty">کار مشابهی پیدا نشد.</div>';
+    l.forEach(function(x){
+      var r = el('div','fi'), im = x.images[0] || {};
+      r.innerHTML = '<img alt="" loading="lazy" src="' + (im.t || im.s || '') + '"><div class="tx"><b></b><span></span></div>';
+      r.querySelector('b').textContent = titleOf(x); var sp = r.querySelector('span'); sp.innerHTML = '<i></i>'; sp.querySelector('i').textContent = x.code;
+      r.onclick = function(){ closeSim(); jumpTo(x); }; box.appendChild(r);
+    });
+    $('simp').classList.add('on');
+  }
+  function closeSim(){ $('simp').classList.remove('on'); }
+  $('simClose').onclick = closeSim;
+  function jumpTo(x){
+    var i = -1; S.list.forEach(function(k, j){ if (k.id === x.id) i = j; }); if (i < 0) return;
+    S.cur = S.mode === 'spread' ? (i >> 1) : i; flipSound(); render(); updateUI(); syncHash();
+  }
+
+  /* ---------- install to home screen ---------- */
+  var dip = null, standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var UA2 = navigator.userAgent || '', inApp2 = /Instagram|FBAN|FBAV|Telegram|Line\/|Snapchat|Twitter|; wv\)|WebView/i.test(UA2);
+  var isIOS = /iPhone|iPad|iPod/i.test(UA2) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); dip = e; });
+  if (!standalone && !inApp2) $('instBtn').hidden = false;
+  window.addEventListener('appinstalled', function(){ $('instBtn').hidden = true; });
+  function sheet(html){ $('insTxt').innerHTML = html; $('insSheet').classList.add('on'); }
+  $('insOk').onclick = function(){ $('insSheet').classList.remove('on'); };
+  $('instBtn').onclick = function(){
+    if (dip) { dip.prompt(); dip.userChoice.then(function(){ dip = null; }); return; }
+    if (isIOS) sheet('در <b>Safari</b> دکمهٔ اشتراک‌گذاری (مربع با فلش رو به بالا) را بزنید و <b>Add to Home Screen</b> را انتخاب کنید.<br>توجه: برنامهٔ نصب‌شده در آیفون، پسندیده‌های جدا از Safari دارد.');
+    else sheet('از منوی <b>⋮</b> مرورگر، گزینهٔ <b>Add to Home screen</b> یا <b>نصب برنامه</b> را بزنید.');
+  };
+  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js').catch(function(){}); } catch(e){} }
+
   /* ---------- entrance reveal ---------- */
   var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.12}) : null;
   function observe(){ Array.prototype.forEach.call(document.querySelectorAll('.rv:not(.in)'), function(n){ if (io) io.observe(n); else n.classList.add('in'); }); }
@@ -586,7 +700,8 @@
       btrow.appendChild(th);
     } else btrow.appendChild(el('span'));
     btrow.appendChild(zm);
-    var gl = el('div','gl'); var r1 = el('div','row1'); r1.appendChild(el('span','cat', catName(w.cat))); if (w.price) r1.appendChild(el('span','pr', w.price)); gl.appendChild(r1);
+    var gl = el('div','gl'); var r1 = el('div','row1'); r1.appendChild(el('span','cat', catName(w.cat))); if (w.price) r1.appendChild(el('span','pr', w.price));
+    var sb = el('button','simb'); sb.type = 'button'; sb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>مشابه'; sb.onclick = function(e){ e.stopPropagation(); openSim(w); }; r1.appendChild(sb); gl.appendChild(r1);
     gl.appendChild(el('h2','', titleOf(w)));
     var meta = [w.size, w.material, w.color].filter(Boolean).join(' · '); if (meta) gl.appendChild(el('p','meta', meta));
     if (w.desc) {
@@ -681,7 +796,7 @@
     if (S.flip) return false;
     var spread = S.mode==='spread', k = S.cur, n = k + dir, t = total();
     if (n < 0 || n >= t) return false;
-    var F = {dir:dir, t:0, spread:spread};
+    var F = {dir:dir, t:0, spread:spread}; flipSound();
     leaf.className = 'leaf on'; book.classList.add('flipping');
     if (spread) {
       if (dir > 0) { leaf.classList.add('lh'); F.cur = slotL.firstChild; F.back = rightPage(n); F.under = leftPage(n);
@@ -774,6 +889,7 @@
   document.addEventListener('keydown', function(e){
     if ($('lb').classList.contains('open')) { if (e.key==='Escape') closeZoom(); else if (e.key==='ArrowLeft') zshow(zi-1); else if (e.key==='ArrowRight') zshow(zi+1); return; }
     if (!reader.classList.contains('on') || !book.classList.contains('open')) return;
+    if ($('simp').classList.contains('on')) { if (e.key==='Escape') closeSim(); return; }
     if (e.key==='Escape') leave(); else if (e.key==='ArrowLeft') go(1); else if (e.key==='ArrowRight') go(-1);
   });
   var rz; window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(function(){
