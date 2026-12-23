@@ -39,6 +39,30 @@
   ],
   "works": [
     {
+      "id": "wmxzr3bn2-15qf",
+      "title": "",
+      "cat": "coffeebar",
+      "images": [
+        {
+          "s": "coffeebar-mxzr3bn2-1.jpg",
+          "t": "coffeebar-mxzr3bn2-1-t.jpg"
+        }
+      ],
+      "code": "COF037"
+    },
+    {
+      "id": "wmxzr3bn2-2mie",
+      "title": "",
+      "cat": "coffeebar",
+      "images": [
+        {
+          "s": "coffeebar-mxzr3bn2-2.jpg",
+          "t": "coffeebar-mxzr3bn2-2-t.jpg"
+        }
+      ],
+      "code": "COF036"
+    },
+    {
       "id": "wmxyw5vyd-1",
       "title": "",
       "cat": "coffeebar",
