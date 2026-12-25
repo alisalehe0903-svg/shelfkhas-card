@@ -394,6 +394,19 @@
   .cta2.wa::before, .orderbox .cta2:last-child::before { background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,225,170,.16) 50%,rgba(255,255,255,0) 60%); }
   .cta2.wa::after, .orderbox .cta2:last-child::after { background:linear-gradient(105deg,transparent 35%,rgba(255,230,180,.28) 50%,transparent 65%); }
   .cta2.tel, .orderbox .cta2:first-child { box-shadow:0 7px 16px rgba(59,42,30,.22), inset 0 2px 0 rgba(255,255,255,.9), inset 0 -3px 6px rgba(150,100,50,.25); }
+
+  /* end page matches the book's cover */
+  .endp::before { content:""; position:absolute; inset:.7em; border:1px solid var(--cl); border-radius:.15em; opacity:.85; pointer-events:none; z-index:3; }
+  .endp.ev0 { background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px), #3a2417; --cl:#c9a15a; color:#f4e6c8; }
+  .endp.ev1 { background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px), #f2e9d8; --cl:#a8793a; color:#2f1e12; }
+  .endp.ev2 { background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px), #1a1713; --cl:#c9a15a; color:#f4e6c8; }
+  .endp.ev1 h2 { color:#2f1e12; } .endp.ev1 p { color:#6d5238; }
+  .endp.ev1 img.big { box-shadow:0 0 0 .2em #f2e9d8, 0 0 0 .26em rgba(168,121,58,.8), 0 .8em 1.6em rgba(60,40,20,.3); }
+  .endp.ev0 img.big { box-shadow:0 0 0 .2em #3a2417, 0 0 0 .26em rgba(201,161,90,.8), 0 .8em 1.6em rgba(0,0,0,.4); }
+  .endp.ev2 img.big { box-shadow:0 0 0 .2em #1a1713, 0 0 0 .26em rgba(201,161,90,.8), 0 .8em 1.6em rgba(0,0,0,.5); }
+  .endp h2, .endp p { color:inherit; } .endp p { opacity:.85; }
+  .acts .cta2 .ct { display:flex; flex-direction:column; align-items:center; gap:.3em; line-height:1; transform:translateY(.04em); }
+  .acts .cta2 .ct small { font-size:.8em; }
 </style>
 </head>
 <body>
@@ -738,12 +751,12 @@
     return p;
   }
   function endPage(){
-    var p = el('div','page endp'); var i = el('img','big'); i.src = 'logo.jpg'; i.alt = ''; p.appendChild(i);
+    var p = el('div','page endp ev' + (S.v || 0)); var i = el('img','big'); i.src = 'logo.jpg'; i.alt = ''; p.appendChild(i);
     p.appendChild(el('h2','','پایان کاتالوگ'));
     p.appendChild(el('p','','اگر طرحی در ذهن دارید یا یکی از این کارها را پسندیده‌اید، با ما در تماس باشید.'));
     var a = el('div','acts');
-    var t = el('a','cta2'); t.innerHTML = ICON_TEL + '<span class="ct"><b>تماس برای سفارش</b><small>0912 894 2988</small></span>'; t.href = 'tel:09128942988';
-    var w = el('a','cta2'); w.innerHTML = ICON_WA + '<span class="ct"><b>پیام در واتساپ</b></span>'; w.href = 'https://wa.me/989128942988'; w.target = '_blank'; w.rel = 'noopener';
+    var t = el('a','cta2 tel'); t.innerHTML = ICON_TEL + '<span class="ct"><b>تماس برای سفارش</b><small>0912 894 2988</small></span>'; t.href = 'tel:09128942988';
+    var w = el('a','cta2 wa'); w.innerHTML = ICON_WA + '<span class="ct"><b>پیام در واتساپ</b></span>'; w.href = 'https://wa.me/989128942988'; w.target = '_blank'; w.rel = 'noopener';
     if (S.cat==='fav') {
       var fl = el('a','cta2'); fl.innerHTML = ICON_WA + '<span class="ct"><b>ارسال لیست پسندیده‌ها</b><small style="direction:rtl">به واتساپ شلف‌خاص</small></span>'; fl.target = '_blank'; fl.rel = 'noopener';
       fl.href = 'https://wa.me/989128942988?text=' + encodeURIComponent(['سلام، این کارها را از کاتالوگ پسندیده‌ام. لطفاً قیمت و زمان ساخت را اعلام کنید:', ''].concat(S.list.map(function(x, i){ return fa(i+1) + '. ' + titleOf(x) + ' (' + x.code + ')\n' + workUrl(x); })).concat(['', 'لطفاً راهنمایی کنید.']).join('\n'));
@@ -799,7 +812,7 @@
     var start = 0; if (workId) list.forEach(function(w, i){ if (w.id===workId) start = i; });
     book.style.transition = 'none'; $('cover').style.transition = 'none'; S.mode = layout(); book.className = 'book m-' + S.mode;
     S.cur = S.mode==='spread' ? (start >> 1) : start;
-    var before = 0; entries().forEach(function(c, i){ if (c.id===catId) before = i; });
+    var before = 0; entries().forEach(function(c, i){ if (c.id===catId) before = i; }); S.v = before % 3;
     $('rTitle').textContent = catName(catId); setKid($('cvFront'), coverArt({name: catName(catId)}, list, before));
     render();
     reader.classList.add('on'); document.body.style.overflow = 'hidden';
