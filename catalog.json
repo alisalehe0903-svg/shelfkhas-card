@@ -2404,7 +2404,8 @@
         }
       ],
       "code": "TVW078",
-      "sig": "998444765a97cbaba9865a85a97"
+      "sig": "998444765a97cbaba9865a85a97",
+      "basalam": "https://basalam.com/shelfkhas/product/23268154"
     },
     {
       "id": "wmxxgq76e-22kxe",
@@ -2443,7 +2444,8 @@
         }
       ],
       "code": "TVW075",
-      "sig": "aaa666aaaaaa667bbbbbacccbbb"
+      "sig": "aaa666aaaaaa667bbbbbacccbbb",
+      "basalam": "https://basalam.com/shelfkhas/product/38504210"
     },
     {
       "id": "wmxxgq76e-253bw",
@@ -2521,7 +2523,8 @@
         }
       ],
       "code": "TVW069",
-      "sig": "988a88666776767667777a99988"
+      "sig": "988a88666776767667777a99988",
+      "basalam": "https://basalam.com/shelfkhas/product/29117681"
     },
     {
       "id": "wmxxgq76e-31dwx",
@@ -2534,7 +2537,8 @@
         }
       ],
       "code": "TVW068",
-      "sig": "bba988877ccb777998ca9ca8b98"
+      "sig": "bba988877ccb777998ca9ca8b98",
+      "basalam": "https://basalam.com/shelfkhas/product/27995626"
     },
     {
       "id": "wmxxgq76e-32ztq",
@@ -2560,7 +2564,8 @@
         }
       ],
       "code": "TVW066",
-      "sig": "322322443443222655776998a98"
+      "sig": "322322443443222655776998a98",
+      "basalam": "https://basalam.com/shelfkhas/product/27995492"
     },
     {
       "id": "wmxxgq76e-349ii",
@@ -2586,7 +2591,8 @@
         }
       ],
       "code": "TVW064",
-      "sig": "865753986865221987ba8a98aa9"
+      "sig": "865753986865221987ba8a98aa9",
+      "basalam": "https://basalam.com/shelfkhas/product/42345780"
     },
     {
       "id": "wmxxgq76e-36w94",
@@ -2612,7 +2618,8 @@
         }
       ],
       "code": "TVW062",
-      "sig": "ccb999aa9bbaaaa888987876776"
+      "sig": "ccb999aa9bbaaaa888987876776",
+      "basalam": "https://basalam.com/shelfkhas/product/60588842"
     },
     {
       "id": "wmxxgq76e-38vlo",
@@ -2625,7 +2632,8 @@
         }
       ],
       "code": "TVW061",
-      "sig": "baa544987765433654665987654"
+      "sig": "baa544987765433654665987654",
+      "basalam": "https://basalam.com/shelfkhas/product/25149322"
     },
     {
       "id": "wmxxgq76e-39jyv",
@@ -2677,7 +2685,8 @@
         }
       ],
       "code": "TVW057",
-      "sig": "987777666776555655a99988877"
+      "sig": "987777666776555655a99988877",
+      "basalam": "https://basalam.com/shelfkhas/product/23225088"
     },
     {
       "id": "wmxxgq76e-43dt8",
@@ -2717,7 +2726,7 @@
       ],
       "code": "TVW054",
       "sig": "ba9998ba9986654aa9ca9ba9ba9",
-      "basalam": "https://basalam.com/shelfkhas/product/71042291?utm_source=share&utm_medium=copy&user_hash_id=VgkeG"
+      "basalam": "https://basalam.com/shelfkhas/product/71042291"
     },
     {
       "id": "wmxxgq76e-46fqi",
@@ -2743,7 +2752,8 @@
         }
       ],
       "code": "TVW052",
-      "sig": "ba9333987b97a98ca8b97b97b97"
+      "sig": "ba9333987b97a98ca8b97b97b97",
+      "basalam": "https://basalam.com/shelfkhas/product/69413202"
     },
     {
       "id": "wmxxgq76e-48oco",
@@ -2782,7 +2792,8 @@
         }
       ],
       "code": "TVW049",
-      "sig": "cccccbccb998444887876876987"
+      "sig": "cccccbccb998444887876876987",
+      "basalam": "https://basalam.com/shelfkhas/product/72162382"
     },
     {
       "id": "wmxxgq76e-51058",
@@ -3120,7 +3131,8 @@
         }
       ],
       "code": "TVW020",
-      "sig": "ccc444a98ddcddddcbbbaaa9aa9"
+      "sig": "ccc444a98ddcddddcbbbaaa9aa9",
+      "basalam": "https://basalam.com/shelfkhas/product/45703702"
     },
     {
       "id": "wmxxgq76e-80vau",
@@ -3134,19 +3146,6 @@
       ],
       "code": "TVW019",
       "sig": "432322443544433655876b99ba9"
-    },
-    {
-      "id": "wmxxgq76e-812m7",
-      "title": "",
-      "cat": "tvwall",
-      "images": [
-        {
-          "s": "tvwall-mxxgq76e-81.jpg",
-          "t": "tvwall-mxxgq76e-81-t.jpg"
-        }
-      ],
-      "code": "TVW018",
-      "sig": "aa9544987776432654665876654"
     },
     {
       "id": "wmxxgq76e-82ecd",
@@ -3276,7 +3275,8 @@
         }
       ],
       "code": "TVW008",
-      "sig": "ddcaaafeecbb766dcca88baaa99"
+      "sig": "ddcaaafeecbb766dcca88baaa99",
+      "basalam": "https://basalam.com/shelfkhas/product/26855117"
     },
     {
       "id": "wmxxgq76e-929if",
