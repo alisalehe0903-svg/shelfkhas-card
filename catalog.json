@@ -2251,19 +2251,6 @@
       "sig": "aa9bbadddccbeeedddba9dcbdcb"
     },
     {
-      "id": "wmxxgq76e-10mwy",
-      "title": "",
-      "cat": "tvwall",
-      "images": [
-        {
-          "s": "tvwall-mxxgq76e-10.jpg",
-          "t": "tvwall-mxxgq76e-10-t.jpg"
-        }
-      ],
-      "code": "TVW089",
-      "sig": "999555666766655876998876765"
-    },
-    {
       "id": "wmxxgq76e-11pkd",
       "title": "",
       "cat": "tvwall",
@@ -2649,19 +2636,6 @@
       "sig": "877222876776655877655987877"
     },
     {
-      "id": "wmxxgq76e-404mc",
-      "title": "",
-      "cat": "tvwall",
-      "images": [
-        {
-          "s": "tvwall-mxxgq76e-40.jpg",
-          "t": "tvwall-mxxgq76e-40-t.jpg"
-        }
-      ],
-      "code": "TVW059",
-      "sig": "543444aa9764765877987776ba9"
-    },
-    {
       "id": "wmxxgq76e-4121k",
       "title": "",
       "cat": "tvwall",
@@ -2739,7 +2713,8 @@
         }
       ],
       "code": "TVW053",
-      "sig": "ccc443877aa9776998976754754"
+      "sig": "ccc443877aa9776998976754754",
+      "basalam": "https://basalam.com/shelfkhas/product/19475302"
     },
     {
       "id": "wmxxgq76e-47wpt",
@@ -2766,7 +2741,8 @@
         }
       ],
       "code": "TVW051",
-      "sig": "b97986a98a86765a97a98ca9b98"
+      "sig": "b97986a98a86765a97a98ca9b98",
+      "basalam": "https://basalam.com/shelfkhas/product/19276462"
     },
     {
       "id": "wmxxgq76e-497b5",
@@ -3066,7 +3042,8 @@
         }
       ],
       "code": "TVW025",
-      "sig": "554877988543000664865b97986"
+      "sig": "554877988543000664865b97986",
+      "basalam": "https://basalam.com/shelfkhas/product/5128154"
     },
     {
       "id": "wmxxgq76e-75t2e",
@@ -3079,7 +3056,8 @@
         }
       ],
       "code": "TVW024",
-      "sig": "888222666999777888bbcbbaaaa"
+      "sig": "888222666999777888bbcbbaaaa",
+      "basalam": "https://basalam.com/shelfkhas/product/5304487"
     },
     {
       "id": "wmxxgq76e-76s0s",
@@ -3092,7 +3070,8 @@
         }
       ],
       "code": "TVW023",
-      "sig": "ca8cb8db9765443a97986a86a97"
+      "sig": "ca8cb8db9765443a97986a86a97",
+      "basalam": "https://basalam.com/shelfkhas/product/5864236"
     },
     {
       "id": "wmxxgq76e-777z0",
@@ -3105,7 +3084,8 @@
         }
       ],
       "code": "TVW022",
-      "sig": "ba9988ccc988997ccba98a98cba"
+      "sig": "ba9988ccc988997ccba98a98cba",
+      "basalam": "https://basalam.com/shelfkhas/product/10548630"
     },
     {
       "id": "wmxxgq76e-78019",
@@ -3158,7 +3138,8 @@
         }
       ],
       "code": "TVW017",
-      "sig": "999333ccc876999987a99bbabbb"
+      "sig": "999333ccc876999987a99bbabbb",
+      "basalam": "https://basalam.com/shelfkhas/product/5199284"
     },
     {
       "id": "wmxxgq76e-83apa",
@@ -3249,7 +3230,8 @@
         }
       ],
       "code": "TVW010",
-      "sig": "988a88666776767667777a99988"
+      "sig": "988a88666776767667777a99988",
+      "basalam": "https://basalam.com/shelfkhas/product/29117681"
     },
     {
       "id": "wmxxgq76e-905g6",
@@ -3341,7 +3323,8 @@
         }
       ],
       "code": "TVW003",
-      "sig": "666222888aaabbbbbb999a99a99"
+      "sig": "666222888aaabbbbbb999a99a99",
+      "basalam": "https://basalam.com/shelfkhas/product/3898298"
     },
     {
       "id": "wmxxgq76e-976tj",
