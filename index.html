@@ -624,6 +624,36 @@ setTimeout(function () { if (!window.__motionOK) document.documentElement.classL
       25%, 100% { transform: none; box-shadow: 0 4px 10px rgba(120,80,40,.2); }
     }
   }
+
+/* ===== glass switch (sun|moon reference): used for every on/off option ===== */
+.tg{position:relative;flex:0 0 auto;width:60px;height:32px;padding:0;border-radius:99px;direction:ltr;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  border:1px solid rgba(255,255,255,.9);color:var(--tgc,#6b4a2b);
+  background:linear-gradient(180deg,rgba(138,90,43,.2),rgba(138,90,43,.07));
+  -webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);
+  box-shadow:0 0 0 1px rgba(138,90,43,.3),0 5px 12px rgba(90,59,34,.2),inset 0 2px 4px rgba(110,70,30,.22),inset 0 -1px 0 rgba(255,255,255,.8);}
+.tg .ic{position:absolute;z-index:1;top:50%;width:15px;height:15px;margin-top:-7.5px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.6;transition:opacity .35s,transform .5s cubic-bezier(.3,1.4,.5,1),color .3s;pointer-events:none}
+.tg .i1{left:10px}.tg .i2{right:10px}
+.tg:not([aria-checked="true"]) .i1,.tg[aria-checked="true"] .i2{opacity:1;transform:scale(1.14);color:var(--tga,#3b2412)}
+.tg .kn{position:absolute;top:2px;left:2px;width:36px;height:26px;border-radius:99px;pointer-events:none;
+  background:radial-gradient(120% 150% at 28% 12%,#fff,rgba(255,255,255,.82) 45%,rgba(255,243,222,.6));
+  border:1px solid rgba(255,255,255,.98);
+  box-shadow:0 0 0 1px rgba(138,90,43,.25),0 4px 10px rgba(80,50,20,.38),inset 0 2px 1px #fff,inset 0 -3px 5px rgba(150,95,40,.3);
+  transition:transform .5s cubic-bezier(.3,1.45,.45,1)}
+.tg[aria-checked="true"] .kn{transform:translateX(20px)}
+.tg .kn::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid rgba(226,178,100,.95);opacity:0}
+.tg.pulse .kn::after{animation:tgring .7s ease-out}
+@keyframes tgring{0%{opacity:.95;transform:scale(.92)}100%{opacity:0;transform:scale(1.6,1.9)}}
+.tg:active .kn{width:40px}
+.tg[aria-checked="true"]:active .kn{transform:translateX(16px)}
+.nofx .fxtg{display:none}
+@media (prefers-reduced-motion:reduce){.tg .kn,.tg .ic{transition:none}.tg.pulse .kn::after{animation:none}}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]) .tg{--tgc:#cdb894;--tga:#ffe9c4;border-color:rgba(255,230,190,.2);background:linear-gradient(180deg,rgba(80,60,42,.62),rgba(40,29,20,.5));box-shadow:0 5px 12px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,230,190,.16),inset 0 -2px 4px rgba(0,0,0,.35)}
+:root:not([data-theme="light"]) .tg .kn{background:radial-gradient(120% 150% at 28% 12%,rgba(255,238,205,.62),rgba(255,226,180,.22) 50%,rgba(255,214,150,.1));border-color:rgba(255,230,190,.5);box-shadow:0 3px 8px rgba(0,0,0,.5),inset 0 1.5px 1px rgba(255,240,210,.55),inset 0 -3px 5px rgba(0,0,0,.35)}
+}
+:root[data-theme="dark"] .tg{--tgc:#cdb894;--tga:#ffe9c4;border-color:rgba(255,230,190,.2);background:linear-gradient(180deg,rgba(80,60,42,.62),rgba(40,29,20,.5));box-shadow:0 5px 12px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,230,190,.16),inset 0 -2px 4px rgba(0,0,0,.35)}
+:root[data-theme="dark"] .tg .kn{background:radial-gradient(120% 150% at 28% 12%,rgba(255,238,205,.62),rgba(255,226,180,.22) 50%,rgba(255,214,150,.1));border-color:rgba(255,230,190,.5);box-shadow:0 3px 8px rgba(0,0,0,.5),inset 0 1.5px 1px rgba(255,240,210,.55),inset 0 -3px 5px rgba(0,0,0,.35)}
+html.hdract .brand-name{opacity:0!important;transition:opacity .2s}
 </style>
 <style>
 /* instalment tutorial v2 */
@@ -689,7 +719,7 @@ setTimeout(function () { if (!window.__motionOK) document.documentElement.classL
 <main class="wrap">
   <div class="topbar" id="topbar" aria-hidden="true"></div>
   <div class="hbtns" id="hbtns">
-    <button class="hb" id="themeBtn" type="button" aria-label="حالت شب"></button>
+    <button class="tg themetg" id="themeBtn" type="button" role="switch" aria-label="حالت شب" aria-checked="false"><svg class="ic i1" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic i2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><i class="kn"></i></button><button class="tg fxtg" type="button" role="switch" aria-label="افکت فصل (برف)" aria-checked="true"><svg class="ic i1" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.4 6.4l11.2 11.2"/></svg><svg class="ic i2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.6 4.9L12 6.6l2.4-1.7M9.6 19.1L12 17.4l2.4 1.7"/></svg><i class="kn"></i></button>
     <a class="hb hb-act hb-wa" href="https://wa.me/989128942988" data-deep="whatsapp://send?phone=989128942988" target="_blank" rel="noopener noreferrer" aria-label="واتساپ"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
     <a class="hb hb-act hb-call" href="tel:09128942988" aria-label="تماس"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
   </div>
@@ -1001,7 +1031,7 @@ setTimeout(function () { if (!window.__motionOK) document.documentElement.classL
     var hbCheck = function () {
       hbQ = false;
       var safe = parseFloat(getComputedStyle(document.documentElement).paddingTop) || 0;
-      hb.classList.toggle("act", ctaMain.getBoundingClientRect().bottom < 58 + safe);
+      var on = ctaMain.getBoundingClientRect().bottom < 58 + safe; hb.classList.toggle("act", on); document.documentElement.classList.toggle("hdract", on);
     };
     window.addEventListener("scroll", function () { if (!hbQ) { hbQ = true; requestAnimationFrame(hbCheck); } }, { passive: true });
     window.addEventListener("resize", hbCheck); hbCheck();
@@ -1010,12 +1040,12 @@ setTimeout(function () { if (!window.__motionOK) document.documentElement.classL
     var paint = function () {
       var d = cur() === "dark";
       tb.setAttribute("aria-label", d ? "حالت روز" : "حالت شب");
-      tb.innerHTML = d ? '<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>' : '<svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+      tb.setAttribute("aria-checked", d ? "true" : "false");
       var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", d ? "#17120e" : "#f6efe3");
     };
     tb.addEventListener("click", function () {
       var n = cur() === "dark" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", n);
-      try { localStorage.setItem("shk_theme", n); } catch (e) {} paint();
+      try { localStorage.setItem("shk_theme", n); } catch (e) {} tb.classList.remove("pulse"); void tb.offsetWidth; tb.classList.add("pulse"); paint();
     });
     paint();
   } catch (e) {}
@@ -1225,7 +1255,7 @@ document.addEventListener('visibilitychange',function(){clearTimeout(t)},{once:t
 /* Interactive snow: falls, piles on tops of cards/buttons/inputs (piles live in the page layer so they scroll natively, no jitter), sweepable by finger/cursor, regrows */
 (function(){
   try{
-    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('nofx');return}
     var c=document.createElement('canvas');
     c.setAttribute('aria-hidden','true');
     c.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2147483000';
@@ -1239,6 +1269,24 @@ document.addEventListener('visibilitychange',function(){clearTimeout(t)},{once:t
         x=c.getContext('2d'),SP={},W=0,H=0,D=1,F=[],L=[],store=new WeakMap(),
         P={x:-999,y:-999,on:0,vx:0,vy:0},last=0,run=true,lastScan=0,scanReq=1,wasDk=null;
     var N=/Mobi|Android|iPhone/i.test(navigator.userAgent)?48:70, S=3;
+    /* season on/off switch (.fxtg): remembered in localStorage 'shk_fx' */
+    var enabled=true,looping=false;
+    try{enabled=localStorage.getItem('shk_fx')!=='off'}catch(e){}
+    function paintFx(){var b=document.querySelectorAll('.fxtg');for(var i=0;i<b.length;i++)b[i].setAttribute('aria-checked',enabled?'true':'false')}
+    function setFx(v){
+      enabled=!!v;try{localStorage.setItem('shk_fx',enabled?'on':'off')}catch(e){}
+      paintFx();
+      if(enabled){c.style.display='';mode=-9;if(!looping&&run){last=0;requestAnimationFrame(tick)}}
+    }
+    window.shkFx={get:function(){return enabled},set:setFx};
+    (function(){
+      var fb=document.querySelectorAll('.fxtg');
+      for(var q=0;q<fb.length;q++)(function(b){b.addEventListener('click',function(){
+        setFx(!enabled);b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');
+      })})(fb[q]);
+      paintFx();
+      if(!enabled){c.style.display='none';layer.style.display='none'}
+    })();
     function dark(){
       var t=document.documentElement.getAttribute('data-theme');
       if(t)return t==='dark';
@@ -1452,7 +1500,7 @@ document.addEventListener('visibilitychange',function(){clearTimeout(t)},{once:t
     addEventListener('pointerdown',function(e){if(mode)return;scrub(e.clientX,e.clientY)},{passive:true});
     addEventListener('resize',size);
     addEventListener('scroll',function(){scanReq=1},{passive:true,capture:true});
-    document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run){last=0;requestAnimationFrame(tick)}});
+    document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run&&!looping&&enabled){last=0;requestAnimationFrame(tick)}});
     size();for(var i=0;i<N;i++)F.push(mk(0));
     setTimeout(function(){scanReq=1},1200);
     function draw(e,dk){
@@ -1495,7 +1543,9 @@ document.addEventListener('visibilitychange',function(){clearTimeout(t)},{once:t
       if(!dk){x.shadowBlur=0;x.strokeStyle='rgba(110,130,165,.5)';x.lineWidth=.8;x.stroke()}
     }
     function tick(t){
-      if(!run)return;
+      if(!run){looping=false;return}
+      if(!enabled){looping=false;x.clearRect(0,0,W,H);c.style.display='none';layer.style.display='none';return}
+      looping=true;
       var dt=last?Math.min((t-last)/16.7,3):1;last=t;
       var nm=getMode();
       if(nm!==mode){

@@ -407,15 +407,64 @@
   .endp h2, .endp p { color:inherit; } .endp p { opacity:.85; }
   .acts .cta2 .ct { display:flex; flex-direction:column; align-items:center; gap:.3em; line-height:1; transform:translateY(.04em); }
   .acts .cta2 .ct small { font-size:.8em; }
+
+/* ===== glass switch (sun|moon reference): used for every on/off option ===== */
+.tg{position:relative;flex:0 0 auto;width:60px;height:32px;padding:0;border-radius:99px;direction:ltr;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  border:1px solid rgba(255,255,255,.9);color:var(--tgc,#6b4a2b);
+  background:linear-gradient(180deg,rgba(138,90,43,.2),rgba(138,90,43,.07));
+  -webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);
+  box-shadow:0 0 0 1px rgba(138,90,43,.3),0 5px 12px rgba(90,59,34,.2),inset 0 2px 4px rgba(110,70,30,.22),inset 0 -1px 0 rgba(255,255,255,.8);}
+.tg .ic{position:absolute;z-index:1;top:50%;width:15px;height:15px;margin-top:-7.5px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.6;transition:opacity .35s,transform .5s cubic-bezier(.3,1.4,.5,1),color .3s;pointer-events:none}
+.tg .i1{left:10px}.tg .i2{right:10px}
+.tg:not([aria-checked="true"]) .i1,.tg[aria-checked="true"] .i2{opacity:1;transform:scale(1.14);color:var(--tga,#3b2412)}
+.tg .kn{position:absolute;top:2px;left:2px;width:36px;height:26px;border-radius:99px;pointer-events:none;
+  background:radial-gradient(120% 150% at 28% 12%,#fff,rgba(255,255,255,.82) 45%,rgba(255,243,222,.6));
+  border:1px solid rgba(255,255,255,.98);
+  box-shadow:0 0 0 1px rgba(138,90,43,.25),0 4px 10px rgba(80,50,20,.38),inset 0 2px 1px #fff,inset 0 -3px 5px rgba(150,95,40,.3);
+  transition:transform .5s cubic-bezier(.3,1.45,.45,1)}
+.tg[aria-checked="true"] .kn{transform:translateX(20px)}
+.tg .kn::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid rgba(226,178,100,.95);opacity:0}
+.tg.pulse .kn::after{animation:tgring .7s ease-out}
+@keyframes tgring{0%{opacity:.95;transform:scale(.92)}100%{opacity:0;transform:scale(1.6,1.9)}}
+.tg:active .kn{width:40px}
+.tg[aria-checked="true"]:active .kn{transform:translateX(16px)}
+.nofx .fxtg{display:none}
+@media (prefers-reduced-motion:reduce){.tg .kn,.tg .ic{transition:none}.tg.pulse .kn::after{animation:none}}
+
+/* ===== likes: public counter + effect ===== */
+.rb.fv{position:relative;overflow:visible}
+.rb.fv .lc{position:absolute;right:-5px;bottom:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;box-sizing:border-box;background:#b8442f;color:#fff;font:800 11px/15px inherit;text-align:center;border:1.5px solid rgba(255,255,255,.92);box-shadow:0 2px 6px rgba(120,40,25,.45);pointer-events:none}
+.rb.fv .lc:empty{display:none}
+.rb.fv .lc.bump{animation:lcbump .55s cubic-bezier(.3,1.8,.5,1)}
+@keyframes lcbump{0%{transform:scale(.4)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+.rb.fv.pop svg{animation:hpop .65s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hpop{0%{transform:scale(.5) rotate(-18deg)}40%{transform:scale(1.5) rotate(9deg)}70%{transform:scale(.92) rotate(-3deg)}100%{transform:scale(1) rotate(0)}}
+.rb.fv .hp{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;font-size:12px;line-height:12px;text-align:center;color:#e0566b;pointer-events:none;z-index:5;animation:hpfly .8s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes hpfly{0%{transform:translate(0,0) scale(.3) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.15) rotate(var(--r));opacity:0}}
+.rb.fv .rg{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(224,86,107,.85);pointer-events:none;animation:hring .7s ease-out forwards}
+@keyframes hring{0%{transform:scale(.7);opacity:.9}100%{transform:scale(2.3);opacity:0}}
+.rb.fv .pl{position:absolute;left:50%;top:-4px;font:800 13px/1 inherit;color:#b8442f;text-shadow:0 1px 0 #fff;pointer-events:none;white-space:nowrap;animation:hplus .9s ease-out forwards}
+@keyframes hplus{0%{transform:translate(-50%,0);opacity:0}25%{opacity:1}100%{transform:translate(-50%,-30px);opacity:0}}
+.sharefav{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;min-height:48px;border-radius:14px;border:1px solid var(--line);background:rgba(255,253,248,.55);color:var(--hi);font:800 14px inherit;cursor:pointer}
+.sharefav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){.rb.fv .hp,.rb.fv .rg,.rb.fv .pl{display:none}}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]) .tg{--tgc:#cdb894;--tga:#ffe9c4;border-color:rgba(255,230,190,.2);background:linear-gradient(180deg,rgba(80,60,42,.62),rgba(40,29,20,.5));box-shadow:0 5px 12px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,230,190,.16),inset 0 -2px 4px rgba(0,0,0,.35)}
+:root:not([data-theme="light"]) .tg .kn{background:radial-gradient(120% 150% at 28% 12%,rgba(255,238,205,.62),rgba(255,226,180,.22) 50%,rgba(255,214,150,.1));border-color:rgba(255,230,190,.5);box-shadow:0 3px 8px rgba(0,0,0,.5),inset 0 1.5px 1px rgba(255,240,210,.55),inset 0 -3px 5px rgba(0,0,0,.35)}
+:root:not([data-theme="light"]) .sharefav{background:rgba(60,44,30,.5);color:#ecd9b8;border-color:rgba(255,230,190,.2)}
+}
+:root[data-theme="dark"] .tg{--tgc:#cdb894;--tga:#ffe9c4;border-color:rgba(255,230,190,.2);background:linear-gradient(180deg,rgba(80,60,42,.62),rgba(40,29,20,.5));box-shadow:0 5px 12px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,230,190,.16),inset 0 -2px 4px rgba(0,0,0,.35)}
+:root[data-theme="dark"] .tg .kn{background:radial-gradient(120% 150% at 28% 12%,rgba(255,238,205,.62),rgba(255,226,180,.22) 50%,rgba(255,214,150,.1));border-color:rgba(255,230,190,.5);box-shadow:0 3px 8px rgba(0,0,0,.5),inset 0 1.5px 1px rgba(255,240,210,.55),inset 0 -3px 5px rgba(0,0,0,.35)}
+:root[data-theme="dark"] .sharefav{background:rgba(60,44,30,.5);color:#ecd9b8;border-color:rgba(255,230,190,.2)}
 </style>
 </head>
 <body>
 <div class="hdr" id="hdr"><div class="hdr-in">
   <a class="hdr-brand" href="#" id="hBrand"><img src="logo.jpg" alt="" width="36" height="36"><b>shelfkhas</b></a>
-  <div class="hdr-tools"><button class="ib" type="button" id="hSearch" aria-label="جستجو"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button><button class="ib themebtn" type="button" aria-label="حالت شب"></button><button class="ib favbtn" type="button" aria-label="پسندیده‌ها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.6 5 6.7 5c1.9 0 3.5 1 5.3 3 1.8-2 3.4-3 5.3-3 3.1 0 5.2 3 4 6.3-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><i class="bdg"></i></button></div>
+  <div class="hdr-tools"><button class="ib" type="button" id="hSearch" aria-label="جستجو"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button><button class="tg themetg" type="button" role="switch" aria-label="حالت شب" aria-checked="false"><svg class="ic i1" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic i2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><i class="kn"></i></button><button class="tg fxtg" type="button" role="switch" aria-label="افکت فصل (برف)" aria-checked="true"><svg class="ic i1" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.4 6.4l11.2 11.2"/></svg><svg class="ic i2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.6 4.9L12 6.6l2.4-1.7M9.6 19.1L12 17.4l2.4 1.7"/></svg><i class="kn"></i></button><button class="ib favbtn" type="button" aria-label="پسندیده‌ها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.6 5 6.7 5c1.9 0 3.5 1 5.3 3 1.8-2 3.4-3 5.3-3 3.1 0 5.2 3 4 6.3-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><i class="bdg"></i></button></div>
 </div></div>
 <main class="wrap" id="home">
-  <div class="top rv"><a class="back" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>بازگشت به خانه</a><span class="tgrp"><button class="ib themebtn" type="button" aria-label="حالت شب"></button><button class="ib favbtn" type="button" aria-label="پسندیده‌ها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.6 5 6.7 5c1.9 0 3.5 1 5.3 3 1.8-2 3.4-3 5.3-3 3.1 0 5.2 3 4 6.3-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><i class="bdg"></i></button></span></div>
+  <div class="top rv"><a class="back" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>بازگشت به خانه</a><span class="tgrp"><button class="tg themetg" type="button" role="switch" aria-label="حالت شب" aria-checked="false"><svg class="ic i1" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic i2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><i class="kn"></i></button><button class="tg fxtg" type="button" role="switch" aria-label="افکت فصل (برف)" aria-checked="true"><svg class="ic i1" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.4 6.4l11.2 11.2"/></svg><svg class="ic i2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.6 4.9L12 6.6l2.4-1.7M9.6 19.1L12 17.4l2.4 1.7"/></svg><i class="kn"></i></button><button class="ib favbtn" type="button" aria-label="پسندیده‌ها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.6 5 6.7 5c1.9 0 3.5 1 5.3 3 1.8-2 3.4-3 5.3-3 3.1 0 5.2 3 4 6.3-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><i class="bdg"></i></button></span></div>
   <header class="hero" id="hero"><div class="brandblk">
     <img class="mark rv" style="--d:.05s" src="logo.jpg" alt="" width="74" height="74">
     <p class="en rv" style="--d:.15s">shelfkhas</p></div>
@@ -456,7 +505,7 @@
 </div>
 
 <div class="favp" id="favp" role="dialog" aria-modal="true" aria-label="پسندیده‌ها">
-  <div class="fb"><h2>پسندیده‌ها</h2><button class="ib" type="button" id="favClose" aria-label="بستن"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="fb"><h2 id="favTitle">پسندیده‌ها</h2><button class="ib" type="button" id="favClose" aria-label="بستن"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="fl" id="favList"></div>
   <div class="ff" id="favFoot"></div>
 </div>
@@ -485,7 +534,31 @@
   function favGet(){ try { var v = JSON.parse(localStorage.getItem('shk_fav') || '[]'); return Array.isArray(v) ? v : []; } catch(e){ return memFav || []; } }
   function favSet(a){ memFav = a; try { localStorage.setItem('shk_fav', JSON.stringify(a)); } catch(e){} favUI(true); }
   function isFav(id){ return favGet().indexOf(id) > -1; }
-  function toggleFav(id){ var a = favGet(), i = a.indexOf(id); if (i > -1) a.splice(i,1); else a.unshift(id); favSet(a); return i === -1; }
+  function toggleFav(id){ var a = favGet(), i = a.indexOf(id); if (i > -1) a.splice(i,1); else a.unshift(id); favSet(a);
+    for (var k = 0; k < works.length; k++) if (works[k].id === id) { lkSync(works[k], i === -1); break; }
+    return i === -1; }
+  /* ---------- public likes: shared counter service (no backend of our own) ---------- */
+  var LK = 'https://abacus.jasoncameron.dev', LKNS = 'shelfkhas-card-ali', lkN = {}, lkT = {}, lkQ = [], lkBusy = false;
+  function lkLiked(){ try { var v = JSON.parse(localStorage.getItem('shk_liked') || '[]'); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
+  function lkSetLiked(a){ try { localStorage.setItem('shk_liked', JSON.stringify(a)); } catch(e){} }
+  function lkJ(path){ return fetch(LK + path, {cache:'no-store'}).then(function(r){ if (r.status === 404) return {value:0}; if (!r.ok) throw 0; return r.json(); }); }
+  function lkPaint(code){ var n = lkN[code], t = n > 0 ? fa(n) : '';
+    Array.prototype.forEach.call(document.querySelectorAll('.lc[data-c="' + code + '"]'), function(e){ if (e.textContent !== t) { var had = !!e.textContent; e.textContent = t; if (t && had) { e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); } } }); }
+  function lkLoad(code){ var now = Date.now(); if (lkT[code] && now - lkT[code] < 180000) { lkPaint(code); return; } lkT[code] = now; lkQ.push(code); lkPump(); }
+  function lkPump(){ if (lkBusy || !lkQ.length) return; lkBusy = true; var code = lkQ.shift();
+    Promise.all([lkJ('/get/' + LKNS + '/like-' + code), lkJ('/get/' + LKNS + '/unlike-' + code)]).then(function(r){ lkN[code] = Math.max(0, (r[0].value || 0) - (r[1].value || 0)); lkPaint(code); })
+      .catch(function(){ lkT[code] = 0; }).then(function(){ setTimeout(function(){ lkBusy = false; lkPump(); }, 220); }); }
+  function lkSync(w, on){ var c = w.code, a = lkLiked(), i = a.indexOf(c); if (!c) return;
+    if (on) { if (i > -1) return; a.push(c); lkSetLiked(a); if (lkN[c] !== undefined) { lkN[c]++; lkPaint(c); } }
+    else { if (i < 0) return; a.splice(i,1); lkSetLiked(a); if (lkN[c] !== undefined) { lkN[c] = Math.max(0, lkN[c] - 1); lkPaint(c); } }
+    lkJ('/hit/' + LKNS + '/' + (on ? 'like-' : 'unlike-') + c).catch(function(){}).then(function(){ lkT[c] = 0; setTimeout(function(){ lkLoad(c); }, 400); }); }
+  function likeFx(btn){
+    var n = 9, i; for (i = 0; i < n; i++) { var h = document.createElement('i'); h.className = 'hp'; h.textContent = i % 3 ? '♥' : '✦'; var ang = (i / n) * 6.283 + Math.random() * .5, d = 26 + Math.random() * 18;
+      h.style.setProperty('--dx', Math.cos(ang) * d + 'px'); h.style.setProperty('--dy', Math.sin(ang) * d - 8 + 'px'); h.style.setProperty('--r', (Math.random() * 120 - 60) + 'deg'); btn.appendChild(h); (function(x){ setTimeout(function(){ x.remove(); }, 900); })(h); }
+    var rg = document.createElement('i'); rg.className = 'rg'; btn.appendChild(rg); setTimeout(function(){ rg.remove(); }, 800);
+    var pl = document.createElement('b'); pl.className = 'pl'; pl.textContent = '+' + fa(1); btn.appendChild(pl); setTimeout(function(){ pl.remove(); }, 1000);
+    if (navigator.vibrate) { try { navigator.vibrate(12); } catch(e){} }
+  }
   function listFor(id){
     if (id==='fav') { var f = favGet(); return f.map(function(k){ for (var i=0;i<works.length;i++) if (works[i].id===k) return works[i]; }).filter(Boolean); }
     if (id==='inst') return works.filter(function(w){ return w.basalam; });
@@ -556,25 +629,40 @@
       if (bump) { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
     });
   }
-  function drawFav(){
-    var list = listFor('fav'), box = $('favList'), foot = $('favFoot'); box.innerHTML = ''; foot.innerHTML = '';
+  function drawFav(sh){
+    var list = sh || listFor('fav'), box = $('favList'), foot = $('favFoot'); box.innerHTML = ''; foot.innerHTML = ''; $('favTitle').textContent = sh ? 'فهرست پسندیدهٔ یک دوست' : 'پسندیده‌ها';
     if (!list.length) { box.innerHTML = '<div class="empty">هنوز کاری را نپسندیده‌اید.<br>روی ♡ بالای هر کار بزنید تا اینجا جمع شود.</div>'; return; }
     list.forEach(function(w){
       var r = el('div','fi'); var im = w.images[0] || {};
       r.innerHTML = '<img alt="" loading="lazy" src="'+(im.t || im.s || '')+'"><div class="tx"><b></b><span></span></div>';
       r.querySelector('b').textContent = titleOf(w); var sp = r.querySelector('span'); sp.innerHTML = '<i></i> · '; sp.querySelector('i').textContent = w.code; sp.appendChild(document.createTextNode(catName(w.cat)));
-      var x = el('button','ib'); x.type = 'button'; x.setAttribute('aria-label','حذف از پسندیده‌ها'); x.innerHTML = ICON_HEART; x.classList.add('has');
-      x.onclick = function(e){ e.stopPropagation(); toggleFav(w.id); drawFav(); };
+      var x = el('button','ib'); x.type = 'button'; x.setAttribute('aria-label','حذف از پسندیده‌ها'); x.innerHTML = ICON_HEART; if (sh) { x.setAttribute('aria-label','افزودن به پسندیده‌های من'); x.classList.toggle('has', isFav(w.id)); x.onclick = function(e){ e.stopPropagation(); var on = toggleFav(w.id); x.classList.toggle('has', on); toast(on ? 'به پسندیده‌های شما اضافه شد' : 'از پسندیده‌های شما برداشته شد'); }; }
+      else { x.classList.add('has'); x.onclick = function(e){ e.stopPropagation(); toggleFav(w.id); drawFav(); }; }
       r.onclick = function(){ closeFav(); openBook(w.cat, w.id); };
       r.appendChild(x); box.appendChild(r);
     });
     var wa = el('a','cta2'); wa.innerHTML = ICON_WA + '<span class="ct"><b>استعلام قیمت پسندیده‌ها</b><small style="direction:rtl">ارسال لیست برای شلف‌خاص در واتساپ</small></span>'; wa.target = '_blank'; wa.rel = 'noopener';
     wa.href = 'https://wa.me/989128942988?text=' + encodeURIComponent(['سلام، این کارها را از کاتالوگ پسندیده‌ام. لطفاً قیمت و زمان ساخت را اعلام کنید:', ''].concat(list.map(function(x, i){ return fa(i+1) + '. ' + titleOf(x) + ' (' + x.code + ')\n' + workUrl(x); })).concat(['', 'ممنون می‌شوم راهنمایی کنید.']).join('\n'));
-    foot.appendChild(el('p','ask','کارهای مورد علاقه‌تان را برای ما بفرستید تا قیمت و زمان ساخت هر کدام را اعلام کنیم و سفارش را ثبت کنیم.')); foot.appendChild(wa); foot.appendChild(el('p','', 'پسندیده‌ها فقط در همین مرورگر روی همین دستگاه ذخیره می‌شوند.'));
+    if (sh) {
+      foot.appendChild(el('p','ask','این فهرست را برای شما فرستاده‌اند. می‌توانید همه را به پسندیده‌های خودتان اضافه کنید یا قیمتشان را بپرسید.'));
+      var addAll = el('button','sharefav'); addAll.type = 'button'; addAll.innerHTML = ICON_HEART + '<span>افزودن همه به پسندیده‌های من</span>';
+      addAll.onclick = function(){ list.forEach(function(x){ if (!isFav(x.id)) toggleFav(x.id); }); toast('همه به پسندیده‌های شما اضافه شد'); drawFav(sh); };
+      foot.appendChild(wa); foot.appendChild(addAll);
+    } else {
+      foot.appendChild(el('p','ask','کارهای مورد علاقه‌تان را برای ما بفرستید تا قیمت و زمان ساخت هر کدام را اعلام کنیم و سفارش را ثبت کنیم.')); foot.appendChild(wa);
+      var sf = el('button','sharefav'); sf.type = 'button'; sf.innerHTML = ICON_SHARE + '<span>اشتراک‌گذاری این فهرست با دوستان</span>'; sf.onclick = function(){ shareFav(list); }; foot.appendChild(sf);
+      foot.appendChild(el('p','', 'پسندیده‌ها فقط در همین مرورگر روی همین دستگاه ذخیره می‌شوند.'));
+    }
   }
-  function openFav(){ drawFav(); $('favp').classList.add('on'); document.body.style.overflow = 'hidden'; }
+  function favShareUrl(list){ return location.href.split('#')[0] + '#fav=' + list.map(function(w){ return w.code; }).join(','); }
+  function copyLink(url, msg){ var done = function(){ toast(msg); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function(){ prompt('لینک:', url); });
+    else { var ta = el('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch(e){ prompt('لینک:', url); } document.body.removeChild(ta); } }
+  function shareFav(list){ var url = favShareUrl(list), data = {title:'فهرست پسندیده‌ها | شلف‌خاص', text:'این کارها را از کاتالوگ شلف‌خاص پسندیده‌ام:', url:url};
+    if (navigator.share) { navigator.share(data).catch(function(){}); return; } copyLink(url, 'لینک فهرست کپی شد'); }
+  function openFav(sh){ drawFav(sh); $('favp').classList.add('on'); document.body.style.overflow = 'hidden'; }
   function closeFav(){ $('favp').classList.remove('on'); if (!reader.classList.contains('on')) document.body.style.overflow = ''; }
-  Array.prototype.forEach.call(document.querySelectorAll('.favbtn'), function(b){ b.onclick = openFav; });
+  Array.prototype.forEach.call(document.querySelectorAll('.favbtn'), function(b){ b.onclick = function(){ openFav(); }; });
   $('favClose').onclick = closeFav;
   document.addEventListener('keydown', function(e){ if (e.key==='Escape' && $('favp').classList.contains('on')) closeFav(); });
   $('hSearch').onclick = function(){ window.scrollTo({top:0, behavior:'smooth'}); setTimeout(function(){ $('q').focus({preventScroll:true}); }, 450); };
@@ -642,9 +730,9 @@
   function curTheme(){ var t = document.documentElement.getAttribute('data-theme'); return t || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
   var SUN = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
   var MOON = '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
-  function paintTheme(){ var d = curTheme() === 'dark'; Array.prototype.forEach.call(document.querySelectorAll('.themebtn'), function(b){ b.innerHTML = d ? SUN : MOON; b.setAttribute('aria-label', d ? 'حالت روز' : 'حالت شب'); });
+  function paintTheme(){ var d = curTheme() === 'dark'; Array.prototype.forEach.call(document.querySelectorAll('.themetg'), function(b){ b.setAttribute('aria-checked', d ? 'true' : 'false'); b.setAttribute('aria-label', d ? 'حالت روز' : 'حالت شب'); });
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', d ? '#17120e' : '#f3eadb'); }
-  Array.prototype.forEach.call(document.querySelectorAll('.themebtn'), function(b){ b.onclick = function(){ var n = curTheme() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); try { localStorage.setItem('shk_theme', n); } catch(e){} paintTheme(); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('.themetg'), function(b){ b.onclick = function(){ var n = curTheme() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); try { localStorage.setItem('shk_theme', n); } catch(e){} b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse'); paintTheme(); }; });
   paintTheme();
 
   /* ---------- entrance reveal ---------- */
@@ -701,8 +789,9 @@
     if (w.size) l.push('ابعاد: ' + w.size); if (w.material) l.push('جنس: ' + w.material); if (w.color) l.push('رنگ: ' + w.color);
     l.push('لینک: ' + workUrl(w), '', 'لطفاً راهنمایی کنید.'); return l.join('\n');
   }
+  function pageUrl(w){ return location.href.split('#')[0].replace(/[^\/]*$/, '') + 'w/' + encodeURIComponent(w.code) + '.html'; }
   function shareWork(w){
-    var data = {title: titleOf(w) + ' | شلف‌خاص', text: titleOf(w) + ' (' + w.code + ') از کاتالوگ شلف‌خاص', url: workUrl(w)};
+    var data = {title: titleOf(w) + ' | شلف‌خاص', text: titleOf(w) + ' (' + w.code + ') از کاتالوگ شلف‌خاص', url: pageUrl(w)};
     if (navigator.share) { navigator.share(data).catch(function(){}); return; }
     var url = data.url, done = function(){ toast('لینک این کار کپی شد'); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function(){ prompt('لینک کار:', url); });
@@ -714,8 +803,8 @@
     img.onclick = function(){ openZoom(w.images, S.imgIdx || 0); }; p.appendChild(img); tint(p, img);
     var top = el('div','top'); var sh = el('button','rb'); sh.type = 'button'; sh.setAttribute('aria-label','اشتراک‌گذاری این کار'); sh.innerHTML = ICON_SHARE;
     sh.onclick = function(e){ e.stopPropagation(); shareWork(w); };
-    var hb = el('button','rb fv' + (isFav(w.id) ? ' on' : '')); hb.type = 'button'; hb.setAttribute('aria-label','افزودن به پسندیده‌ها'); hb.setAttribute('aria-pressed', isFav(w.id) ? 'true' : 'false'); hb.innerHTML = ICON_HEART;
-    hb.onclick = function(e){ e.stopPropagation(); var on = toggleFav(w.id); hb.classList.toggle('on', on); hb.setAttribute('aria-pressed', on ? 'true' : 'false'); hb.classList.remove('pop'); void hb.offsetWidth; hb.classList.add('pop');
+    var hb = el('button','rb fv' + (isFav(w.id) ? ' on' : '')); hb.type = 'button'; hb.setAttribute('aria-label','افزودن به پسندیده‌ها'); hb.setAttribute('aria-pressed', isFav(w.id) ? 'true' : 'false'); hb.innerHTML = ICON_HEART + '<i class="lc" data-c="' + w.code + '"></i>'; lkLoad(w.code);
+    hb.onclick = function(e){ e.stopPropagation(); var on = toggleFav(w.id); hb.classList.toggle('on', on); hb.setAttribute('aria-pressed', on ? 'true' : 'false'); hb.classList.remove('pop'); void hb.offsetWidth; hb.classList.add('pop'); if (on) likeFx(hb);
       var seen = false; try { seen = !!localStorage.getItem('shk_favnote'); } catch(x){}
       if (on && !seen) { try { localStorage.setItem('shk_favnote','1'); } catch(x){} toast('به پسندیده‌ها اضافه شد؛ در همین مرورگر ذخیره می‌شود'); } else toast(on ? 'به پسندیده‌ها اضافه شد' : 'از پسندیده‌ها برداشته شد'); };
     var tl = el('div','tl'); tl.appendChild(sh); tl.appendChild(hb);
@@ -940,16 +1029,30 @@
   lb.addEventListener('click', function(e){ if (e.target===lb || e.target.classList.contains('lb-stage')) closeZoom(); });
 
   function fromHash(){
-    var h = decodeURIComponent((location.hash||'').slice(1)).split('/'), cid = h[0], wid = h[1];
+    var hs = ''; try { hs = decodeURIComponent((location.hash||'').slice(1)); } catch(e){}
+    if (/^fav=/.test(hs)) {
+      var codes = hs.slice(4).split(','), sl = codes.map(function(c){ for (var i = 0; i < works.length; i++) if (works[i].code === c) return works[i]; }).filter(Boolean);
+      try { history.replaceState(null, '', location.pathname + location.search); } catch(e){}
+      if (sl.length) openFav(sl); else toast('این فهرست پیدا نشد');
+      return;
+    }
+    var h = hs.split('/'), cid = h[0], wid = h[1];
     if (cid && isCat(cid)) { if (!reader.classList.contains('on') || S.cat !== cid) openBook(cid, wid); }
     else closeBook();
   }
   window.addEventListener('popstate', fromHash); window.addEventListener('hashchange', fromHash);
 
+  function wpPath(p){ return p ? p.replace(/\.jpe?g$/i, '.webp') : p; }
+  /* WebP files are produced automatically by the GitHub Action; if they are not there yet we silently stay on JPG */
+  function webpProbe(list){ return new Promise(function(res){ var w = list[Math.floor(list.length / 2)], p = w && w.images[0] && (w.images[0].t || w.images[0].s); if (!p) return res(false);
+    var im = new Image(), done = false, t = setTimeout(function(){ end(false); }, 2500); function end(v){ if (done) return; done = true; clearTimeout(t); res(v); }
+    im.onload = function(){ end(true); }; im.onerror = function(){ end(false); }; im.src = wpPath(p); }); }
+  document.addEventListener('error', function(e){ var t = e.target; if (t && t.tagName === 'IMG' && /\.webp(\?|$)/.test(t.src) && !t.dataset.fb) { t.dataset.fb = '1'; t.src = t.src.replace(/\.webp(\?.*)?$/, '.jpg'); } }, true);
   observe();
   fetch('catalog.json?v=' + Date.now()).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
     cats = d.categories || []; works = (d.works || []).filter(function(w){ return w.images && w.images.length; });
-    assignCodes(); renderShelf(); observe(); favUI(); fromHash();
+    return webpProbe(works).then(function(ok){ if (ok) works.forEach(function(w){ w.images.forEach(function(im){ im.s = wpPath(im.s); if (im.t) im.t = wpPath(im.t); }); }); })
+    .then(function(){ assignCodes(); renderShelf(); observe(); favUI(); fromHash(); });
   }).catch(function(){ $('shelf').innerHTML = '<div class="empty"><b>بارگذاری نشد</b>صفحه را از لینک اصلی سایت باز کنید.</div>'; });
 })();
 </script>
@@ -957,7 +1060,7 @@
 /* Interactive snow: falls, piles on tops of cards/buttons/inputs (piles live in the page layer so they scroll natively, no jitter), sweepable by finger/cursor, regrows */
 (function(){
   try{
-    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('nofx');return}
     var c=document.createElement('canvas');
     c.setAttribute('aria-hidden','true');
     c.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2147483000';
@@ -971,6 +1074,24 @@
         x=c.getContext('2d'),SP={},W=0,H=0,D=1,F=[],L=[],store=new WeakMap(),
         P={x:-999,y:-999,on:0,vx:0,vy:0},last=0,run=true,lastScan=0,scanReq=1,wasDk=null;
     var N=/Mobi|Android|iPhone/i.test(navigator.userAgent)?48:70, S=3;
+    /* season on/off switch (.fxtg): remembered in localStorage 'shk_fx' */
+    var enabled=true,looping=false;
+    try{enabled=localStorage.getItem('shk_fx')!=='off'}catch(e){}
+    function paintFx(){var b=document.querySelectorAll('.fxtg');for(var i=0;i<b.length;i++)b[i].setAttribute('aria-checked',enabled?'true':'false')}
+    function setFx(v){
+      enabled=!!v;try{localStorage.setItem('shk_fx',enabled?'on':'off')}catch(e){}
+      paintFx();
+      if(enabled){c.style.display='';mode=-9;if(!looping&&run){last=0;requestAnimationFrame(tick)}}
+    }
+    window.shkFx={get:function(){return enabled},set:setFx};
+    (function(){
+      var fb=document.querySelectorAll('.fxtg');
+      for(var q=0;q<fb.length;q++)(function(b){b.addEventListener('click',function(){
+        setFx(!enabled);b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');
+      })})(fb[q]);
+      paintFx();
+      if(!enabled){c.style.display='none';layer.style.display='none'}
+    })();
     function dark(){
       var t=document.documentElement.getAttribute('data-theme');
       if(t)return t==='dark';
@@ -1184,7 +1305,7 @@
     addEventListener('pointerdown',function(e){if(mode)return;scrub(e.clientX,e.clientY)},{passive:true});
     addEventListener('resize',size);
     addEventListener('scroll',function(){scanReq=1},{passive:true,capture:true});
-    document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run){last=0;requestAnimationFrame(tick)}});
+    document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run&&!looping&&enabled){last=0;requestAnimationFrame(tick)}});
     size();for(var i=0;i<N;i++)F.push(mk(0));
     setTimeout(function(){scanReq=1},1200);
     function draw(e,dk){
@@ -1227,7 +1348,9 @@
       if(!dk){x.shadowBlur=0;x.strokeStyle='rgba(110,130,165,.5)';x.lineWidth=.8;x.stroke()}
     }
     function tick(t){
-      if(!run)return;
+      if(!run){looping=false;return}
+      if(!enabled){looping=false;x.clearRect(0,0,W,H);c.style.display='none';layer.style.display='none';return}
+      looping=true;
       var dt=last?Math.min((t-last)/16.7,3):1;last=t;
       var nm=getMode();
       if(nm!==mode){
