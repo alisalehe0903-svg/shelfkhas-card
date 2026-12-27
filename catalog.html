@@ -1070,7 +1070,7 @@
     layer.style.cssText='position:absolute;left:0;top:0;width:0;height:0;overflow:visible;pointer-events:none;z-index:2147482999';
     document.documentElement.appendChild(layer);
     var rd=document.getElementById('reader'),bk=document.getElementById('book'),
-        ovs=['favp','simp','lb','insSheet'],RL={l:0,t:0,w:0,h:null,mx:11,sd:Math.random()*6.28,dirty:1,on:0},mode=0,
+        ovs=['favp','simp','lb','insSheet'],RL={l:0,t:0,w:0,h:null,mx:5.5,sd:Math.random()*6.28,dirty:1,on:0},mode=0,
         x=c.getContext('2d'),SP={},W=0,H=0,D=1,F=[],L=[],store=new WeakMap(),
         P={x:-999,y:-999,on:0,vx:0,vy:0},last=0,run=true,lastScan=0,scanReq=1,wasDk=null;
     var N=/Mobi|Android|iPhone/i.test(navigator.userAgent)?48:70, S=3;
@@ -1223,7 +1223,7 @@
           var n=Math.max(4,Math.ceil(r.width/S));
           if(!e.h||e.h.length!==n){
             e.h=new Float32Array(n);e.hd=new Float32Array(n);e.w=r.width;
-            e.mx=Math.min(11,Math.max(4,r.height*.3));
+            e.mx=Math.min(5,Math.max(2.5,r.height*.12));
             e.cw=Math.ceil(r.width);e.ch=Math.ceil(e.mx)+8;
             e.cv.width=e.cw*D;e.cv.height=e.ch*D;
             e.cv.style.width=e.cw+'px';e.cv.style.height=e.ch+'px';
