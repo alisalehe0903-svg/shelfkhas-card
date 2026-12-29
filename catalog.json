@@ -225,19 +225,6 @@
       "code": "VAN002"
     },
     {
-      "id": "wmy911yvf-1pu6",
-      "title": "",
-      "cat": "shoe",
-      "images": [
-        {
-          "s": "shoe-my911yvf-1.jpg",
-          "t": "shoe-my911yvf-1-t.jpg"
-        }
-      ],
-      "sig": "ba8da6db9975a63b96b97b85cb9",
-      "code": "SHO006"
-    },
-    {
       "id": "wmy911yvf-28ak",
       "title": "",
       "cat": "shoe",
@@ -245,6 +232,10 @@
         {
           "s": "shoe-my911yvf-2.jpg",
           "t": "shoe-my911yvf-2-t.jpg"
+        },
+        {
+          "s": "shoe-my968dhw-1.jpg",
+          "t": "shoe-my968dhw-1-t.jpg"
         }
       ],
       "sig": "a97875cb9a86952b96ca8c96ca8",
