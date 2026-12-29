@@ -21,7 +21,8 @@
     background:linear-gradient(135deg,#c48f55,#8a5a2b); box-shadow:0 4px 10px rgba(120,70,25,.3); }
   .btn.ghost { color:var(--hi); background:#fff; border:1px solid var(--line); box-shadow:none; }
   .btn.danger { color:var(--red); background:#fff; border:1px solid rgba(170,50,50,.4); box-shadow:none; }
-  .btn.sm { min-height:38px; padding:0 12px; font-size:13.5px; }
+  .btn.sm { min-height:44px; padding:0 14px; font-size:13.5px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline:2px solid var(--hi); outline-offset:2px; }
   .btn[disabled] { opacity:.5; cursor:not-allowed; }
   .row { display:flex; gap:8px; flex-wrap:wrap; align-items:end; }
   .row > * { flex:1 1 150px; }
@@ -43,14 +44,14 @@
   .thumbs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
   .th { position:relative; width:72px; height:72px; }
   .th img { width:72px; height:72px; object-fit:cover; border-radius:9px; display:block; background:#eadcc4; }
-  .th .x { width:26px; height:26px; top:3px; inset-inline-start:3px; font-size:12px; }
+  .th .x { width:36px; height:36px; top:2px; inset-inline-start:2px; font-size:13px; }
   .th.new img { outline:2px solid var(--brass); }
   .acts { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
   .addimg { position:relative; overflow:hidden; }
   .addimg input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; }
   .bar { position:sticky; bottom:0; margin:0 -16px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:linear-gradient(rgba(246,239,227,0), var(--bg) 35%); }
   .th { position:relative; }
-  .th .mk { position:absolute; bottom:3px; left:3px; font-size:10px; font-weight:800; padding:1px 6px; border-radius:8px; border:0; background:rgba(255,255,255,.92); color:#6a4320; cursor:pointer; }
+  .th .mk { position:absolute; bottom:3px; left:3px; font-size:11px; font-weight:800; padding:6px 10px; min-height:32px; border-radius:8px; border:0; background:rgba(255,255,255,.92); color:#6a4320; cursor:pointer; }
   .th .mk.on { background:#b5794a; color:#fff; cursor:default; }
 </style>
 </head>
@@ -112,7 +113,7 @@
 <script>
 (function(){
   var $ = function(i){ return document.getElementById(i); };
-  var catalog = {categories:[], works:[]}, items = [], dirty = false, MAXF = 90;
+  var catalog = {categories:[], works:[]}, items = [], dirty = false, MAXF = 90, loadedIds = {};
   var DEFAULT_CATS = [{id:'tvwall',name:'میز TV و TV Wall'},{id:'console',name:'کنسول'},{id:'shoe',name:'جاکفشی'},{id:'vanity',name:'میز آرایش'},{id:'sink',name:'روشوفاژی'},{id:'wardrobe',name:'کمد دیواری'},{id:'shelf',name:'کتابخانه و شلف'},{id:'coffeebar',name:'کافی بار'}];
   function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function catOpts(sel, all){ return (all?'<option value="">همه دسته‌ها</option>':'') + catalog.categories.map(function(c){ return '<option value="'+esc(c.id)+'"'+(c.id===sel?' selected':'')+'>'+esc(c.name)+'</option>'; }).join(''); }
@@ -121,7 +122,7 @@
   function setCatalog(d){
     catalog = {categories: (d.categories && d.categories.length) ? d.categories : DEFAULT_CATS.slice(), works: d.works || []};
     catalog.works.forEach(function(w){ w.pending = []; w.del = false; });
-    assignCodes(catalog);
+    assignCodes(catalog); loadedIds = {}; catalog.works.forEach(function(w){ loadedIds[w.id] = 1; });
     $('status').innerHTML = '<span class="ok">فهرست خوانده شد:</span> ' + catalog.works.length + ' کار در ' + catalog.categories.length + ' دسته.';
     $('manual').hidden = true; refreshAll();
   }
@@ -343,18 +344,25 @@
       chain = chain.then(function(){ return loadBitmap(t.file); }).then(function(bm){ t.sg = ''; try { t.sg = sigOf(bm); } catch(e){} return Promise.all([toJpeg(bm,1600,0.82), toJpeg(bm,640,0.78)]); })
         .then(function(r){ var base = pathFor(t.cat); files.push({name:base+'.jpg', data:r[0]}, {name:base+'-t.jpg', data:r[1]}); t.done({s:base+'.jpg', t:base+'-t.jpg'}, t.sg); prog.value = i+1; });
     });
-    chain.then(function(){
+    chain.then(function(){ return fetch('catalog.json?v=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); }).then(function(live){
       if (one && oneObj.images.length) newWorks = [oneObj];
       var kept = catalog.works.filter(function(w){ return !w.del && w.images.length; });
       var removed = catalog.works.length - kept.length;
       var clean = kept.map(function(w){ return Object.assign({id:w.id, title:(w.title||'').trim(), cat:w.cat, images:w.images}, w.code ? {code:w.code} : {}, w.sig ? {sig:w.sig} : {}, meta(w)); });
-      var out = {categories: catalog.categories, works: newWorks.concat(clean)};
+      /* merge: works added to the live site after this page was opened are kept (not overwritten) */
+      var others = [], cats = catalog.categories.slice(), mine = {};
+      catalog.works.forEach(function(w){ mine[w.id] = 1; });
+      if (live && live.works) {
+        live.works.forEach(function(w){ if (!loadedIds[w.id] && !mine[w.id] && w.images && w.images.length) others.push(w); });
+        (live.categories || []).forEach(function(c){ if (!cats.some(function(x){ return x.id === c.id; })) cats.push(c); });
+      }
+      var out = {categories: cats, works: newWorks.concat(others, clean)};
       assignCodes(out);
       var json = new Blob([JSON.stringify(out, null, 2)], {type:'application/json'});
       var parts = [], cur = [];
       files.forEach(function(f){ cur.push(f); if (cur.length >= MAXF) { parts.push(cur); cur = []; } });
       if (cur.length) parts.push(cur);
-      var o = $('out'); o.innerHTML = '<p class="ok">آماده شد: ' + newWorks.length + ' کار جدید، ' + (files.length/2) + ' عکس جدید' + (removed ? '، ' + removed + ' کار حذف‌شده' : '') + '.</p><div class="dl"></div>';
+      var o = $('out'); o.innerHTML = '<p class="ok">آماده شد: ' + newWorks.length + ' کار جدید، ' + (files.length/2) + ' عکس جدید' + (removed ? '، ' + removed + ' کار حذف‌شده' : '') + '.</p>' + (others.length ? '<p class="note">' + others.length + ' کار که بعد از باز شدن این صفحه به سایت اضافه شده بود هم در فایل نگه داشته شد.</p>' : '') + (live ? '' : '<p class="note warn">فهرست زندهٔ سایت خوانده نشد؛ ادغام انجام نشد. بهتر است صفحه را از روی خود سایت باز کنید.</p>') + '<div class="dl"></div>';
       var dl = o.querySelector('.dl');
       function link(blob, name, text, ghost){ var a = document.createElement('a'); a.className = 'btn' + (ghost?' ghost':''); a.href = URL.createObjectURL(blob); a.download = name; a.textContent = text; dl.appendChild(a); }
       link(json, 'catalog.json', 'دانلود catalog.json');

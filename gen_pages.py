@@ -86,10 +86,10 @@ def main():
     open(path('sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(sm) + '\n')
     print('pages:', len(keep))
 
-def pic(src, alt, cls='', eager=False):
+def pic(src, alt, cls='', eager=False, dim=''):
     web = os.path.splitext(src)[0] + '.webp'
     exists = os.path.exists(path(web))
-    img = '<img src="../%s" alt="%s" %s decoding="async" %s>' % (quote(src), esc(alt), 'class="%s"' % cls if cls else '', '' if eager else 'loading="lazy"')
+    img = '<img src="../%s" alt="%s" %s %s decoding="async" %s>' % (quote(src), esc(alt), 'class="%s"' % cls if cls else '', dim, '' if eager else 'loading="lazy"')
     if exists:
         return '<picture><source srcset="../%s" type="image/webp">%s</picture>' % (quote(web), img)
     return img
@@ -111,13 +111,13 @@ def page(w, title, cats, by_cat):
     wa_txt = '\n'.join(['سلام، درخواست سفارش این کار رو دارم:', '', 'نام: ' + t, 'کد: ' + code, 'دسته: ' + cname] +
                        (['ابعاد: ' + w['size']] if w.get('size') else []) + (['جنس: ' + w['material']] if w.get('material') else []) +
                        (['رنگ: ' + w['color']] if w.get('color') else []) + ['لینک: ' + url, '', 'لطفاً راهنمایی کنید.'])
-    gallery = ''.join('<div class="sl">%s</div>' % pic(im['s'], t, eager=(i == 0)) for i, im in enumerate(w['images']))
+    gallery = ''.join('<div class="sl">%s</div>' % pic(im['s'], t, eager=(i == 0), dim='width="800" height="1000"') for i, im in enumerate(w['images']))
     peers = [x for x in by_cat.get(w.get('cat'), []) if x.get('code') and x is not w]
     try:
         i = [x.get('code') for x in by_cat.get(w.get('cat'), [])].index(code)
         L = by_cat.get(w.get('cat'), []); peers = [L[(i + k) % len(L)] for k in range(1, min(7, len(L)))]
     except ValueError: peers = peers[:6]
-    more = ''.join('<a href="%s.html"><img src="../%s" alt="%s" loading="lazy"><span>%s</span></a>' % (quote(p['code']), quote(p['images'][0].get('t') or p['images'][0]['s']), esc(title(p)), esc(p['code'])) for p in peers)
+    more = ''.join('<a href="%s.html"><img src="../%s" alt="%s" width="300" height="300" loading="lazy"><span>%s</span></a>' % (quote(p['code']), quote(p['images'][0].get('t') or p['images'][0]['s']), esc(title(p)), esc(p['code'])) for p in peers)
     ld = {'@context': 'https://schema.org', '@type': 'Product', 'name': t, 'sku': code, 'description': desc,
           'image': [BASE + quote(im['s']) for im in w['images'][:6]], 'category': cname, 'brand': {'@type': 'Brand', 'name': BRAND}, 'url': url}
     basalam = '<a class="btn alt" href="%s" target="_blank" rel="noopener noreferrer">خرید قسطی از باسلام</a>' % esc(w['basalam']) if w.get('basalam') else ''
@@ -162,11 +162,14 @@ p.d{margin:10px 0 0;color:var(--ink)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 h2{margin:22px 16px 8px;font-size:16px;color:var(--hi)}.more{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px}
 .more a{display:block;text-decoration:none;color:var(--muted);font-size:12px;text-align:center;direction:ltr}.more img{width:100%%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+a:focus-visible,button:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;padding:8px 14px;border-radius:10px;background:var(--paper);color:var(--hi);font-weight:800;text-decoration:none;z-index:9}.skip:focus{top:8px}
 footer{margin:22px 16px 0;text-align:center;font-size:12px;color:var(--muted)}
 </style>
 </head>
-<body><div class="wrap">
+<body><a class="skip" href="#main">رفتن به محتوا</a><div class="wrap">
 <header><a href="../index.html"><img src="../logo.jpg" alt="" width="34" height="34"><span>SHELFKHAS</span></a></header>
+<main id="main">
 <div class="gal">%(gallery)s</div>
 <div class="card"><h1>%(t)s</h1><div class="chips"><span class="code">%(code)s</span><span>%(cname)s</span></div>
 <div class="rows">%(rows)s</div>%(descp)s</div>
@@ -177,6 +180,7 @@ footer{margin:22px 16px 0;text-align:center;font-size:12px;color:var(--muted)}
 <button class="btn" id="sh" type="button">اشتراک‌گذاری این کار</button>
 </div>
 %(moreh)s
+</main>
 <footer>%(brand)s · طراحی و ساخت سفارشی MDF</footer>
 </div>
 <script>
