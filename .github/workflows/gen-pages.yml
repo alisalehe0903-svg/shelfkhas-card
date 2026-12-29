@@ -1,4 +1,4 @@
-# Runs by itself on GitHub every time catalog.json or a photo is uploaded.
+# Runs by itself on GitHub every time catalog.json, a pending-*.json file or a photo is uploaded (and once a day).
 # It makes WebP photos + one page per work (w/CODE.html) + sitemap.xml and saves them in the repo.
 name: Build work pages and WebP
 
@@ -9,6 +9,8 @@ on:
       - 'pending-*.json'
       - '**.jpg'
       - 'gen_pages.py'
+  schedule:
+    - cron: '40 0 * * *'   # daily clean-up of unused photos
   workflow_dispatch:
 
 permissions:
@@ -23,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -32,9 +36,7 @@ jobs:
         run: |
           git config user.name "shelfkhas-bot"
           git config user.email "shelfkhas-bot@users.noreply.github.com"
-          git add -A w sitemap.xml catalog.json '*.webp'
-          git add -A -- 'pending-*.json' 2>/dev/null || true
-          git add -A -- 'failed-pending-*.json' 2>/dev/null || true
+          git add -A
           if git diff --cached --quiet; then echo "nothing new"; else
             git commit -m "auto: work pages + webp"
             git pull --rebase -q
