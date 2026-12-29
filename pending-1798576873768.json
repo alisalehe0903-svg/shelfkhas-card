@@ -1,0 +1,20 @@
+{
+ "v": 1,
+ "ops": [
+  {
+   "op": "delete",
+   "id": "wmy911yvf-1pu6"
+  },
+  {
+   "op": "edit",
+   "id": "wmy911yvf-28ak",
+   "set": {},
+   "addImages": [
+    {
+     "s": "shoe-my968dhw-1.jpg",
+     "t": "shoe-my968dhw-1-t.jpg"
+    }
+   ]
+  }
+ ]
+}
