@@ -1,0 +1,82 @@
+{
+ "v": 1,
+ "ops": [
+  {
+   "op": "edit",
+   "id": "wmy90pjx6-15l6",
+   "set": {
+    "cat": "tvwall"
+   }
+  },
+  {
+   "op": "edit",
+   "id": "wmy90pjx6-2tqq",
+   "set": {
+    "cat": "tvwall"
+   }
+  },
+  {
+   "op": "edit",
+   "id": "wmy90pjx6-3plf",
+   "set": {
+    "cat": "tvwall"
+   }
+  },
+  {
+   "op": "edit",
+   "id": "wmy90pjx6-4ar1",
+   "set": {
+    "cat": "tvwall"
+   }
+  },
+  {
+   "op": "edit",
+   "id": "wmy90pjx6-5di1",
+   "set": {
+    "cat": "tvwall"
+   }
+  },
+  {
+   "op": "edit",
+   "id": "wmy90pjx6-6yhq",
+   "set": {
+    "cat": "tvwall"
+   }
+  },
+  {
+   "op": "edit",
+   "id": "wmy90pjx6-7gtx",
+   "set": {
+    "cat": "tvwall"
+   }
+  },
+  {
+   "op": "edit",
+   "id": "wmy90pjx6-85pw",
+   "set": {
+    "cat": "shelf"
+   }
+  },
+  {
+   "op": "edit",
+   "id": "wmy7sb8n7-1g1w",
+   "set": {
+    "cat": "tvwall"
+   }
+  },
+  {
+   "op": "edit",
+   "id": "wmy7sb8n7-2bnk",
+   "set": {
+    "cat": "tvwall"
+   }
+  },
+  {
+   "op": "edit",
+   "id": "wmy62dlf2-2j92",
+   "set": {
+    "cat": "console"
+   }
+  }
+ ]
+}
