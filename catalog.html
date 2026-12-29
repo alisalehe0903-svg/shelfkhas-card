@@ -309,7 +309,7 @@
   .page { position:absolute; inset:0; overflow:hidden; background:var(--paper); }
   .blank { background:linear-gradient(90deg,#f7f0e2,#fffdf8); }
   .work { background:linear-gradient(160deg,#efe6d6,#d9ccb6); }
-  .work .ph { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:center 38%; transition:opacity .35s ease; cursor:zoom-in; }
+  .work .ph { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:center 38%; transition:opacity .18s ease; cursor:zoom-in; }
   .work .ph.sw { opacity:0; }
   .work .top { position:absolute; z-index:3; top:.8em; left:.8em; right:.8em; display:flex; justify-content:space-between; align-items:center; pointer-events:none; }
   .work .top > * { pointer-events:auto; }
@@ -612,7 +612,10 @@
   }
   function hay(w){ var code = (w.code||'').toLowerCase(), m = /^([a-z]+)0*(\d+)$/.exec(code);
     return norm([w.title, w.code, m ? m[1] + m[2] : '', catName(w.cat), w.desc, w.material, w.color, w.size].join(' ')); }
-  var titleOf = function(w){ return w.title || (catName(w.cat) + ' ' + fa(parseInt((/(\d+)$/.exec(w.code||'')||[0,0])[1],10) || 1)); };
+  /* display number = position inside the category (oldest = 1): numbers close up by themselves after a work is deleted; the code never changes */
+  var RK = null;
+  function rankOf(w){ if (!RK) { RK = {}; var seen = {}; for (var i = works.length - 1; i >= 0; i--) { var c = works[i].cat; seen[c] = (seen[c] || 0) + 1; RK[works[i].id] = seen[c]; } } return RK[w.id] || 1; }
+  var titleOf = function(w){ return w.title || (catName(w.cat) + ' ' + fa(rankOf(w))); };
   function workUrl(w){ return location.href.split('#')[0] + '#' + w.cat + '/' + w.id; }
 
   /* ---------- cover artwork ---------- */
@@ -791,6 +794,15 @@
   /* ---------- images ---------- */
   var cache = {};
   function warm(src){ if (!src || cache[src]) return; var im = new Image(); im.decoding = 'async'; im.src = src; cache[src] = im; if (im.decode) im.decode().catch(function(){}); }
+  /* change the big photo only once the new one is loaded + decoded, so there is no blank wait */
+  function swapImg(img, src){
+    if (img.getAttribute('src') === src) return;
+    warm(src); var c = cache[src];
+    if (c && c.complete && c.naturalWidth) { img.classList.remove('sw'); img.src = src; return; }
+    img.classList.add('sw');
+    var apply = function(){ img.src = src; img.classList.remove('sw'); };
+    if (c && c.decode) c.decode().then(apply, apply); else if (c) { c.onload = apply; c.onerror = apply; } else apply();
+  }
   function tint(page, img){
     function go(){ try { var c = document.createElement('canvas'); c.width = c.height = 6; var x = c.getContext('2d'); x.drawImage(img, 0, 0, 6, 6); var d = x.getImageData(0,0,6,6).data, r=0,g=0,b=0,n=0;
       for (var i=0;i<d.length;i+=4){ r+=d[i]; g+=d[i+1]; b+=d[i+2]; n++; } r/=n; g/=n; b/=n;
@@ -834,7 +846,8 @@
       th = el('div','thumbs');
       w.images.forEach(function(im, j){ var b = el('button'); b.type = 'button'; b.setAttribute('aria-label','عکس ' + fa(j+1)); if (!j) b.setAttribute('aria-current','true');
         var t = el('img'); t.src = thumb(im); t.alt = ''; b.appendChild(t);
-        b.onclick = function(e){ e.stopPropagation(); S.imgIdx = j; img.classList.add('sw'); setTimeout(function(){ img.src = im.s; img.classList.remove('sw'); }, 160);
+        b.addEventListener('pointerdown', function(){ warm(im.s); });
+        b.onclick = function(e){ e.stopPropagation(); S.imgIdx = j; swapImg(img, im.s);
           Array.prototype.forEach.call(th.children, function(x){ x.removeAttribute('aria-current'); }); b.setAttribute('aria-current','true'); };
         th.appendChild(b); });
       btrow.appendChild(th);
@@ -906,7 +919,8 @@
     Array.prototype.forEach.call(reader.querySelectorAll('.curl.nx'), function(b){ b.disabled = S.cur >= t - 1; });
     Array.prototype.forEach.call(reader.querySelectorAll('.curl.pv'), function(b){ b.disabled = S.cur <= 0; });
   }
-  function prefetch(){ var i = curIdx(); [i, i+1, i+2, i+3, i-1].forEach(function(j){ var w = S.pages[j]; if (w && !w.end) warm(w.images[0].s); }); }
+  function prefetch(){ var i = curIdx(); [i, i+1, i+2, i+3, i-1].forEach(function(j){ var w = S.pages[j]; if (w && !w.end) warm(w.images[0].s); });
+    var cw = S.pages[i]; if (cw && !cw.end) cw.images.forEach(function(im, k){ if (k) warm(im.s); }); }
   function syncHash(){ var w = S.pages[curIdx()]; if (!w || !S.cat) return; try { history.replaceState(history.state, '', '#' + S.cat + (w.end ? '' : '/' + w.id)); } catch(e){} }
 
   /* ---------- open / close ---------- */
@@ -1039,7 +1053,7 @@
 
   /* ---------- zoom viewer ---------- */
   var lb = $('lb'), zl = [], zi = 0;
-  function zshow(i){ zi = (i + zl.length) % zl.length; $('lbImg').src = zl[zi].s; $('lbCount').textContent = fa(zi+1) + ' / ' + fa(zl.length); }
+  function zshow(i){ zi = (i + zl.length) % zl.length; var lbi = $('lbImg'); lbi.src = zl[zi].s; $('lbCount').textContent = fa(zi+1) + ' / ' + fa(zl.length); warm(zl[(zi+1) % zl.length].s); warm(zl[(zi-1+zl.length) % zl.length].s); }
   function openZoom(list, i){ zl = list; lb.classList.add('open'); zshow(i); }
   function closeZoom(){ lb.classList.remove('open'); $('lbImg').removeAttribute('src'); }
   $('lbClose').onclick = closeZoom; $('lbPrev').onclick = function(){ zshow(zi+1); }; $('lbNext').onclick = function(){ zshow(zi-1); };
