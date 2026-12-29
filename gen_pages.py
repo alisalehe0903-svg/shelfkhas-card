@@ -46,7 +46,73 @@ def to_webp(p):
     except Exception as e:
         print('webp failed', p, e); return False
 
+def apply_pending():
+    """pending-*.json (made by add-work.html) -> merged into catalog.json, then deleted.
+    Ops: setcat / delcat / edit / delete / add. Safe to re-run (already-applied ops are skipped)."""
+    import glob
+    files = sorted(glob.glob(path('pending-*.json')))
+    if not files: return
+    cp = path('catalog.json')
+    cat = json.load(open(cp, encoding='utf-8'))
+    cat.setdefault('categories', []); cat.setdefault('works', [])
+    def prefix(cid):
+        p = re.sub(r'[^A-Za-z]', '', str(cid))[:3].upper()
+        return p or 'WRK'
+    def next_num(cid):
+        mx = 0
+        for w in cat['works']:
+            m = re.match(r'^' + prefix(cid) + r'(\d+)$', w.get('code') or '')
+            if m: mx = max(mx, int(m.group(1)))  # by code prefix, so a work moved to another category keeps a unique code
+        return mx + 1
+    for f in files:
+        try:
+            ops = json.load(open(f, encoding='utf-8')).get('ops', [])
+            byid = {w['id']: w for w in cat['works']}
+            adds = []
+            for o in ops:
+                k = o.get('op')
+                if k == 'setcat':
+                    c = next((c for c in cat['categories'] if c['id'] == o['id']), None)
+                    if c: c['name'] = o['name']
+                    else: cat['categories'].append({'id': o['id'], 'name': o['name']})
+                elif k == 'delcat':
+                    cat['categories'] = [c for c in cat['categories'] if c['id'] != o['id']]
+                elif k == 'delete':
+                    cat['works'] = [w for w in cat['works'] if w['id'] != o['id']]; byid.pop(o['id'], None)
+                elif k == 'edit':
+                    w = byid.get(o['id'])
+                    if not w: continue
+                    for key, val in (o.get('set') or {}).items():
+                        if key in ('id', 'code'): continue
+                        if val is None: w.pop(key, None)
+                        else: w[key] = val
+                    have = {i.get('s') for i in w.get('images', [])}
+                    for im in o.get('addImages') or []:
+                        if im.get('s') not in have: w.setdefault('images', []).append(im)
+                    if not w.get('images'):
+                        cat['works'] = [x for x in cat['works'] if x['id'] != w['id']]; byid.pop(w['id'], None)
+                elif k == 'add':
+                    w = o['work']
+                    if w['id'] in byid or any(a['id'] == w['id'] for a in adds): continue
+                    adds.append(w)
+            # newest on top; first of the file = highest number (same as add-work used to do)
+            nums = {}
+            for w in reversed(adds):
+                cid = w.get('cat')
+                if cid not in nums: nums[cid] = next_num(cid)
+                w['code'] = '%s%03d' % (prefix(cid), nums[cid]); nums[cid] += 1
+                cat['works'].append(w)  # temporarily, so next_num sees it
+            for w in adds: cat['works'].remove(w)
+            cat['works'] = adds + cat['works']
+            print('pending applied:', os.path.basename(f), len(ops), 'ops')
+            os.remove(f)
+        except Exception as e:
+            print('pending FAILED:', f, e)
+            os.replace(f, os.path.join(os.path.dirname(f), 'failed-' + os.path.basename(f)))
+    json.dump(cat, open(cp, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+
 def main():
+    apply_pending()
     cat = json.load(open(path('catalog.json'), encoding='utf-8'))
     cats = {c['id']: c['name'] for c in cat.get('categories', [])}
     works = [w for w in cat.get('works', []) if w.get('images')]

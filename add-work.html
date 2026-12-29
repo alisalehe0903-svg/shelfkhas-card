@@ -113,16 +113,17 @@
 <script>
 (function(){
   var $ = function(i){ return document.getElementById(i); };
-  var catalog = {categories:[], works:[]}, items = [], dirty = false, MAXF = 90, loadedIds = {};
+  var catalog = {categories:[], works:[]}, items = [], dirty = false, MAXF = 90, loadedIds = {}, origW = {}, origC = {};
   var DEFAULT_CATS = [{id:'tvwall',name:'میز TV و TV Wall'},{id:'console',name:'کنسول'},{id:'shoe',name:'جاکفشی'},{id:'vanity',name:'میز آرایش'},{id:'sink',name:'روشوفاژی'},{id:'wardrobe',name:'کمد دیواری'},{id:'shelf',name:'کتابخانه و شلف'},{id:'coffeebar',name:'کافی بار'}];
   function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function catOpts(sel, all){ return (all?'<option value="">همه دسته‌ها</option>':'') + catalog.categories.map(function(c){ return '<option value="'+esc(c.id)+'"'+(c.id===sel?' selected':'')+'>'+esc(c.name)+'</option>'; }).join(''); }
   function catName(id){ for (var i=0;i<catalog.categories.length;i++) if (catalog.categories[i].id===id) return catalog.categories[i].name; return id; }
 
+  function norm(w){ var n = Object.assign({title:(w.title||'').trim(), cat:w.cat, images:JSON.parse(JSON.stringify(w.images||[]))}, w.sig ? {sig:w.sig} : {}, meta(w)); return n; }
   function setCatalog(d){
     catalog = {categories: (d.categories && d.categories.length) ? d.categories : DEFAULT_CATS.slice(), works: d.works || []};
     catalog.works.forEach(function(w){ w.pending = []; w.del = false; });
-    assignCodes(catalog); loadedIds = {}; catalog.works.forEach(function(w){ loadedIds[w.id] = 1; });
+    assignCodes(catalog); loadedIds = {}; origW = {}; origC = {}; catalog.works.forEach(function(w){ loadedIds[w.id] = 1; origW[w.id] = norm(w); }); catalog.categories.forEach(function(c){ origC[c.id] = c.name; });
     $('status').innerHTML = '<span class="ok">فهرست خوانده شد:</span> ' + catalog.works.length + ' کار در ' + catalog.categories.length + ' دسته.';
     $('manual').hidden = true; refreshAll();
   }
@@ -344,34 +345,43 @@
       chain = chain.then(function(){ return loadBitmap(t.file); }).then(function(bm){ t.sg = ''; try { t.sg = sigOf(bm); } catch(e){} return Promise.all([toJpeg(bm,1600,0.82), toJpeg(bm,640,0.78)]); })
         .then(function(r){ var base = pathFor(t.cat); files.push({name:base+'.jpg', data:r[0]}, {name:base+'-t.jpg', data:r[1]}); t.done({s:base+'.jpg', t:base+'-t.jpg'}, t.sg); prog.value = i+1; });
     });
-    chain.then(function(){ return fetch('catalog.json?v=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); }).then(function(live){
+    chain.then(function(){
       if (one && oneObj.images.length) newWorks = [oneObj];
-      var kept = catalog.works.filter(function(w){ return !w.del && w.images.length; });
-      var removed = catalog.works.length - kept.length;
-      var clean = kept.map(function(w){ return Object.assign({id:w.id, title:(w.title||'').trim(), cat:w.cat, images:w.images}, w.code ? {code:w.code} : {}, w.sig ? {sig:w.sig} : {}, meta(w)); });
-      /* merge: works added to the live site after this page was opened are kept (not overwritten) */
-      var others = [], cats = catalog.categories.slice(), mine = {};
-      catalog.works.forEach(function(w){ mine[w.id] = 1; });
-      if (live && live.works) {
-        live.works.forEach(function(w){ if (!loadedIds[w.id] && !mine[w.id] && w.images && w.images.length) others.push(w); });
-        (live.categories || []).forEach(function(c){ if (!cats.some(function(x){ return x.id === c.id; })) cats.push(c); });
-      }
-      var out = {categories: cats, works: newWorks.concat(others, clean)};
-      assignCodes(out);
-      var json = new Blob([JSON.stringify(out, null, 2)], {type:'application/json'});
+      /* operations file: only what changed; GitHub merges it into catalog.json by itself */
+      var ops = [], removed = 0, edited = 0, curIds = {};
+      catalog.categories.forEach(function(c){ curIds[c.id] = 1; if (origC[c.id] !== c.name) ops.push({op:'setcat', id:c.id, name:c.name}); });
+      catalog.works.forEach(function(w){
+        if (!origW[w.id]) return;
+        if (w.del || !w.images.length) { ops.push({op:'delete', id:w.id}); removed++; return; }
+        var o = origW[w.id], n = norm(w), set = {}, add = null, ch = false;
+        Object.keys(Object.assign({}, o, n)).forEach(function(k){
+          if (k === 'images') return;
+          if (JSON.stringify(o[k]) !== JSON.stringify(n[k])) { set[k] = (n[k] === undefined) ? null : n[k]; ch = true; }
+        });
+        var oi = o.images, ni = n.images;
+        if (JSON.stringify(oi) !== JSON.stringify(ni)) {
+          ch = true;
+          if (ni.length > oi.length && JSON.stringify(ni.slice(0, oi.length)) === JSON.stringify(oi)) add = ni.slice(oi.length); else set.images = ni;
+        }
+        if (ch) { var op = {op:'edit', id:w.id, set:set}; if (add) op.addImages = add; ops.push(op); edited++; }
+      });
+      Object.keys(origC).forEach(function(id){ if (!curIds[id]) ops.push({op:'delcat', id:id}); });
+      newWorks.forEach(function(w){ ops.push({op:'add', work:Object.assign({id:w.id, title:(w.title||'').trim(), cat:w.cat, images:w.images}, w.sig ? {sig:w.sig} : {}, meta(w))}); });
+      var json = new Blob([JSON.stringify({v:1, ops:ops}, null, 1)], {type:'application/json'});
+      var jname = 'pending-' + Date.now() + '.json';
       var parts = [], cur = [];
       files.forEach(function(f){ cur.push(f); if (cur.length >= MAXF) { parts.push(cur); cur = []; } });
       if (cur.length) parts.push(cur);
-      var o = $('out'); o.innerHTML = '<p class="ok">آماده شد: ' + newWorks.length + ' کار جدید، ' + (files.length/2) + ' عکس جدید' + (removed ? '، ' + removed + ' کار حذف‌شده' : '') + '.</p>' + (others.length ? '<p class="note">' + others.length + ' کار که بعد از باز شدن این صفحه به سایت اضافه شده بود هم در فایل نگه داشته شد.</p>' : '') + (live ? '' : '<p class="note warn">فهرست زندهٔ سایت خوانده نشد؛ ادغام انجام نشد. بهتر است صفحه را از روی خود سایت باز کنید.</p>') + '<div class="dl"></div>';
+      var o = $('out'); o.innerHTML = '<p class="ok">آماده شد: ' + newWorks.length + ' کار جدید، ' + (files.length/2) + ' عکس جدید' + (edited ? '، ' + edited + ' کار ویرایش‌شده' : '') + (removed ? '، ' + removed + ' کار حذف‌شده' : '') + '.</p><div class="dl"></div>';
       var dl = o.querySelector('.dl');
       function link(blob, name, text, ghost){ var a = document.createElement('a'); a.className = 'btn' + (ghost?' ghost':''); a.href = URL.createObjectURL(blob); a.download = name; a.textContent = text; dl.appendChild(a); }
-      link(json, 'catalog.json', 'دانلود catalog.json');
+      link(json, jname, 'دانلود فایل تغییرات');
       parts.forEach(function(p, n){ link(zip(p), 'images-part' + (n+1) + '.zip', 'دانلود عکس‌ها' + (parts.length>1 ? ' (بخش '+(n+1)+' از '+parts.length+')' : ''), true); });
       var st = '';
       if (parts.length) st += flat
         ? '<li>فایل ZIP را باز کنید (عکس‌ها بدون پوشه بیرون می‌آیند). در گیت‌هاب: Add file ← Upload files ← Choose your files و <b>همهٔ عکس‌های بازشده</b> را یکجا انتخاب و Commit کنید' + (parts.length>1 ? ' (هر بخش جداگانه)' : '') + '.</li>'
         : '<li>ZIP را باز (Extract) کنید تا پوشهٔ <code>images</code> بیرون بیاید. در گیت‌هاب: Add file ← Upload files، پوشه را بکشید و Commit کنید' + (parts.length>1 ? ' (هر بخش جداگانه)' : '') + '.</li>';
-      st += '<li><b>آخر از همه</b> فایل <code>catalog.json</code> را آپلود کنید (جایگزین قبلی می‌شود) و Commit changes بزنید.</li><li>یکی دو دقیقه بعد کاتالوگ را رفرش کنید. این صفحه را هم رفرش کنید تا فهرست تازه خوانده شود.</li>';
+      st += '<li><b>آخر از همه</b> فایل <code>' + jname + '</code> را (کنار index.html، بدون پوشه) آپلود و Commit changes کنید. <b>دیگر catalog.json را آپلود نکنید</b>؛ گیت‌هاب خودش تغییرات را وارد کاتالوگ می‌کند و این فایل را پاک می‌کند.</li><li>یکی دو دقیقه بعد کاتالوگ را رفرش کنید. این صفحه را هم رفرش کنید تا فهرست تازه خوانده شود.</li>';
       o.insertAdjacentHTML('beforeend', '<ol class="steps">' + st + '</ol>' + (removed ? '<p class="note">عکس‌های کارهای حذف‌شده فقط از کاتالوگ برداشته می‌شوند و فایلشان در گیت‌هاب می‌ماند؛ اگر خواستید جا آزاد شود، خودتان از گیت‌هاب پاکشان کنید.</p>' : ''));
       btn.disabled = false; prog.hidden = true;
     }).catch(function(){ $('out').innerHTML = '<p class="warn">خطا در پردازش یکی از عکس‌ها. فرمت عکس را بررسی کنید (JPG/PNG).</p>'; btn.disabled = false; });
