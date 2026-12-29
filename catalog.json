@@ -43,6 +43,23 @@
   ],
   "works": [
     {
+      "id": "wmy9743qm",
+      "title": "",
+      "cat": "shoe",
+      "images": [
+        {
+          "s": "shoe-my9743qm-1.jpg",
+          "t": "shoe-my9743qm-1-t.jpg"
+        },
+        {
+          "s": "shoe-my9743qm-2.jpg",
+          "t": "shoe-my9743qm-2-t.jpg"
+        }
+      ],
+      "sig": "cb9dcbddcaa8ddceddcb9dcaecb",
+      "code": "SHO006"
+    },
+    {
       "id": "wmy9264dj-13hj",
       "title": "",
       "cat": "vanity",
