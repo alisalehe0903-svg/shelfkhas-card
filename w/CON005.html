@@ -39,12 +39,15 @@ p.d{margin:10px 0 0;color:var(--ink)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 h2{margin:22px 16px 8px;font-size:16px;color:var(--hi)}.more{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px}
 .more a{display:block;text-decoration:none;color:var(--muted);font-size:12px;text-align:center;direction:ltr}.more img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+a:focus-visible,button:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;padding:8px 14px;border-radius:10px;background:var(--paper);color:var(--hi);font-weight:800;text-decoration:none;z-index:9}.skip:focus{top:8px}
 footer{margin:22px 16px 0;text-align:center;font-size:12px;color:var(--muted)}
 </style>
 </head>
-<body><div class="wrap">
+<body><a class="skip" href="#main">رفتن به محتوا</a><div class="wrap">
 <header><a href="../index.html"><img src="../logo.jpg" alt="" width="34" height="34"><span>SHELFKHAS</span></a></header>
-<div class="gal"><div class="sl"><picture><source srcset="../console-mxyex4sf-24.webp" type="image/webp"><img src="../console-mxyex4sf-24.jpg" alt="کنسول ۵"  decoding="async" ></picture></div></div>
+<main id="main">
+<div class="gal"><div class="sl"><picture><source srcset="../console-mxyex4sf-24.webp" type="image/webp"><img src="../console-mxyex4sf-24.jpg" alt="کنسول ۵"  width="800" height="1000" decoding="async" ></picture></div></div>
 <div class="card"><h1>کنسول ۵</h1><div class="chips"><span class="code">CON005</span><span>کنسول</span></div>
 <div class="rows"></div></div>
 <div class="acts">
@@ -53,7 +56,8 @@ footer{margin:22px 16px 0;text-align:center;font-size:12px;color:var(--muted)}
 
 <button class="btn" id="sh" type="button">اشتراک‌گذاری این کار</button>
 </div>
-<h2>کارهای دیگر این دسته</h2><div class="more"><a href="CON004.html"><img src="../console-mxyex4sf-25-t.jpg" alt="کنسول ۴" loading="lazy"><span>CON004</span></a><a href="CON003.html"><img src="../console-mxyex4sf-26-t.jpg" alt="کنسول ۳" loading="lazy"><span>CON003</span></a><a href="CON002.html"><img src="../console-mxyex4sf-27-t.jpg" alt="کنسول ۲" loading="lazy"><span>CON002</span></a><a href="CON001.html"><img src="../console-mxyex4sf-28-t.jpg" alt="کنسول ۱" loading="lazy"><span>CON001</span></a><a href="CON044.html"><img src="../console-my4xorjx-1-t.jpg" alt="کنسول ۴۴" loading="lazy"><span>CON044</span></a><a href="CON043.html"><img src="../console-my4xorjx-2-t.jpg" alt="کنسول ۴۳" loading="lazy"><span>CON043</span></a></div>
+<h2>کارهای دیگر این دسته</h2><div class="more"><a href="CON004.html"><img src="../console-mxyex4sf-25-t.jpg" alt="کنسول ۴" width="300" height="300" loading="lazy"><span>CON004</span></a><a href="CON003.html"><img src="../console-mxyex4sf-26-t.jpg" alt="کنسول ۳" width="300" height="300" loading="lazy"><span>CON003</span></a><a href="CON002.html"><img src="../console-mxyex4sf-27-t.jpg" alt="کنسول ۲" width="300" height="300" loading="lazy"><span>CON002</span></a><a href="CON001.html"><img src="../console-mxyex4sf-28-t.jpg" alt="کنسول ۱" width="300" height="300" loading="lazy"><span>CON001</span></a><a href="CON044.html"><img src="../console-my4xorjx-1-t.jpg" alt="کنسول ۴۴" width="300" height="300" loading="lazy"><span>CON044</span></a><a href="CON043.html"><img src="../console-my4xorjx-2-t.jpg" alt="کنسول ۴۳" width="300" height="300" loading="lazy"><span>CON043</span></a></div>
+</main>
 <footer>شلف‌خاص · طراحی و ساخت سفارشی MDF</footer>
 </div>
 <script>

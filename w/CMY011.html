@@ -39,12 +39,15 @@ p.d{margin:10px 0 0;color:var(--ink)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 h2{margin:22px 16px 8px;font-size:16px;color:var(--hi)}.more{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px}
 .more a{display:block;text-decoration:none;color:var(--muted);font-size:12px;text-align:center;direction:ltr}.more img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+a:focus-visible,button:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;padding:8px 14px;border-radius:10px;background:var(--paper);color:var(--hi);font-weight:800;text-decoration:none;z-index:9}.skip:focus{top:8px}
 footer{margin:22px 16px 0;text-align:center;font-size:12px;color:var(--muted)}
 </style>
 </head>
-<body><div class="wrap">
+<body><a class="skip" href="#main">رفتن به محتوا</a><div class="wrap">
 <header><a href="../index.html"><img src="../logo.jpg" alt="" width="34" height="34"><span>SHELFKHAS</span></a></header>
-<div class="gal"><div class="sl"><picture><source srcset="../cmy449c0t-my44o467-6.webp" type="image/webp"><img src="../cmy449c0t-my44o467-6.jpg" alt="میزتحریر ۱۱"  decoding="async" ></picture></div></div>
+<main id="main">
+<div class="gal"><div class="sl"><picture><source srcset="../cmy449c0t-my44o467-6.webp" type="image/webp"><img src="../cmy449c0t-my44o467-6.jpg" alt="میزتحریر ۱۱"  width="800" height="1000" decoding="async" ></picture></div></div>
 <div class="card"><h1>میزتحریر ۱۱</h1><div class="chips"><span class="code">CMY011</span><span>میزتحریر</span></div>
 <div class="rows"></div></div>
 <div class="acts">
@@ -53,7 +56,8 @@ footer{margin:22px 16px 0;text-align:center;font-size:12px;color:var(--muted)}
 
 <button class="btn" id="sh" type="button">اشتراک‌گذاری این کار</button>
 </div>
-<h2>کارهای دیگر این دسته</h2><div class="more"><a href="CMY010.html"><img src="../cmy449c0t-my44o467-7-t.jpg" alt="میزتحریر ۱۰" loading="lazy"><span>CMY010</span></a><a href="CMY009.html"><img src="../cmy449c0t-my44o467-8-t.jpg" alt="میزتحریر ۹" loading="lazy"><span>CMY009</span></a><a href="CMY008.html"><img src="../cmy449c0t-my44o467-9-t.jpg" alt="میزتحریر ۸" loading="lazy"><span>CMY008</span></a><a href="CMY007.html"><img src="../cmy449c0t-my44o467-10-t.jpg" alt="میزتحریر ۷" loading="lazy"><span>CMY007</span></a><a href="CMY006.html"><img src="../cmy449c0t-my44o467-11-t.jpg" alt="میزتحریر ۶" loading="lazy"><span>CMY006</span></a><a href="CMY005.html"><img src="../cmy449c0t-my44o467-12-t.jpg" alt="میزتحریر ۵" loading="lazy"><span>CMY005</span></a></div>
+<h2>کارهای دیگر این دسته</h2><div class="more"><a href="CMY010.html"><img src="../cmy449c0t-my44o467-7-t.jpg" alt="میزتحریر ۱۰" width="300" height="300" loading="lazy"><span>CMY010</span></a><a href="CMY009.html"><img src="../cmy449c0t-my44o467-8-t.jpg" alt="میزتحریر ۹" width="300" height="300" loading="lazy"><span>CMY009</span></a><a href="CMY008.html"><img src="../cmy449c0t-my44o467-9-t.jpg" alt="میزتحریر ۸" width="300" height="300" loading="lazy"><span>CMY008</span></a><a href="CMY007.html"><img src="../cmy449c0t-my44o467-10-t.jpg" alt="میزتحریر ۷" width="300" height="300" loading="lazy"><span>CMY007</span></a><a href="CMY006.html"><img src="../cmy449c0t-my44o467-11-t.jpg" alt="میزتحریر ۶" width="300" height="300" loading="lazy"><span>CMY006</span></a><a href="CMY005.html"><img src="../cmy449c0t-my44o467-12-t.jpg" alt="میزتحریر ۵" width="300" height="300" loading="lazy"><span>CMY005</span></a></div>
+</main>
 <footer>شلف‌خاص · طراحی و ساخت سفارشی MDF</footer>
 </div>
 <script>

@@ -39,12 +39,15 @@ p.d{margin:10px 0 0;color:var(--ink)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 h2{margin:22px 16px 8px;font-size:16px;color:var(--hi)}.more{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px}
 .more a{display:block;text-decoration:none;color:var(--muted);font-size:12px;text-align:center;direction:ltr}.more img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+a:focus-visible,button:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;padding:8px 14px;border-radius:10px;background:var(--paper);color:var(--hi);font-weight:800;text-decoration:none;z-index:9}.skip:focus{top:8px}
 footer{margin:22px 16px 0;text-align:center;font-size:12px;color:var(--muted)}
 </style>
 </head>
-<body><div class="wrap">
+<body><a class="skip" href="#main">رفتن به محتوا</a><div class="wrap">
 <header><a href="../index.html"><img src="../logo.jpg" alt="" width="34" height="34"><span>SHELFKHAS</span></a></header>
-<div class="gal"><div class="sl"><picture><source srcset="../sink-mxygkz7h-12.webp" type="image/webp"><img src="../sink-mxygkz7h-12.jpg" alt="روشوفاژی ۱۶"  decoding="async" ></picture></div></div>
+<main id="main">
+<div class="gal"><div class="sl"><picture><source srcset="../sink-mxygkz7h-12.webp" type="image/webp"><img src="../sink-mxygkz7h-12.jpg" alt="روشوفاژی ۱۶"  width="800" height="1000" decoding="async" ></picture></div></div>
 <div class="card"><h1>روشوفاژی ۱۶</h1><div class="chips"><span class="code">SIN016</span><span>روشوفاژی</span></div>
 <div class="rows"></div></div>
 <div class="acts">
@@ -53,7 +56,8 @@ footer{margin:22px 16px 0;text-align:center;font-size:12px;color:var(--muted)}
 
 <button class="btn" id="sh" type="button">اشتراک‌گذاری این کار</button>
 </div>
-<h2>کارهای دیگر این دسته</h2><div class="more"><a href="SIN015.html"><img src="../sink-mxygkz7h-13-t.jpg" alt="روشوفاژی ۱۵" loading="lazy"><span>SIN015</span></a><a href="SIN014.html"><img src="../sink-mxygkz7h-14-t.jpg" alt="روشوفاژی ۱۴" loading="lazy"><span>SIN014</span></a><a href="SIN013.html"><img src="../sink-mxygkz7h-15-t.jpg" alt="روشوفاژی ۱۳" loading="lazy"><span>SIN013</span></a><a href="SIN012.html"><img src="../sink-mxygkz7h-16-t.jpg" alt="روشوفاژی ۱۲" loading="lazy"><span>SIN012</span></a><a href="SIN011.html"><img src="../sink-mxygkz7h-17-t.jpg" alt="روشوفاژی ۱۱" loading="lazy"><span>SIN011</span></a><a href="SIN010.html"><img src="../sink-mxygkz7h-18-t.jpg" alt="روشوفاژی ۱۰" loading="lazy"><span>SIN010</span></a></div>
+<h2>کارهای دیگر این دسته</h2><div class="more"><a href="SIN015.html"><img src="../sink-mxygkz7h-13-t.jpg" alt="روشوفاژی ۱۵" width="300" height="300" loading="lazy"><span>SIN015</span></a><a href="SIN014.html"><img src="../sink-mxygkz7h-14-t.jpg" alt="روشوفاژی ۱۴" width="300" height="300" loading="lazy"><span>SIN014</span></a><a href="SIN013.html"><img src="../sink-mxygkz7h-15-t.jpg" alt="روشوفاژی ۱۳" width="300" height="300" loading="lazy"><span>SIN013</span></a><a href="SIN012.html"><img src="../sink-mxygkz7h-16-t.jpg" alt="روشوفاژی ۱۲" width="300" height="300" loading="lazy"><span>SIN012</span></a><a href="SIN011.html"><img src="../sink-mxygkz7h-17-t.jpg" alt="روشوفاژی ۱۱" width="300" height="300" loading="lazy"><span>SIN011</span></a><a href="SIN010.html"><img src="../sink-mxygkz7h-18-t.jpg" alt="روشوفاژی ۱۰" width="300" height="300" loading="lazy"><span>SIN010</span></a></div>
+</main>
 <footer>شلف‌خاص · طراحی و ساخت سفارشی MDF</footer>
 </div>
 <script>
