@@ -2,12 +2,13 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#3b2a1e">
 <title>مدیریت کاتالوگ</title>
 <style>
   :root { --bg:#f4ecdf; --panel:#fffaf1; --ink:#2f2016; --brass:#b5794a; --hi:#7a4c1f; --muted:#7a6552; --line:rgba(150,100,50,.42); --red:#b02a2a; --ok:#2a6b38; --dark:#3b2a1e; }
+  html { touch-action:manipulation; -webkit-text-size-adjust:100%; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html { scroll-padding-bottom:100px; }
   body { margin:0; background:var(--bg); color:var(--ink); line-height:1.6; font-size:17px;
@@ -36,6 +37,10 @@
   code { background:#efe2cb; padding:0 6px; border-radius:6px; direction:ltr; unicode-bidi:embed; font-size:.9em; }
 
   /* bottom tabs */
+  .lock { position:fixed; inset:0; z-index:100; background:var(--bg); overflow:auto; display:flex; align-items:center; justify-content:center; padding:20px; }
+  .lock[hidden] { display:none; }
+  .lockbox { width:100%; max-width:420px; background:var(--panel); border:2px solid var(--line); border-radius:22px; padding:20px; }
+  .lockbox h1 { margin:0 0 4px; font-size:24px; color:var(--hi); } .lockbox .err { color:var(--red); font-weight:900; min-height:1.6em; margin-top:8px; }
   .tabs { position:fixed; z-index:30; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(4,1fr); background:var(--dark); padding:6px 6px calc(6px + env(safe-area-inset-bottom)); gap:6px; }
   .tabs button { position:relative; min-height:62px; border:0; border-radius:14px; background:transparent; color:#d9c3a3; font:inherit; font-size:15px; font-weight:900; cursor:pointer; line-height:1.3; }
   .tabs button .ic { display:block; font-size:22px; line-height:1.1; }
@@ -107,9 +112,24 @@
 </style>
 </head>
 <body>
+<div class="lock" id="lock">
+  <form class="lockbox" id="lockForm" onsubmit="return false">
+    <h1>مدیریت کاتالوگ</h1>
+    <p class="note" id="lockMsg" style="margin:0 0 10px">در حال بررسی…</p>
+    <div id="lockIn" hidden>
+      <label for="lpw">رمز ورود</label>
+      <input type="password" id="lpw" autocomplete="current-password">
+      <label class="sw" style="margin-top:12px"><input type="checkbox" id="lrem"> مرا روی این گوشی نگه دار</label>
+      <div class="err" id="lerr" role="alert"></div>
+      <button class="btn full" id="lgo" type="submit" style="margin-top:8px">ورود</button>
+    </div>
+    <button class="btn ghost full" id="lretry" type="button" hidden>تلاش دوباره</button>
+  </form>
+</div>
 <header class="top"><h1>مدیریت کاتالوگ</h1><span class="chip" id="status">در حال خواندن…</span></header>
 
 <div class="wrap">
+  <div id="nolock" class="card" hidden><p class="note warn" style="margin:0">رمزی برای این صفحه تنظیم نشده است. فایل <code>set-password.html</code> را باز کنید و رمز بگذارید.</p></div>
   <div id="manual" class="card" hidden>
     <p class="note warn" style="margin:0 0 8px">فهرست از سایت خوانده نشد. فایل <code>catalog.json</code> را انتخاب کنید (اگر کاتالوگ تازه است رد شوید):</p>
     <input type="file" id="catFile" accept=".json,application/json">
@@ -181,6 +201,38 @@
 </div>
 <div class="zoom" id="zoom" hidden><button type="button" id="zoomX" aria-label="بستن">✕</button><img alt=""></div>
 
+<script>
+(function(){
+  var $ = function(i){ return document.getElementById(i); }, L = $('lock'), fails = 0, lk = null;
+  function hex(b){ return Array.prototype.map.call(new Uint8Array(b), function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); }
+  function unhex(h){ var o = new Uint8Array(h.length / 2); for (var i = 0; i < o.length; i++) o[i] = parseInt(h.substr(i*2, 2), 16); return o; }
+  function openApp(){ L.hidden = true; }
+  function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){} return null; }
+  function check(){
+    $('lockMsg').textContent = 'در حال بررسی…'; $('lockIn').hidden = true; $('lretry').hidden = true;
+    fetch('admin-lock.json?v=' + Date.now(), {cache:'no-store'}).then(function(r){ if (r.status === 404) return {none:1}; if (!r.ok) throw 0; return r.json(); }).then(function(j){
+      if (j.none) { $('nolock').hidden = false; openApp(); return; }
+      lk = j;
+      if (ls('shk_aw_ok') === j.hash) { openApp(); return; }
+      $('lockMsg').textContent = 'برای ورود رمز را وارد کنید.'; $('lockIn').hidden = false; $('lpw').focus();
+    }).catch(function(){ $('lockMsg').textContent = 'اتصال برقرار نشد.'; $('lretry').hidden = false; });
+  }
+  $('lretry').onclick = check;
+  $('lockForm').addEventListener('submit', function(e){
+    e.preventDefault(); if (!lk) return; var pw = $('lpw').value; if (!pw) return;
+    if (!window.crypto || !crypto.subtle) { $('lerr').textContent = 'این صفحه باید از روی آدرس https باز شود.'; return; }
+    $('lgo').disabled = true; $('lerr').textContent = '';
+    crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']).then(function(k){
+      return crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt:unhex(lk.salt), iterations:lk.iter}, k, 256);
+    }).then(function(bits){
+      if (hex(bits) === lk.hash) { if ($('lrem').checked) ls('shk_aw_ok', lk.hash); $('lpw').value = ''; openApp(); }
+      else { fails++; $('lerr').textContent = 'رمز اشتباه است.'; $('lpw').value = ''; $('lpw').focus(); }
+      $('lgo').disabled = false;
+    }).catch(function(){ $('lerr').textContent = 'خطا؛ دوباره امتحان کنید.'; $('lgo').disabled = false; });
+  });
+  check();
+})();
+</script>
 <script>
 (function(){
   var $ = function(i){ return document.getElementById(i); };

@@ -272,6 +272,8 @@
   .hint { font-size:12px; color:#7a634f; opacity:0; transition:opacity .6s; }
   .hint.on { opacity:1; }
 
+  html { touch-action:manipulation; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  .search input, input, select, textarea { font-size:16px; }
   .book { position:relative; width:var(--W); height:var(--H); perspective:2600px; touch-action:pan-y; user-select:none; -webkit-user-select:none;
     --pw:var(--W); font-size:clamp(12.5px,calc(var(--pw) / 28),16.5px); transition:transform 1.4s cubic-bezier(.55,.04,.2,1); }
   .book.m-spread { --pw:calc(var(--W) / 2); }
