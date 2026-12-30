@@ -40,6 +40,8 @@ document.documentElement.classList.add("js");
 setTimeout(function () { if (!window.__motionOK) document.documentElement.classList.remove("js"); }, 3000);
 </script>
 <style>
+@font-face{font-family:"BTitr";src:url("btitr.woff") format("woff");font-weight:100 900;font-style:normal;font-display:swap}
+
   :root {
     --bg: #f6efe3;
     --panel: #fffaf1;
@@ -61,7 +63,7 @@ setTimeout(function () { if (!window.__motionOK) document.documentElement.classL
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+    font-family: "BTitr", system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
     font-size: 16px;
     line-height: 1.8;
     -webkit-text-size-adjust: 100%;
