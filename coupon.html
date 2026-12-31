@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f3eadb">
+<title>کد تخفیف | شلف‌خاص (مدیریت)</title>
+<style>
+  @font-face{font-family:"BTitr";src:url("btitr.woff") format("woff");font-weight:100 900;font-style:normal;font-display:swap}
+  :root { --paper:#fffdf8; --cream:#f3eadb; --ink:#33241a; --brass:#b5794a; --hi:#8a5a2b; --muted:#6f5b4c; --line:rgba(138,90,43,.3); --ok:#2a7248; --bad:#a63434; --warn:#8f6112; --field:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --paper:#2a211a; --cream:#17120e; --ink:#f1e6d3; --brass:#d29a62; --hi:#e3b878; --muted:#b9a592; --line:rgba(227,184,120,.3); --ok:#6cc58f; --bad:#ef8a8a; --warn:#e6b85c; --field:#1f1813; } }
+  * { box-sizing:border-box; }
+  html { touch-action:manipulation; }
+  body { margin:0; background:var(--cream); color:var(--ink); font:16px/1.8 "BTitr",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif; padding-bottom:calc(40px + env(safe-area-inset-bottom)); }
+  .wrap { max-width:560px; margin:0 auto; padding:16px; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  h1 { margin:6px 0 2px; font-size:22px; color:var(--hi); }
+  .sub { margin:0 0 14px; color:var(--muted); font-size:14px; }
+  .card { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:14px; box-shadow:0 4px 12px rgba(120,80,40,.1); }
+  label { display:block; font-weight:800; font-size:14px; margin:14px 0 4px; }
+  input, select, textarea { width:100%; min-height:48px; padding:0 12px; border-radius:12px; border:1px solid var(--line); background:var(--field); color:var(--ink); font:inherit; font-size:16px; }
+  textarea { padding:8px 12px; min-height:80px; }
+  input[type=checkbox] { width:24px; min-height:24px; height:24px; accent-color:var(--brass); }
+  .row { display:flex; gap:10px; align-items:flex-end; } .row > * { flex:1; min-width:0; }
+  .chk { display:flex; align-items:center; gap:10px; margin:14px 0 0; min-height:44px; } .chk label { margin:0; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 18px; border-radius:12px; border:0; cursor:pointer; font:inherit; font-weight:800; color:#fff8ec; background:linear-gradient(135deg,#9c6a36,#6e4318); text-decoration:none; }
+  .btn.ghost { color:var(--hi); background:transparent; border:1px solid var(--line); }
+  .btn.danger { color:var(--bad); background:transparent; border:1px solid var(--bad); }
+  .btn.sm { min-height:44px; padding:0 14px; font-size:14px; }
+  .btn.full { width:100%; margin-top:16px; }
+  .btn[disabled] { opacity:.5; cursor:not-allowed; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline:2px solid var(--hi); outline-offset:2px; }
+  .tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:14px; }
+  .tabs button { min-height:48px; border-radius:12px; border:1px solid var(--line); background:var(--paper); color:var(--muted); font:inherit; font-weight:800; cursor:pointer; }
+  .tabs button[aria-selected=true] { background:linear-gradient(135deg,#9c6a36,#6e4318); color:#fff8ec; border-color:transparent; }
+  .seg { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
+  .seg.c3 { grid-template-columns:repeat(3,1fr); }
+  .seg button { min-height:48px; border-radius:12px; border:1px solid var(--line); background:var(--field); color:var(--ink); font:inherit; font-weight:800; font-size:14px; cursor:pointer; padding:0 6px; }
+  .seg button[aria-pressed=true] { border-color:var(--brass); background:rgba(181,121,74,.2); color:var(--hi); box-shadow:inset 0 0 0 1px var(--brass); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; } .chips button { min-height:44px; padding:0 14px; border-radius:99px; border:1px solid var(--line); background:var(--field); color:var(--ink); font:inherit; font-size:14px; cursor:pointer; }
+  .chips button[aria-pressed=true] { border-color:var(--brass); background:rgba(181,121,74,.2); color:var(--hi); }
+  .hint { font-size:13px; color:var(--muted); margin-top:4px; }
+  .code { direction:ltr; text-align:center; font:800 20px/1.4 ui-monospace,Menlo,Consolas,monospace; letter-spacing:.04em; padding:12px 8px; border-radius:14px; background:var(--field); border:2px dashed var(--brass); color:var(--hi); user-select:all; word-break:break-all; }
+  .res { border-radius:16px; padding:14px; border:1px solid var(--line); background:var(--paper); }
+  .res.ok { border-color:var(--ok); } .res.bad { border-color:var(--bad); } .res.warn { border-color:var(--warn); }
+  .badge { display:inline-block; padding:2px 12px; border-radius:99px; font-weight:800; font-size:13.5px; color:#fff; background:#6f5b4c; }
+  .badge.ok { background:var(--ok); } .badge.bad { background:var(--bad); } .badge.warn { background:var(--warn); }
+  @media (prefers-color-scheme: dark) { .badge.ok,.badge.bad,.badge.warn { color:#1b1410; } }
+  dl { margin:10px 0 0; } dl div { display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px dashed var(--line); font-size:15px; } dt { color:var(--muted); flex:none; } dd { margin:0; font-weight:800; text-align:left; }
+  .acts { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .h { padding:12px 0; border-bottom:1px dashed var(--line); cursor:pointer; min-height:44px; } .h b, #chkCode { direction:ltr; display:inline-block; font-family:ui-monospace,Menlo,Consolas,monospace; font-weight:800; }
+  #chkCode { display:block; }
+  .note { font-size:13.5px; color:var(--muted); } .warnbox { font-size:13.5px; color:var(--warn); border:1px solid var(--warn); border-radius:12px; padding:8px 12px; margin-top:10px; }
+  .err { color:var(--bad); font-weight:800; font-size:14px; margin-top:8px; min-height:1.4em; }
+  [hidden] { display:none !important; }
+  .toast { position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translate(-50%,20px); opacity:0; pointer-events:none; padding:10px 18px; border-radius:99px; background:rgba(40,26,14,.94); color:#fff8ec; font-weight:800; font-size:14px; transition:opacity .25s, transform .25s; z-index:30; } .toast.on { opacity:1; transform:translate(-50%,0); }
+  .sync { min-height:44px; padding:0 14px; border-radius:99px; border:1px solid var(--line); background:var(--paper); color:var(--muted); font:inherit; font-size:13px; font-weight:800; cursor:pointer; white-space:nowrap; }
+  .sync.ok { color:var(--ok); border-color:var(--ok); } .sync.err { color:var(--bad); border-color:var(--bad); } .sync.busy { color:var(--warn); border-color:var(--warn); }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; }
+  .stat { border:1px solid var(--line); border-radius:14px; padding:10px 6px; text-align:center; background:var(--field); }
+  .stat b { display:block; font-size:22px; color:var(--hi); line-height:1.4; } .stat span { font-size:12.5px; color:var(--muted); }
+  .tbl { width:100%; border-collapse:collapse; font-size:14px; margin-top:6px; } .tbl td, .tbl th { padding:7px 4px; border-bottom:1px dashed var(--line); text-align:right; } .tbl th { color:var(--muted); font-weight:700; }
+  .tierrow { display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:end; }
+  details.set { border-top:1px solid var(--line); margin-top:14px; padding-top:6px; } details.set summary { min-height:48px; display:flex; align-items:center; font-weight:800; cursor:pointer; color:var(--hi); }
+  ol.guide { padding-inline-start:20px; font-size:14px; color:var(--muted); line-height:2; } ol.guide b { color:var(--ink); }
+  .dlg { position:fixed; inset:0; z-index:20; background:rgba(20,12,6,.72); display:flex; align-items:center; justify-content:center; padding:12px; overflow:auto; overscroll-behavior:contain; }
+  .dlg-in { width:100%; max-width:440px; background:var(--paper); border-radius:18px; padding:12px; max-height:100%; overflow:auto; }
+  .dlg canvas { display:block; width:auto; height:auto; max-width:100%; max-height:56vh; margin:0 auto; border-radius:12px; border:1px solid var(--line); }
+  .dlg img { display:block; max-width:100%; max-height:56vh; margin:0 auto; border-radius:12px; }
+  @media (prefers-reduced-motion: reduce) { .toast { transition:none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <h1>کد تخفیف شلف‌خاص</h1>
+    <button class="sync" id="syncChip" type="button" hidden>…</button>
+  </div>
+  <p class="sub">صفحهٔ مدیریتی؛ فقط برای خودتان. لینکش را به مشتری ندهید.</p>
+
+  <!-- ===== lock (همان رمز صفحهٔ مدیریت کاتالوگ) ===== -->
+  <section class="card" id="lock">
+    <p id="lockMsg" class="note" role="status">در حال بررسی…</p>
+    <div id="lockIn" hidden>
+      <form id="lockForm">
+        <label for="pw">رمز مدیریت</label>
+        <input id="pw" type="password" autocomplete="current-password" placeholder="همان رمز صفحهٔ مدیریت کاتالوگ">
+        <div class="chk"><input type="checkbox" id="remember"><label for="remember">روی همین گوشی یادم بماند</label></div>
+        <div class="err" id="lockErr" role="alert"></div>
+        <button class="btn full" id="unlock" type="submit">ورود</button>
+      </form>
+    </div>
+    <div id="nolock" class="warnbox" hidden>
+      هنوز رمز مدیریت تعریف نشده. اول صفحهٔ <a href="set-password.html" style="color:inherit;font-weight:800">set-password.html</a> را باز کنید، رمز بسازید و فایل <b>admin-lock.json</b> را در گیت‌هاب آپلود کنید. بعد دوباره این صفحه را باز کنید.
+    </div>
+    <button class="btn ghost sm" id="lretry" type="button" hidden style="margin-top:10px">تلاش دوباره</button>
+  </section>
+
+  <div id="app" hidden>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tCreate" aria-selected="true">ساخت کد</button>
+      <button type="button" role="tab" id="tCheck" aria-selected="false">بررسی کد</button>
+      <button type="button" role="tab" id="tHist" aria-selected="false">سابقه و آمار</button>
+    </div>
+
+    <!-- ===== create ===== -->
+    <section id="pCreate">
+      <div class="card">
+        <label id="occL" style="margin-top:0">مناسبت (طرح کارت)</label>
+        <div class="chips" id="occChips" role="group" aria-labelledby="occL"></div>
+
+        <label id="kindL">نوع تخفیف</label>
+        <div class="seg" role="group" aria-labelledby="kindL">
+          <button type="button" data-kind="amount" aria-pressed="true">مبلغ ثابت</button>
+          <button type="button" data-kind="percent" aria-pressed="false">درصدی</button>
+          <button type="button" data-kind="tier" aria-pressed="false">پلکانی</button>
+          <button type="button" data-kind="ship" aria-pressed="false">فقط ارسال رایگان</button>
+        </div>
+
+        <div id="valBox">
+          <label for="val" id="valL">مبلغ تخفیف (تومان)</label>
+          <input id="val" inputmode="numeric" autocomplete="off" placeholder="مثلاً ۵۰۰٬۰۰۰">
+          <div class="chips" id="valChips"></div>
+        </div>
+
+        <div id="tierBox" hidden>
+          <p class="hint">هرچه سفارش بزرگ‌تر، درصد تخفیف بیشتر. هر ردیف یعنی «از این مبلغ خرید به بالا، این درصد». ردیف سوم اختیاری است. درصد کل سفارش محاسبه می‌شود.</p>
+          <div id="tierRows"></div>
+        </div>
+
+        <div class="chk" id="shipChkBox"><input type="checkbox" id="ship"><label for="ship">همراه با ارسال رایگان</label></div>
+
+        <div id="minBox">
+          <label for="min">حداقل مبلغ خرید (تومان؛ خالی = بدون حداقل)</label>
+          <input id="min" inputmode="numeric" autocomplete="off" placeholder="مثلاً ۳٬۰۰۰٬۰۰۰">
+        </div>
+
+        <label for="days">اعتبار (چند روز از امروز؛ خالی = بدون انقضا)</label>
+        <input id="days" inputmode="numeric" autocomplete="off" placeholder="مثلاً ۷">
+        <div class="chips" id="dayChips"></div>
+        <div class="hint" id="expShow"></div>
+
+        <label for="note">این کد برای چیست؟ (یادداشت خودتان؛ مثلاً اسم مشتری)</label>
+        <input id="note" type="text" autocomplete="off">
+        <div class="err" id="cErr" role="alert"></div>
+        <button class="btn full" id="make" type="button">ساخت کد و کارت</button>
+      </div>
+    </section>
+
+    <!-- ===== check ===== -->
+    <section id="pCheck" hidden>
+      <div class="card">
+        <label for="chkCode" style="margin-top:0">کدی که مشتری داده</label>
+        <input id="chkCode" dir="ltr" style="text-align:center;font-weight:800;letter-spacing:.05em" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SH-XXXXX-XXXXX-XXXXX-XXXXX">
+        <label for="ord">مبلغ سفارش مشتری (اختیاری، تومان)</label>
+        <input id="ord" inputmode="numeric" autocomplete="off" placeholder="برای محاسبهٔ مبلغ نهایی">
+        <button class="btn full" id="check" type="button">بررسی کد</button>
+      </div>
+      <div id="chkOut" aria-live="polite"></div>
+    </section>
+
+    <!-- ===== history ===== -->
+    <section id="pHist" hidden>
+      <div class="card">
+        <div class="stats" id="stats"></div>
+        <p class="note" id="statNote"></p>
+        <table class="tbl" id="occTbl"></table>
+      </div>
+      <div class="card">
+        <div class="chips" id="filters" role="group" aria-label="فیلتر"></div>
+        <div id="histList"></div>
+      </div>
+      <div class="card">
+        <details class="set" id="setBox" open>
+          <summary>ذخیرهٔ ابری (برای دیدن سابقه روی هر گوشی)</summary>
+          <p class="note" id="setState"></p>
+          <label for="ghTok">توکن گیت‌هاب (فقط روی گوشی‌ای که از آن کد می‌سازید)</label>
+          <input id="ghTok" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_...">
+          <div class="acts">
+            <button class="btn sm" id="tokSave" type="button">ذخیره و آزمایش</button>
+            <button class="btn sm ghost" id="tokDel" type="button">حذف توکن از این گوشی</button>
+          </div>
+          <div class="err" id="tokErr" role="alert"></div>
+          <details style="margin-top:8px"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:800">راهنمای ساخت توکن (یک بار)</summary>
+            <ol class="guide">
+              <li>در مرورگر وارد <b>github.com</b> شوید و با حساب خودتان داخل شوید.</li>
+              <li>عکس پروفایل ← <b>Settings</b> ← پایین منو <b>Developer settings</b> ← <b>Personal access tokens</b> ← <b>Fine-grained tokens</b> ← <b>Generate new token</b>.</li>
+              <li><b>Token name</b>: هر اسمی، مثلاً coupons. <b>Expiration</b>: بیشترین مدت (۱ سال).</li>
+              <li><b>Repository access</b> ← <b>Only select repositories</b> ← فقط <b>shelfkhas-card</b>.</li>
+              <li><b>Permissions</b> ← <b>Repository permissions</b> ← <b>Contents</b> را روی <b>Read and write</b> بگذارید. بقیه را دست نزنید.</li>
+              <li><b>Generate token</b> را بزنید، متنی را که با <b>github_pat_</b> شروع می‌شود کپی کنید و اینجا بچسبانید.</li>
+            </ol>
+            <p class="note">این توکن را برای هیچ‌کس (حتی من) نفرستید. فقط داخل همین صفحه روی گوشی خودتان ذخیره می‌شود. اگر گم شد یا منقضی شد، توکن را حذف و دوباره بسازید. سابقهٔ ثبت‌شده از بین نمی‌رود.</p>
+          </details>
+          <details style="margin-top:4px"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:800">پشتیبان دستی</summary>
+            <div class="acts">
+              <button class="btn sm ghost" id="exp" type="button">کپی پشتیبان</button>
+              <button class="btn sm ghost" id="imp" type="button">بازیابی از پشتیبان</button>
+            </div>
+            <textarea id="impBox" hidden dir="ltr" placeholder="متن پشتیبان را اینجا بچسبانید"></textarea>
+            <button class="btn sm" id="impGo" type="button" hidden style="margin-top:8px">بازیابی</button>
+          </details>
+        </details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ===== card dialog ===== -->
+<div class="dlg" id="cardDlg" hidden role="dialog" aria-modal="true" aria-label="کارت کد تخفیف">
+  <div class="dlg-in">
+    <canvas id="cv" width="1080" height="1350" aria-label="کارت کد تخفیف"></canvas>
+    <div id="cardWarn" class="warnbox" hidden></div>
+    <div class="acts">
+      <button class="btn sm" id="shImg" type="button">ارسال تصویر کارت</button>
+      <button class="btn sm" id="shTxt" type="button">ارسال متن</button>
+      <button class="btn sm ghost" id="cpCode" type="button">کپی کد</button>
+      <button class="btn sm ghost" id="dlgX" type="button">بستن</button>
+    </div>
+  </div>
+</div>
+<div class="dlg" id="imgDlg" hidden role="dialog" aria-modal="true" aria-label="تصویر کارت" style="z-index:25">
+  <div class="dlg-in"><img id="imgOut" alt="کارت کد تخفیف"><p class="note" style="text-align:center">انگشت را روی تصویر نگه دارید و «ذخیره» یا «اشتراک‌گذاری» را بزنید.</p><div class="acts"><a class="btn sm" id="imgDl" download="shelfkhas-coupon.png" href="#">دانلود</a><button class="btn sm ghost" id="imgX" type="button">بستن</button></div></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(i){ return document.getElementById(i); };
+  var REPO = 'alisalehe0903-svg/shelfkhas-card', BR = 'main', F_DATA = 'coupons-data.enc.json', F_PUB = 'coupons-public.json';
+  var SITE = 'https://alisalehe0903-svg.github.io/shelfkhas-card/', PHONE = '09128942988';
+  var ALPHA = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  var EPOCH = Date.UTC(2026, 0, 1);
+  var KMAC = null, KENC = null, lockInfo = null, DB = {}, dirty = false;
+  var kind = 'amount', occ = 'gen', cur = null, lastPull = 0;
+
+  var OCC = {
+    gen:    {n:'هدیه‌ای از شلف‌خاص', s:'عمومی',        hi:'هدیه‌ای ویژه از شلف‌خاص', greet:'هدیه‌ای از شلف‌خاص',   bg:['#f8f1e4','#e6d3b3'], ink:'#3b2a1e', ac:'#8a5a2b', ac2:'#c48f55'},
+    yalda:  {n:'یلدا',               s:'یلدا',         hi:'شب یلدا مبارک',             greet:'شب یلدا مبارک 🍉',      bg:['#3a0d1a','#6e1630'], ink:'#fff1e0', ac:'#f2b46b', ac2:'#d9475f'},
+    nowruz: {n:'نوروز',              s:'نوروز',        hi:'عید شما مبارک',             greet:'عید نوروز مبارک 🌱',     bg:['#f3f8e9','#cfe5ba'], ink:'#23401f', ac:'#a8741f', ac2:'#4e9a45'},
+    bday:   {n:'تولد',               s:'تولد',         hi:'تولدت مبارک',               greet:'تولدتان مبارک 🎂',       bg:['#fff3f6','#ffd5e1'], ink:'#4a1f2c', ac:'#c23f69', ac2:'#f29bb5'},
+    vip:    {n:'مشتری ویژه',         s:'مشتری ویژه',   hi:'ویژهٔ مشتری عزیز ما',       greet:'ویژهٔ مشتری عزیز ما ✨', bg:['#1b1410','#33261b'], ink:'#f6e6c6', ac:'#e3b878', ac2:'#b5894a'}
+  };
+  var OCC_KEYS = ['gen','yalda','nowruz','bday','vip'];
+
+  /* ---------- helpers ---------- */
+  function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch(e){} return null; }
+  function toLatin(s){ return String(s||'').replace(/[۰-۹]/g, function(d){ return d.charCodeAt(0) - 1776; }).replace(/[٠-٩]/g, function(d){ return d.charCodeAt(0) - 1632; }).replace(/[٬,،\s]/g, ''); }
+  function num(s){ var t = toLatin(s); return /^\d+$/.test(t) ? parseInt(t, 10) : NaN; }
+  function fa(n){ return Number(n).toLocaleString('fa-IR'); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function toast(t){ var e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function(){ e.classList.remove('on'); }, 2000); }
+  function dayIndex(d){ return Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - EPOCH) / 864e5); }
+  function dateOfIndex(i){ var d = new Date(EPOCH + i * 864e5); return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); }
+  function jdate(d){ try { return new Intl.DateTimeFormat('fa-IR-u-ca-persian', {year:'numeric', month:'long', day:'numeric'}).format(d); } catch(e){ return d.toLocaleDateString('fa-IR'); } }
+  function jdt(ms){ var d = new Date(ms); return jdate(d) + '، ' + d.toLocaleTimeString('fa-IR', {hour:'2-digit', minute:'2-digit'}); }
+  function copy(text, msg){
+    function legacy(){ var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); var ok = false; try { ok = document.execCommand('copy'); } catch(e){} t.remove(); toast(ok ? msg : 'کپی نشد؛ دستی انتخاب کنید'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ toast(msg); }, legacy); else legacy();
+  }
+  function hex(b){ return Array.prototype.map.call(new Uint8Array(b), function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); }
+  function unhex(h){ var o = new Uint8Array(h.length / 2); for (var i = 0; i < o.length; i++) o[i] = parseInt(h.substr(i*2, 2), 16); return o; }
+  function b64e(u8){ var s = '', i; for (i = 0; i < u8.length; i += 8192) s += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return btoa(s); }
+  function b64d(s){ var b = atob(s.replace(/\s/g, '')), o = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) o[i] = b.charCodeAt(i); return o; }
+  function utf8(s){ return new TextEncoder().encode(s); }
+  function fmtCode(raw){ return 'SH-' + raw.match(/.{5}/g).join('-'); }
+  function cleanCode(s){
+    var t = String(s||'').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1');
+    if (t.length === 22 && t.indexOf('SH') === 0) t = t.slice(2);
+    return t;
+  }
+  function sha32(raw){ return crypto.subtle.digest('SHA-256', utf8(raw)).then(function(d){ return hex(d).slice(0, 32); }); }
+
+  /* ---------- describe / status / discount ---------- */
+  function tierText(c){ return c.steps.map(function(s){ return 'از ' + fa(s.t) + ' میلیون تومان خرید: ' + fa(s.p) + '٪'; }); }
+  function describe(c){
+    if (c.kind === 'tier') return 'تخفیف پلکانی (' + c.steps.map(function(s){ return 'از ' + fa(s.t) + ' میلیون ' + fa(s.p) + '٪'; }).join('، ') + ')' + (c.ship ? ' + ارسال رایگان' : '');
+    var parts = [];
+    if (c.kind === 'amount') parts.push(fa(c.value) + ' تومان تخفیف');
+    else if (c.kind === 'percent') parts.push(fa(c.value) + '٪ تخفیف');
+    if (c.ship) parts.push('ارسال رایگان');
+    var s = parts.join(' + ');
+    if (c.min) s += '، برای خرید حداقل ' + fa(c.min) + ' تومان';
+    return s;
+  }
+  function expText(exp){ return exp ? 'تا پایان ' + jdate(dateOfIndex(exp - 1)) : 'بدون تاریخ انقضا'; }
+  function status(c){
+    if (!c.exp) return {k:'ok', t:'معتبر'};
+    var left = c.exp - 1 - dayIndex(new Date());
+    return left < 0 ? {k:'bad', t:'منقضی شده', left:left} : {k:'ok', t:'معتبر', left:left};
+  }
+  function discount(c, ord){   /* -> {ok, dis, why} */
+    if (c.min && ord < c.min) return {ok:false, why:'کمتر از حداقل خرید (' + fa(c.min) + ' تومان)'};
+    if (c.kind === 'amount') return {ok:true, dis:Math.min(c.value, ord)};
+    if (c.kind === 'percent') return {ok:true, dis:Math.round(ord * c.value / 100)};
+    if (c.kind === 'tier') {
+      var p = 0; c.steps.forEach(function(s){ if (ord >= s.t * 1e6) p = s.p; });
+      if (!p) return {ok:false, why:'کمتر از پایین‌ترین پله (' + fa(c.steps[0].t) + ' میلیون تومان)'};
+      return {ok:true, dis:Math.round(ord * p / 100), pct:p};
+    }
+    return {ok:true, dis:0};
+  }
+
+  /* ---------- crypto ---------- */
+  function pbk(pw, salt, iter){ return crypto.subtle.importKey('raw', utf8(pw), 'PBKDF2', false, ['deriveBits']).then(function(k){ return crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt:salt, iterations:iter}, k, 256); }); }
+  function setKeys(bm, be){
+    return Promise.all([crypto.subtle.importKey('raw', bm, {name:'HMAC', hash:'SHA-256'}, false, ['sign']), crypto.subtle.importKey('raw', be, 'AES-GCM', false, ['encrypt','decrypt'])]).then(function(r){ KMAC = r[0]; KENC = r[1]; });
+  }
+  function macOf(payload){
+    var b = new Uint8Array(8); for (var i = 7, p = payload; i >= 0; i--, p >>= 8n) b[i] = Number(p & 255n);
+    return crypto.subtle.sign('HMAC', KMAC, b).then(function(sig){ var a = new Uint8Array(sig), m = 0n; for (var i = 0; i < 5; i++) m = (m << 8n) | BigInt(a[i]); return m; });
+  }
+  /* layout (60 bit): kind2 ship1 v17 min17 exp14 nonce9  + 40-bit MAC */
+  var KCODE = {amount:0n, percent:1n, ship:2n, tier:3n}, KNAME = ['amount','percent','ship','tier'];
+  function encode(c){
+    var nonce = BigInt(crypto.getRandomValues(new Uint16Array(1))[0] & 511), v, mn;
+    if (c.kind === 'tier') {
+      var T = 0n;
+      for (var i = 0; i < 3; i++) { var s = c.steps[i] || {t:0, p:0}; T = (T << 11n) | (BigInt(s.t) << 5n) | BigInt(s.p); }
+      v = T >> 17n; mn = T & 131071n;
+    } else {
+      v = BigInt(c.kind === 'ship' ? 0 : (c.kind === 'amount' ? c.value / 1000 : c.value)); mn = BigInt(Math.round((c.min || 0) / 1000));
+    }
+    var p = KCODE[c.kind];
+    p = (p << 1n) | (c.ship ? 1n : 0n); p = (p << 17n) | v; p = (p << 17n) | mn; p = (p << 14n) | BigInt(c.exp || 0); p = (p << 9n) | nonce;
+    return macOf(p).then(function(m){ var full = (p << 40n) | m, s = ''; for (var i = 0; i < 20; i++) { s = ALPHA[Number(full & 31n)] + s; full >>= 5n; } return s; });
+  }
+  function decode(raw){
+    if (raw.length !== 20) return Promise.resolve(null);
+    var full = 0n; for (var i = 0; i < raw.length; i++) { var k = ALPHA.indexOf(raw[i]); if (k < 0) return Promise.resolve(null); full = (full << 5n) | BigInt(k); }
+    var mac = full & ((1n << 40n) - 1n), p = full >> 40n;
+    return macOf(p).then(function(m){
+      if (m !== mac) return null;
+      var q = p >> 9n; var exp = Number(q & 16383n); q >>= 14n; var mn = q & 131071n; q >>= 17n; var v = q & 131071n; q >>= 17n; var ship = (q & 1n) === 1n; q >>= 1n; var kd = KNAME[Number(q & 3n)];
+      var c = {kind:kd, value:0, ship:ship, min:0, exp:exp};
+      if (kd === 'tier') {
+        var T = (v << 17n) | mn; c.steps = [];
+        for (var i = 0; i < 3; i++) { var s = (T >> BigInt(22 - 11 * i)) & 2047n, t = Number(s >> 5n), pc = Number(s & 31n); if (t > 0 && pc > 0) c.steps.push({t:t, p:pc}); }
+        if (!c.steps.length) return null;
+        c.min = c.steps[0].t * 1e6;
+      } else if (kd === 'amount') { c.value = Number(v) * 1000; c.min = Number(mn) * 1000; }
+      else if (kd === 'percent') { c.value = Number(v); c.min = Number(mn) * 1000; }
+      else { c.ship = true; c.min = Number(mn) * 1000; }
+      return c;
+    });
+  }
+
+  /* ---------- ledger: local + cloud ---------- */
+  function mergeRec(a, b){
+    if (!a) return b; if (!b) return a;
+    var n = (b.u || 0) > (a.u || 0) ? b : a, o = n === a ? b : a, r = Object.assign({}, o, n);
+    r.used = Math.max(a.used || 0, b.used || 0); r.revoked = Math.max(a.revoked || 0, b.revoked || 0);
+    if (r.used) { var s = (a.used || 0) >= (b.used || 0) ? a : b; r.ord = s.ord; r.dis = s.dis; }
+    r.u = Math.max(a.u || 0, b.u || 0); return r;
+  }
+  function mergeIn(map){ Object.keys(map || {}).forEach(function(k){ var m = mergeRec(DB[k], map[k]); if (DB[k] && DB[k] !== m) Object.assign(DB[k], m); else DB[k] = m; }); }
+  function saveLocal(){ ls('shk_cp_db', JSON.stringify(DB)); ls('shk_cp_dirty', dirty ? '1' : '0'); }
+  function loadLocal(){ try { DB = JSON.parse(ls('shk_cp_db') || '{}') || {}; } catch(e){ DB = {}; } dirty = ls('shk_cp_dirty') === '1'; }
+  function list(){ return Object.keys(DB).map(function(k){ return DB[k]; }).sort(function(a, b){ return b.created - a.created; }); }
+
+  function token(){ return ls('shk_cp_gh') || ''; }
+  function gh(method, path, body){
+    var h = {Accept:'application/vnd.github+json'}, t = token(); if (t) h.Authorization = 'Bearer ' + t; if (body) h['Content-Type'] = 'application/json';
+    return fetch('https://api.github.com/repos/' + REPO + '/' + path, {method:method, headers:h, body:body ? JSON.stringify(body) : undefined, cache:'no-store'});
+  }
+  function httpErr(r){ var e = new Error('http' + r.status); e.status = r.status; return e; }
+  function getFile(name){
+    return gh('GET', 'contents/' + name + '?ref=' + BR).then(function(r){ if (r.status === 404) return null; if (!r.ok) throw httpErr(r); return r.json(); })
+      .then(function(j){ return j && {sha:j.sha, text:j.content ? new TextDecoder().decode(b64d(j.content)) : ''}; });
+  }
+  function putFile(name, text, sha, msg){
+    var body = {message:msg, content:b64e(utf8(text)), branch:BR}; if (sha) body.sha = sha;
+    return gh('PUT', 'contents/' + name, body).then(function(r){ if (!r.ok) throw httpErr(r); return r.json(); });
+  }
+  function encLedger(){
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    return crypto.subtle.encrypt({name:'AES-GCM', iv:iv}, KENC, utf8(JSON.stringify({v:1, items:DB}))).then(function(ct){ return JSON.stringify({v:1, iv:b64e(iv), d:b64e(new Uint8Array(ct))}); });
+  }
+  function decLedger(text){
+    var j; try { j = JSON.parse(text); } catch(e){ return Promise.resolve({}); }
+    return crypto.subtle.decrypt({name:'AES-GCM', iv:b64d(j.iv)}, KENC, b64d(j.d)).then(function(pt){ return JSON.parse(new TextDecoder().decode(pt)).items || {}; }, function(){ var e = new Error('badkey'); throw e; });
+  }
+  function pull(){
+    return getFile(F_DATA).then(function(f){ if (!f || !f.text) return null; return decLedger(f.text).then(function(items){ mergeIn(items); saveLocal(); return f; }); }).then(function(f){ lastPull = Date.now(); return f; });
+  }
+  function buildPublic(){
+    var recs = list().filter(function(r){ return !r.revoked && !(r.exp && r.exp - 1 - dayIndex(new Date()) < -60); });
+    return Promise.all(recs.map(function(r){ return sha32(r.raw); })).then(function(hs){
+      var c = {};
+      recs.forEach(function(r, i){
+        var e = {k:r.kind.charAt(0), s:r.ship ? 1 : 0, m:r.min || 0, e:r.exp || 0, st:r.used ? 'u' : 'a'};
+        if (r.kind === 'amount' || r.kind === 'percent') e.v = r.value;
+        if (r.kind === 'tier') e.t = r.steps.map(function(s){ return s.t + ':' + s.p; }).join(',');
+        c[hs[i]] = e;
+      });
+      var keys = Object.keys(c).sort(), o = {}; keys.forEach(function(k){ o[k] = c[k]; });
+      return JSON.stringify({v:1, c:o});
+    });
+  }
+  function pushOnce(){
+    return getFile(F_DATA).then(function(f){
+      return (f && f.text ? decLedger(f.text).then(mergeIn) : Promise.resolve()).then(encLedger).then(function(enc){ return putFile(F_DATA, enc, f && f.sha, 'coupons: ledger'); });
+    }).then(function(){ saveLocal(); return buildPublic(); }).then(function(txt){
+      return getFile(F_PUB).then(function(g){ if (g && g.text === txt) return; return putFile(F_PUB, txt, g && g.sha, 'coupons: public list'); });
+    });
+  }
+  function pushAll(n){
+    n = n || 0;
+    return pushOnce().catch(function(e){ if ((e.status === 409 || e.status === 422) && n < 3) return pushAll(n + 1); throw e; });
+  }
+  var syncing = false, again = false, qt = 0, chipState = 'ro', chipErr = null;
+  function chip(st, err){
+    chipState = st; chipErr = err || null; var c = $('syncChip'); c.hidden = false; c.className = 'sync ' + (st === 'ok' ? 'ok' : st === 'busy' ? 'busy' : st === 'err' ? 'err' : '');
+    c.textContent = ({ok:'✓ ذخیرهٔ ابری فعال', busy:'در حال ذخیره…', ro:'فقط خواندن؛ برای ذخیره لمس کنید', err:'ذخیره نشد؛ لمس کنید', off:'آفلاین؛ لمس کنید'})[st] || '';
+    var s = $('setState'); if (s) s.textContent = errText(st, err);
+  }
+  function errText(st, e){
+    if (st === 'ok') return 'همه‌چیز در گیت‌هاب ذخیره می‌شود و روی هر گوشی با همین رمز قابل دیدن است.';
+    if (st === 'ro') return 'توکن وارد نشده؛ این گوشی فقط می‌تواند سابقه را ببیند. برای ساخت کد یا تغییر وضعیت، توکن را وارد کنید.';
+    if (st === 'off') return 'اینترنت یا گیت‌هاب در دسترس نیست؛ سابقهٔ آخرین نسخهٔ ذخیره‌شده روی این گوشی نمایش داده می‌شود.';
+    if (st === 'err') {
+      var s = e && e.status;
+      if (s === 401) return 'توکن نامعتبر یا منقضی است. توکن را حذف و دوباره بسازید.';
+      if (s === 403 || s === 404) return 'توکن اجازهٔ نوشتن ندارد. مطمئن شوید فقط مخزن shelfkhas-card انتخاب شده و Contents روی Read and write است.';
+      if (e && e.message === 'badkey') return 'رمز فعلی با اطلاعات ذخیره‌شده نمی‌خواند (رمز مدیریت عوض شده؟). با رمز قبلی وارد شوید.';
+      return 'ذخیره نشد (مشکل اینترنت یا گیت‌هاب). خودکار دوباره تلاش می‌شود؛ تغییرها روی این گوشی نگه داشته شده‌اند.';
+    }
+    return '';
+  }
+  function runSync(){
+    if (!token()) { chip('ro'); return Promise.resolve(); }
+    if (syncing) { again = true; return Promise.resolve(); }
+    syncing = true; chip('busy');
+    return pushAll().then(function(){ dirty = false; saveLocal(); chip('ok'); }).catch(function(e){ chip('err', e); setTimeout(function(){ if (dirty) runSync(); }, 30000); }).then(function(){ syncing = false; if (again) { again = false; runSync(); } });
+  }
+  function queueSync(){ dirty = true; saveLocal(); clearTimeout(qt); qt = setTimeout(runSync, 600); if (!token()) chip('ro'); }
+  $('syncChip').onclick = function(){ $('tHist').click(); $('setBox').open = true; $('setBox').scrollIntoView({behavior:'smooth', block:'start'}); if (token() && chipState !== 'busy') runSync(); };
+
+  /* ---------- lock ---------- */
+  function afterLogin(){
+    loadLocal(); $('lock').hidden = true; $('app').hidden = false; updExp(); drawHist();
+    pull().then(function(){ drawHist(); if (token()) { if (dirty || true) runSync(); } else chip('ro'); }).catch(function(e){
+      if (e && e.message === 'badkey') chip('err', e); else chip(token() ? 'off' : 'off');
+      drawHist();
+    });
+  }
+  function loadLock(){
+    $('lockMsg').textContent = 'در حال بررسی…'; $('lockIn').hidden = true; $('nolock').hidden = true; $('lretry').hidden = true;
+    fetch('admin-lock.json?v=' + Date.now(), {cache:'no-store'}).then(function(r){ if (r.status === 404) return {none:1}; if (!r.ok) throw 0; return r.json(); }).then(function(j){
+      if (j.none) { $('lockMsg').textContent = ''; $('nolock').hidden = false; return; }
+      lockInfo = j; var st = null; try { st = JSON.parse(ls('shk_cp_k') || 'null'); } catch(e){}
+      if (st && st.h === j.hash) { setKeys(b64d(st.m), b64d(st.e)).then(afterLogin, function(){ ls('shk_cp_k', null); showIn(); }); return; }
+      showIn();
+    }).catch(function(){ $('lockMsg').textContent = 'اتصال برقرار نشد (این صفحه باید از روی آدرس سایت باز شود).'; $('lretry').hidden = false; });
+  }
+  function showIn(){ $('lockMsg').textContent = 'برای ورود، رمز مدیریت را وارد کنید.'; $('lockIn').hidden = false; $('pw').focus(); }
+  $('lretry').onclick = loadLock;
+  $('lockForm').addEventListener('submit', function(e){
+    e.preventDefault(); var pw = $('pw').value; if (!pw || !lockInfo) return;
+    if (!window.crypto || !crypto.subtle) { $('lockErr').textContent = 'این صفحه باید از روی آدرس https باز شود.'; return; }
+    $('unlock').disabled = true; $('lockErr').textContent = '';
+    pbk(pw, unhex(lockInfo.salt), lockInfo.iter).then(function(bits){
+      if (hex(bits) !== lockInfo.hash) { $('lockErr').textContent = 'رمز اشتباه است.'; $('pw').value = ''; $('unlock').disabled = false; return; }
+      return Promise.all([pbk(pw, utf8('shelfkhas-coupon-v1'), 150000), pbk(pw, utf8('shelfkhas-coupon-ledger-v1'), 150000)]).then(function(r){
+        if ($('remember').checked) ls('shk_cp_k', JSON.stringify({h:lockInfo.hash, m:b64e(new Uint8Array(r[0])), e:b64e(new Uint8Array(r[1]))}));
+        $('pw').value = ''; return setKeys(r[0], r[1]).then(afterLogin);
+      });
+    }).catch(function(){ $('lockErr').textContent = 'خطا؛ دوباره امتحان کنید.'; $('unlock').disabled = false; });
+  });
+  loadLock();
+
+  /* ---------- tabs ---------- */
+  var TABS = {tCreate:'pCreate', tCheck:'pCheck', tHist:'pHist'};
+  Object.keys(TABS).forEach(function(id){ $(id).onclick = function(){ Object.keys(TABS).forEach(function(j){ $(j).setAttribute('aria-selected', j === id); $(TABS[j]).hidden = j !== id; }); if (id === 'tHist') drawHist(); }; });
+
+  /* ---------- create ---------- */
+  OCC_KEYS.forEach(function(k){ var b = document.createElement('button'); b.type = 'button'; b.textContent = OCC[k].s; b.dataset.occ = k; b.setAttribute('aria-pressed', k === occ); b.onclick = function(){ occ = k; Array.prototype.forEach.call($('occChips').children, function(x){ x.setAttribute('aria-pressed', x.dataset.occ === k); }); }; $('occChips').appendChild(b); });
+  var VAL_CHIPS = {amount:[200000, 500000, 1000000, 2000000], percent:[5, 10, 15, 20]};
+  function setKind(k){
+    kind = k; Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function(b){ b.setAttribute('aria-pressed', b.dataset.kind === k); });
+    $('valBox').hidden = k === 'ship' || k === 'tier'; $('tierBox').hidden = k !== 'tier'; $('shipChkBox').hidden = k === 'ship'; $('minBox').hidden = k === 'tier';
+    $('valL').textContent = k === 'percent' ? 'درصد تخفیف' : 'مبلغ تخفیف (تومان)';
+    $('val').placeholder = k === 'percent' ? 'مثلاً ۱۰' : 'مثلاً ۵۰۰٬۰۰۰';
+    var box = $('valChips'); box.innerHTML = '';
+    (VAL_CHIPS[k] || []).forEach(function(n){ var b = document.createElement('button'); b.type = 'button'; b.textContent = fa(n) + (k === 'percent' ? '٪' : ''); b.onclick = function(){ $('val').value = fa(n); }; box.appendChild(b); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function(b){ b.onclick = function(){ setKind(b.dataset.kind); }; });
+  [[5,5],[10,8],[20,12]].forEach(function(d, i){
+    var r = document.createElement('div'); r.className = 'tierrow';
+    r.innerHTML = '<div><label for="tt' + i + '">' + (i === 2 ? 'پلهٔ ۳ (اختیاری)' : 'پلهٔ ' + fa(i + 1)) + ': از چند میلیون تومان؟</label><input id="tt' + i + '" inputmode="numeric" autocomplete="off"></div><div><label for="tp' + i + '">درصد تخفیف</label><input id="tp' + i + '" inputmode="numeric" autocomplete="off"></div>';
+    $('tierRows').appendChild(r); $('tt' + i).placeholder = fa(d[0]); $('tp' + i).placeholder = fa(d[1]);
+  });
+  setKind('amount');
+  [3, 7, 14, 30, 90, 0].forEach(function(n){ var b = document.createElement('button'); b.type = 'button'; b.textContent = n ? fa(n) + ' روز' : 'بدون انقضا'; b.onclick = function(){ $('days').value = n ? String(n) : ''; updExp(); }; $('dayChips').appendChild(b); });
+  function updExp(){ var d = num($('days').value); if (!isFinite(d) || d <= 0) { $('expShow').textContent = 'بدون تاریخ انقضا'; return; } var t = new Date(); t.setDate(t.getDate() + d); $('expShow').textContent = 'اعتبار تا پایان ' + jdate(t); }
+  $('days').oninput = updExp;
+
+  $('make').onclick = function(){
+    var err = $('cErr'); err.textContent = '';
+    var c = {kind:kind, ship:kind === 'ship' ? true : $('ship').checked, value:0, min:0, exp:0};
+    if (kind === 'amount' || kind === 'percent') {
+      var v = num($('val').value);
+      if (!isFinite(v) || v <= 0) { err.textContent = kind === 'percent' ? 'درصد را وارد کنید.' : 'مبلغ تخفیف را وارد کنید.'; return; }
+      if (kind === 'percent') { if (v > 100) { err.textContent = 'درصد نمی‌تواند بیشتر از ۱۰۰ باشد.'; return; } c.value = v; }
+      else { v = Math.round(v / 1000); if (v < 1 || v > 131071) { err.textContent = 'مبلغ تخفیف باید بین ۱٬۰۰۰ تا ۱۳۱ میلیون تومان باشد.'; return; } c.value = v * 1000; }
+    }
+    if (kind === 'tier') {
+      c.steps = []; var lt = 0, lp = 0;
+      for (var i = 0; i < 3; i++) {
+        var a = $('tt' + i).value.trim(), b = $('tp' + i).value.trim();
+        if (!a && !b) { if (i < 2) { err.textContent = 'دو پلهٔ اول را کامل کنید.'; return; } continue; }
+        var t = num(a), p = num(b);
+        if (!isFinite(t) || !isFinite(p)) { err.textContent = 'پلهٔ ' + fa(i + 1) + ' را کامل و فقط با عدد وارد کنید.'; return; }
+        if (t < 1 || t > 63) { err.textContent = 'مبلغ هر پله باید عدد صحیح بین ۱ تا ۶۳ (میلیون تومان) باشد.'; return; }
+        if (p < 1 || p > 31) { err.textContent = 'درصد هر پله باید بین ۱ تا ۳۱ باشد.'; return; }
+        if (t <= lt) { err.textContent = 'مبلغ پله‌ها باید به‌ترتیب بیشتر شود.'; return; }
+        if (p <= lp) { err.textContent = 'درصد پله‌ها باید به‌ترتیب بیشتر شود.'; return; }
+        c.steps.push({t:t, p:p}); lt = t; lp = p;
+      }
+      c.min = c.steps[0].t * 1e6;
+    } else if (kind !== 'tier') {
+      var mn = $('min').value.trim() ? num($('min').value) : 0;
+      if (!isFinite(mn) || mn < 0 || Math.round(mn / 1000) > 131071) { err.textContent = 'حداقل خرید درست نیست.'; return; }
+      c.min = Math.round(mn / 1000) * 1000;
+    }
+    var d = $('days').value.trim() ? num($('days').value) : 0;
+    if (!isFinite(d) || d < 0 || d > 3650) { err.textContent = 'تعداد روز درست نیست (حداکثر ۳۶۵۰).'; return; }
+    if (d > 0) c.exp = dayIndex(new Date()) + d + 1;
+    $('make').disabled = true;
+    encode(c).then(function(raw){
+      $('make').disabled = false;
+      var now = Date.now(), rec = Object.assign({raw:raw, note:$('note').value.trim(), occ:occ, created:now, used:0, revoked:0, u:now}, c);
+      DB[raw] = rec; queueSync(); $('note').value = '';
+      openCard(rec, true);
+    }, function(){ $('make').disabled = false; err.textContent = 'ساخت کد ناموفق بود.'; });
+  };
+
+  /* ---------- share text / card ---------- */
+  function msgFor(r){
+    var o = OCC[r.occ] || OCC.gen, L = [o.greet, 'کد تخفیف شلف‌خاص:', fmtCode(r.raw)];
+    if (r.kind === 'tier') { L.push('تخفیف پلکانی'); tierText(r).forEach(function(t){ L.push('• ' + t); }); if (r.ship) L.push('• ارسال رایگان'); }
+    else L.push(describe(r));
+    L.push('اعتبار: ' + (r.exp ? expText(r.exp) : 'بدون محدودیت زمانی'));
+    L.push('هنگام ثبت سفارش، این کد را برای ما بفرستید.');
+    L.push('کاتالوگ: ' + SITE);
+    return L.join('\n');
+  }
+  function rr(x, a, b, w, h, r){ x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+  function fitText(x, t, maxW, size, weight){ var s = size; do { x.font = (weight || 900) + ' ' + s + 'px BTitr, Tahoma, sans-serif'; s -= 2; } while (x.measureText(t).width > maxW && s > 20); }
+  function prng(seed){ var a = 0; for (var i = 0; i < seed.length; i++) a = (a * 31 + seed.charCodeAt(i)) >>> 0; return function(){ a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function motif(x, th, key, W, H){
+    var rnd = prng(key), i;
+    if (key.charAt(0) === 'y') {   /* yalda: watermelon slices + pomegranates */
+      [[150, 150, 0], [W - 150, 150, 1]].forEach(function(p){
+        x.save(); x.translate(p[0], p[1]); x.rotate(p[2] ? .5 : -.5); x.scale(p[2] ? -1 : 1, 1);
+        x.beginPath(); x.arc(0, 0, 86, 0, Math.PI); x.closePath(); x.fillStyle = '#2f7d3a'; x.fill();
+        x.beginPath(); x.arc(0, 0, 76, 0, Math.PI); x.closePath(); x.fillStyle = '#f4ecd2'; x.fill();
+        x.beginPath(); x.arc(0, 0, 68, 0, Math.PI); x.closePath(); x.fillStyle = '#e03b55'; x.fill();
+        x.fillStyle = '#2a1015'; for (i = 0; i < 6; i++) { var a = .35 + i * .48, rd = 34 + (i % 2) * 16; x.beginPath(); x.ellipse(Math.cos(a) * rd, Math.sin(a) * rd, 4, 8, a, 0, 7); x.fill(); }
+        x.restore();
+      });
+      [[130, H - 150], [W - 130, H - 150]].forEach(function(p){ x.beginPath(); x.arc(p[0], p[1], 52, 0, 7); x.fillStyle = '#b3203f'; x.fill(); x.fillStyle = '#7d1229'; x.beginPath(); x.moveTo(p[0] - 20, p[1] - 48); x.lineTo(p[0] - 10, p[1] - 70); x.lineTo(p[0], p[1] - 50); x.lineTo(p[0] + 10, p[1] - 70); x.lineTo(p[0] + 20, p[1] - 48); x.closePath(); x.fill(); });
+    } else if (key.charAt(0) === 'n') {   /* nowruz: sabzeh + eggs */
+      x.fillStyle = th.ac2; [[90, 1], [W - 90, -1]].forEach(function(p){ for (i = 0; i < 7; i++) { var bx = p[0] + p[1] * i * 20, h = 60 + rnd() * 50; x.beginPath(); x.moveTo(bx - 9, H - 70); x.quadraticCurveTo(bx + (rnd() - .5) * 50, H - 70 - h * .6, bx + (rnd() - .5) * 30, H - 70 - h); x.quadraticCurveTo(bx + 4, H - 70 - h * .5, bx + 9, H - 70); x.fill(); } });
+      ['#e9b44c', '#d9475f', '#5aa6c9', '#9a6bc2'].forEach(function(c, j){ x.fillStyle = c; x.beginPath(); x.ellipse(W / 2 + [-290, -190, 190, 290][j], 178, 26, 34, 0, 0, 7); x.fill(); });
+    } else if (key.charAt(0) === 'b') {   /* birthday: confetti */
+      var cs = ['#f29bb5', '#c23f69', '#f6c453', '#6cc3d5', '#9a7fe0'];
+      for (i = 0; i < 70; i++) { var px = 70 + rnd() * (W - 140), py = 70 + rnd() * (H - 140); if (px > 150 && px < W - 150 && py > 330 && py < H - 360) continue; x.save(); x.translate(px, py); x.rotate(rnd() * 6); x.fillStyle = cs[i % 5]; x.fillRect(-7, -4, 14, 8); x.restore(); }
+    } else if (key.charAt(0) === 'v') {   /* vip: fine gold diagonals */
+      x.strokeStyle = th.ac; x.globalAlpha = .35; x.lineWidth = 1.5; for (i = 0; i < 6; i++) { x.beginPath(); x.moveTo(60, 120 + i * 26); x.lineTo(120 + i * 26, 60); x.stroke(); x.beginPath(); x.moveTo(W - 60, H - 120 - i * 26); x.lineTo(W - 120 - i * 26, H - 60); x.stroke(); }
+      x.globalAlpha = 1;
+    } else {   /* general: corner arcs */
+      x.strokeStyle = th.ac2; x.lineWidth = 2; x.globalAlpha = .7;
+      [[70, 70, 0], [W - 70, 70, 1], [70, H - 70, 3], [W - 70, H - 70, 2]].forEach(function(p){ for (i = 1; i <= 3; i++) { x.beginPath(); x.arc(p[0], p[1], 28 * i, p[2] * Math.PI / 2, p[2] * Math.PI / 2 + Math.PI / 2); x.stroke(); } });
+      x.globalAlpha = 1;
+    }
+  }
+  function loadLogo(){ return new Promise(function(res){ var im = new Image(); im.onload = function(){ res(im); }; im.onerror = function(){ res(null); }; im.src = 'logo.jpg'; }); }
+  function drawCard(rec){
+    var cv = $('cv'), x = cv.getContext('2d'), W = 1080, H = 1350, th = OCC[rec.occ] || OCC.gen;
+    return Promise.all([document.fonts.load('900 40px BTitr'), loadLogo()]).catch(function(){ return [0, null]; }).then(function(r){
+      var logo = r && r[1];
+      x.direction = 'rtl'; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.clearRect(0, 0, W, H);
+      var g = x.createLinearGradient(0, 0, W * .3, H); g.addColorStop(0, th.bg[0]); g.addColorStop(1, th.bg[1]); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      motif(x, th, (rec.occ || 'gen') + rec.raw, W, H);
+      x.strokeStyle = th.ac; x.lineWidth = 4; rr(x, 34, 34, W - 68, H - 68, 26); x.stroke();
+      x.lineWidth = 1.5; rr(x, 54, 54, W - 108, H - 108, 18); x.stroke();
+      /* logo */
+      if (logo) { x.save(); x.beginPath(); x.arc(W / 2, 178, 78, 0, 7); x.clip(); x.drawImage(logo, W / 2 - 78, 100, 156, 156); x.restore(); x.lineWidth = 4; x.strokeStyle = th.ac; x.beginPath(); x.arc(W / 2, 178, 82, 0, 7); x.stroke(); }
+      x.fillStyle = th.ac; fitText(x, 'شلف خاص', 700, 58, 900); x.fillText('شلف خاص', W / 2, 318);
+      x.fillStyle = th.ink; x.globalAlpha = .75; x.font = '700 26px Tahoma, sans-serif'; x.direction = 'ltr'; x.fillText('S H E L F K H A S', W / 2, 360); x.direction = 'rtl'; x.globalAlpha = 1;
+      x.fillStyle = th.ink; fitText(x, th.hi, 800, 52, 900); x.fillText(th.hi, W / 2, 440);
+      x.strokeStyle = th.ac; x.lineWidth = 2; x.beginPath(); x.moveTo(W / 2 - 120, 470); x.lineTo(W / 2 + 120, 470); x.stroke();
+      /* headline */
+      var y = 640, sub = [];
+      x.fillStyle = th.ac;
+      if (rec.kind === 'percent') { fitText(x, fa(rec.value) + '٪', 760, 240, 900); x.fillText(fa(rec.value) + '٪', W / 2, y + 40); x.fillStyle = th.ink; fitText(x, 'تخفیف', 600, 84, 900); x.fillText('تخفیف', W / 2, y + 140); }
+      else if (rec.kind === 'amount') { var big = fa(rec.value); fitText(x, big, 800, 190, 900); x.fillText(big, W / 2, y + 30); x.fillStyle = th.ink; fitText(x, 'تومان تخفیف', 700, 76, 900); x.fillText('تومان تخفیف', W / 2, y + 130); }
+      else if (rec.kind === 'ship') { fitText(x, 'ارسال رایگان', 820, 150, 900); x.fillText('ارسال رایگان', W / 2, y + 60); }
+      else { fitText(x, 'تخفیف پلکانی', 800, 112, 900); x.fillText('تخفیف پلکانی', W / 2, y - 20); x.fillStyle = th.ink; rec.steps.forEach(function(s, i){ var t = 'از ' + fa(s.t) + ' میلیون تومان خرید: ' + fa(s.p) + '٪'; fitText(x, t, 820, 56, 900); x.fillText(t, W / 2, y + 70 + i * 74); }); y += (rec.steps.length - 1) * 74 - 40; }
+      if (rec.ship && rec.kind !== 'ship') sub.push('به‌علاوهٔ ارسال رایگان');
+      if (rec.min && rec.kind !== 'tier') sub.push('برای خرید حداقل ' + fa(rec.min) + ' تومان');
+      sub.push(rec.exp ? 'اعتبار: ' + expText(rec.exp) : 'بدون محدودیت زمانی');
+      x.fillStyle = th.ink; sub.forEach(function(t, i){ fitText(x, t, 840, 40, 800); x.fillText(t, W / 2, y + 210 + i * 56); });
+      /* code box */
+      var by = 1010; x.setLineDash([16, 10]); x.strokeStyle = th.ac; x.lineWidth = 4; rr(x, 110, by, W - 220, 130, 22); x.stroke(); x.setLineDash([]);
+      x.globalAlpha = .12; x.fillStyle = th.ac; rr(x, 110, by, W - 220, 130, 22); x.fill(); x.globalAlpha = 1;
+      x.direction = 'ltr'; x.fillStyle = th.ink; var ct = fmtCode(rec.raw); x.font = '800 54px ui-monospace, Menlo, Consolas, monospace'; var mw = x.measureText(ct).width; if (mw > W - 280) x.font = '800 ' + Math.floor(54 * (W - 280) / mw) + 'px ui-monospace, Menlo, Consolas, monospace'; x.fillText(ct, W / 2, by + 84); x.direction = 'rtl';
+      /* footer */
+      x.fillStyle = th.ink; fitText(x, 'برای استفاده، کد را هنگام ثبت سفارش به ما بگویید', 820, 34, 800); x.fillText('برای استفاده، کد را هنگام ثبت سفارش به ما بگویید', W / 2, 1205);
+      x.fillStyle = th.ac; x.direction = 'ltr'; x.font = '800 34px Tahoma, sans-serif'; x.fillText(PHONE.replace(/(\d{4})(\d{3})(\d{4})/, '$1 $2 $3').replace(/\d/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.charAt(d); }), W / 2, 1262); x.direction = 'rtl';
+    });
+  }
+  function openCard(rec, fresh){
+    cur = rec; $('cardDlg').hidden = false; document.body.style.overflow = 'hidden';
+    var w = $('cardWarn'); if (fresh && !token()) { w.hidden = false; w.textContent = 'توکن ذخیرهٔ ابری وارد نشده؛ این کد فقط روی همین گوشی ثبت شد و در سایت قابل بررسی برای مشتری نیست. از تب «سابقه و آمار» توکن را وارد کنید.'; } else w.hidden = true;
+    drawCard(rec);
+  }
+  function closeCard(){ $('cardDlg').hidden = true; document.body.style.overflow = ''; if (!$('tHist').getAttribute('aria-selected') || $('tHist').getAttribute('aria-selected') === 'true') drawHist(); }
+  $('dlgX').onclick = closeCard;
+  $('cpCode').onclick = function(){ if (cur) copy(fmtCode(cur.raw), 'کد کپی شد'); };
+  $('shTxt').onclick = function(){ if (!cur) return; var t = msgFor(cur); if (navigator.share) navigator.share({text:t}).catch(function(){}); else copy(t, 'متن کپی شد؛ هرجا خواستید بچسبانید'); };
+  $('shImg').onclick = function(){
+    if (!cur) return;
+    $('cv').toBlob(function(b){
+      if (!b) { toast('ساخت تصویر ناموفق بود'); return; }
+      var f; try { f = new File([b], 'shelfkhas-coupon.png', {type:'image/png'}); } catch(e){ f = null; }
+      if (f && navigator.canShare && navigator.canShare({files:[f]})) { navigator.share({files:[f]}).catch(function(){}); return; }
+      var u = URL.createObjectURL(b); $('imgOut').src = u; $('imgDl').href = u; $('imgDlg').hidden = false;
+    }, 'image/png');
+  };
+  $('imgX').onclick = function(){ $('imgDlg').hidden = true; };
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { if (!$('imgDlg').hidden) $('imgDlg').hidden = true; else if (!$('cardDlg').hidden) closeCard(); } });
+
+  /* ---------- check ---------- */
+  function line(k, v){ return '<div><dt>' + k + '</dt><dd>' + v + '</dd></div>'; }
+  function doCheck(){
+    var out = $('chkOut'), raw = cleanCode($('chkCode').value);
+    if (!raw) { out.innerHTML = '<div class="res warn">کد را وارد کنید.</div>'; return; }
+    var fresh = (Date.now() - lastPull > 15000) ? pull().catch(function(){}) : Promise.resolve();
+    Promise.all([decode(raw), fresh]).then(function(r){
+      var c = r[0], h = DB[raw];
+      if (!c) { out.innerHTML = '<div class="res bad"><span class="badge bad">نامعتبر</span><p>این کد ساختهٔ شما نیست (اشتباه تایپ شده یا با رمز دیگری ساخته شده). کد را دوباره بررسی کنید.</p></div>'; return; }
+      var rec = h || c, st = status(c), cls = st.k, badge = st.t, notes = '';
+      if (h && h.revoked) { cls = 'bad'; badge = 'باطل شده'; notes += '<p>این کد را شما در ' + jdt(h.revoked) + ' باطل کرده‌اید.</p>'; }
+      else if (h && h.used) { cls = 'bad'; badge = 'قبلاً استفاده شده'; notes += '<p>این کد در ' + jdt(h.used) + ' استفاده شده.</p>'; }
+      else if (!h) notes += '<p class="warnbox">این کد در سابقه ثبت نیست (امضایش درست است). اگر ساختهٔ خودتان است، «ثبت در سابقه» را بزنید تا وضعیتش ردیابی شود.</p>';
+      var rows = line('تخفیف', esc(describe(c))) + line('اعتبار', expText(c.exp));
+      if (c.exp && st.left >= 0) rows += line('مانده', st.left === 0 ? 'امروز آخرین روز است' : fa(st.left) + ' روز');
+      if (h) { rows += line('برای', h.note ? esc(h.note) : '— (یادداشتی ثبت نشده)') + line('مناسبت', esc((OCC[h.occ] || OCC.gen).s)) + line('ساخته‌شده', jdt(h.created)); }
+      var ord = $('ord').value.trim() ? num($('ord').value) : NaN, dres = null;
+      if (isFinite(ord)) {
+        dres = discount(c, ord); rows += line('مبلغ سفارش', fa(ord) + ' تومان');
+        if (!dres.ok) rows += line('نتیجه', '<span style="color:var(--bad)">' + dres.why + '</span>');
+        else rows += line('مقدار تخفیف', fa(dres.dis) + ' تومان' + (dres.pct ? ' (' + fa(dres.pct) + '٪)' : '')) + line('مبلغ نهایی', fa(ord - dres.dis) + ' تومان' + (c.ship ? ' + ارسال رایگان' : ''));
+      }
+      var ok = cls === 'ok' && !(h && (h.used || h.revoked));
+      out.innerHTML = '<div class="res ' + cls + '"><span class="badge ' + cls + '">' + badge + '</span><dl>' + rows + '</dl>' + notes +
+        '<div class="acts">' + (ok ? '<button class="btn sm" id="mkUsed" type="button">ثبت: استفاده شد</button>' : '') +
+        (h && !h.revoked && !h.used ? '<button class="btn sm danger" id="mkRev" type="button">باطل کردن کد</button>' : '') +
+        (!h ? '<button class="btn sm ghost" id="mkAdd" type="button">ثبت در سابقه</button>' : '<button class="btn sm ghost" id="mkNote" type="button">ویرایش یادداشت</button>') +
+        '<button class="btn sm ghost" id="mkCard" type="button">کارت و ارسال</button></div></div>';
+      function ensure(){ if (!DB[raw]) { var now = Date.now(); DB[raw] = Object.assign({raw:raw, note:'', occ:'gen', created:now, used:0, revoked:0, u:now}, c); } return DB[raw]; }
+      var u = $('mkUsed'); if (u) u.onclick = function(){ var d = ensure(); d.used = Date.now(); d.u = d.used; if (dres && dres.ok) { d.ord = ord; d.dis = dres.dis; } queueSync(); toast('ثبت شد'); doCheck(); };
+      var v = $('mkRev'); if (v) v.onclick = function(){ if (confirm('این کد باطل شود؟ مشتری دیگر نمی‌تواند از آن استفاده کند.')) { var d = DB[raw]; d.revoked = Date.now(); d.u = d.revoked; queueSync(); doCheck(); } };
+      var a = $('mkAdd'); if (a) a.onclick = function(){ ensure(); queueSync(); toast('در سابقه ثبت شد'); doCheck(); };
+      var nb = $('mkNote'); if (nb) nb.onclick = function(){ var d = DB[raw], t = prompt('این کد برای چیست؟ (یادداشت)', d.note || ''); if (t !== null) { d.note = t.trim(); d.u = Date.now(); queueSync(); doCheck(); } };
+      $('mkCard').onclick = function(){ openCard(ensure(), false); };
+    }).catch(function(){ out.innerHTML = '<div class="res warn">بررسی انجام نشد؛ دوباره امتحان کنید.</div>'; });
+  }
+  $('check').onclick = doCheck;
+  $('chkCode').addEventListener('keydown', function(e){ if (e.key === 'Enter') doCheck(); });
+
+  /* ---------- history + stats ---------- */
+  var FL = [['all','همه'], ['act','فعال'], ['used','استفاده‌شده'], ['exp','منقضی'], ['rev','باطل‌شده']], hf = 'all';
+  function stateOf(r){ if (r.revoked) return 'rev'; if (r.used) return 'used'; if (status(r).k === 'bad') return 'exp'; return 'act'; }
+  FL.forEach(function(f){ var b = document.createElement('button'); b.type = 'button'; b.textContent = f[1]; b.dataset.f = f[0]; b.setAttribute('aria-pressed', f[0] === hf); b.onclick = function(){ hf = f[0]; drawHist(); }; $('filters').appendChild(b); });
+  function drawHist(){
+    var L = list(), cnt = {act:0, used:0, exp:0, rev:0}, sumDis = 0, nDis = 0, byOcc = {};
+    L.forEach(function(r){ var s = stateOf(r); cnt[s]++; if (r.used && typeof r.dis === 'number') { sumDis += r.dis; nDis++; } var o = r.occ || 'gen'; byOcc[o] = byOcc[o] || {n:0, u:0}; byOcc[o].n++; if (r.used) byOcc[o].u++; });
+    var eff = L.length - cnt.rev, rate = eff ? Math.round(cnt.used * 100 / eff) : 0;
+    $('stats').innerHTML = [['ساخته‌شده', L.length], ['فعال', cnt.act], ['استفاده‌شده', cnt.used], ['منقضی‌شده', cnt.exp], ['باطل‌شده', cnt.rev], ['نرخ استفاده', fa(rate) + '٪']].map(function(s){ return '<div class="stat"><b>' + (typeof s[1] === 'number' ? fa(s[1]) : s[1]) + '</b><span>' + s[0] + '</span></div>'; }).join('');
+    $('statNote').textContent = nDis ? 'مجموع تخفیفِ ثبت‌شده: ' + fa(sumDis) + ' تومان (از ' + fa(nDis) + ' کد که هنگام ثبت، مبلغ سفارش را وارد کرده‌اید). نرخ استفاده = استفاده‌شده‌ها از کدهای غیرباطل.' : 'نرخ استفاده = استفاده‌شده‌ها از کدهای غیرباطل. برای دیدن مجموع تخفیف، هنگام «ثبت: استفاده شد» مبلغ سفارش را در تب بررسی وارد کنید.';
+    var tb = '<tr><th>مناسبت</th><th>ساخته</th><th>استفاده</th></tr>'; Object.keys(byOcc).forEach(function(k){ tb += '<tr><td>' + esc((OCC[k] || OCC.gen).s) + '</td><td>' + fa(byOcc[k].n) + '</td><td>' + fa(byOcc[k].u) + '</td></tr>'; });
+    $('occTbl').innerHTML = L.length ? tb : '';
+    Array.prototype.forEach.call($('filters').children, function(b){ b.setAttribute('aria-pressed', b.dataset.f === hf); });
+    var box = $('histList'); box.innerHTML = '';
+    var sh = L.filter(function(r){ return hf === 'all' || stateOf(r) === hf; });
+    if (!sh.length) { box.innerHTML = '<p class="note">' + (L.length ? 'موردی نیست.' : 'هنوز کدی ساخته نشده.') + '</p>'; return; }
+    sh.forEach(function(r){
+      var s = stateOf(r), nm = {act:'فعال', used:'استفاده‌شده', exp:'منقضی', rev:'باطل‌شده'}[s], d = document.createElement('div'); d.className = 'h'; d.setAttribute('role', 'button'); d.tabIndex = 0;
+      d.innerHTML = '<b></b> <span class="badge ' + (s === 'act' ? 'ok' : 'bad') + '">' + nm + '</span><div class="note"></div>';
+      d.querySelector('b').textContent = fmtCode(r.raw);
+      d.querySelector('.note').textContent = (r.note ? r.note + ' · ' : '') + (OCC[r.occ] || OCC.gen).s + ' · ' + describe(r) + ' · ' + expText(r.exp) + ' · ساخته‌شده ' + jdate(new Date(r.created));
+      function go(){ $('tCheck').click(); $('chkCode').value = fmtCode(r.raw); doCheck(); }
+      d.onclick = go; d.onkeydown = function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+      box.appendChild(d);
+    });
+  }
+
+  /* ---------- token + backup ---------- */
+  $('tokSave').onclick = function(){
+    var t = $('ghTok').value.trim(), er = $('tokErr'); er.textContent = '';
+    if (!t) { er.textContent = 'توکن را وارد کنید.'; return; }
+    if (!/^[A-Za-z0-9_]{20,}$/.test(t)) { er.textContent = 'قالب توکن درست نیست (باید با github_pat_ شروع شود و فاصله نداشته باشد).'; return; }
+    ls('shk_cp_gh', t); $('ghTok').value = ''; $('tokSave').disabled = true; chip('busy');
+    dirty = true; saveLocal();
+    pushAll().then(function(){ dirty = false; saveLocal(); chip('ok'); toast('وصل شد؛ سابقه ذخیره شد'); }).catch(function(e){ if (e.status === 401 || e.status === 403 || e.status === 404) ls('shk_cp_gh', null); chip(token() ? 'err' : 'ro', e); er.textContent = errText('err', e); }).then(function(){ $('tokSave').disabled = false; });
+  };
+  $('tokDel').onclick = function(){ ls('shk_cp_gh', null); chip('ro'); toast('توکن از این گوشی حذف شد'); };
+  $('exp').onclick = function(){ copy(JSON.stringify({v:2, items:DB}), 'پشتیبان کپی شد؛ جایی امن بچسبانید'); };
+  $('imp').onclick = function(){ $('impBox').hidden = false; $('impGo').hidden = false; };
+  $('impGo').onclick = function(){
+    try { var d = JSON.parse($('impBox').value); var m = d.items || {}; if (d.hist) d.hist.forEach(function(r){ if (r.raw) m[r.raw] = r; });
+      var n = Object.keys(m).length; mergeIn(m); queueSync(); drawHist(); toast(fa(n) + ' کد بازیابی شد'); $('impBox').hidden = true; $('impGo').hidden = true; $('impBox').value = '';
+    } catch(e){ toast('متن پشتیبان درست نیست'); }
+  };
+  window.addEventListener('online', function(){ if (token() && dirty) runSync(); });
+})();
+</script>
+</body>
+</html>

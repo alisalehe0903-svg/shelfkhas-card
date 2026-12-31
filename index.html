@@ -667,6 +667,16 @@ setTimeout(function () { if (!window.__motionOK) document.documentElement.classL
 :root[data-theme="dark"] .tg .kn{background:radial-gradient(120% 150% at 28% 12%,rgba(255,238,205,.62),rgba(255,226,180,.22) 50%,rgba(255,214,150,.1));border-color:rgba(255,230,190,.5);box-shadow:0 3px 8px rgba(0,0,0,.5),inset 0 1.5px 1px rgba(255,240,210,.55),inset 0 -3px 5px rgba(0,0,0,.35)}
 html.hdract .brand-name{opacity:0!important;transition:opacity .2s}
   html { touch-action:manipulation; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+
+  /* کد تخفیف (مشتری) */
+  .cpn-body { padding: 0 16px 16px; }
+  .cpn-row { display: flex; gap: 8px; }
+  .cpn-row input { flex: 1; min-width: 0; min-height: 48px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.7); color: var(--ink); font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; font-size: 16px; direction: ltr; text-align: center; letter-spacing: .04em; }
+  .cpn-row button { min-height: 48px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--line-hi); background: transparent; color: var(--gold-hi); font: inherit; font-weight: 600; cursor: pointer; }
+  .cpn-out { margin: 10px 0 0; font-size: 15px; line-height: 1.9; min-height: 1.5em; }
+  .cpn-out.ok { color: #25683f; } .cpn-out.bad { color: #9b2f2f; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cpn-row input { background: rgba(30,22,16,.7); } }
+  :root[data-theme="dark"] .cpn-row input { background: rgba(30,22,16,.7); }
 </style>
 <style>
 /* instalment tutorial v2 */
@@ -890,6 +900,21 @@ html.hdract .brand-name{opacity:0!important;transition:opacity .2s}
       <li><span class="dot" aria-hidden="true">۵</span><span class="s-txt"><b>نصب</b><small>تحویل و نصب در محل</small></span></li>
     </ol>
   </section>
+
+  <details class="block reveal cpn">
+    <summary>
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg>
+      <span class="st"><b>کد تخفیف دارید؟</b><small>اعتبار کد خود را بررسی کنید</small></span>
+      <span class="chev" aria-hidden="true"></span>
+    </summary>
+    <div class="cpn-body">
+      <form class="cpn-row" id="cpnForm" autocomplete="off">
+        <input id="cpnIn" type="text" dir="ltr" autocapitalize="characters" spellcheck="false" placeholder="SH-XXXXX-XXXXX-XXXXX-XXXXX" aria-label="کد تخفیف">
+        <button type="submit">بررسی</button>
+      </form>
+      <p class="cpn-out" id="cpnOut" role="status" aria-live="polite"></p>
+    </div>
+  </details>
 
   <div class="actions reveal">
     <button class="btn" id="saveBtn" type="button">
@@ -1673,5 +1698,41 @@ document.addEventListener('visibilitychange',function(){clearTimeout(t)},{once:t
 })();
 </script>
 
+<script>
+(function(){
+  var f=document.getElementById('cpnForm'); if(!f) return;
+  var $=function(i){return document.getElementById(i)}, EP=Date.UTC(2026,0,1);
+  function fa(n){return Number(n).toLocaleString('fa-IR')}
+  function di(d){return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-EP)/864e5)}
+  function jd(i){var d=new Date(EP+i*864e5);d=new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate());try{return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'long',day:'numeric'}).format(d)}catch(e){return d.toLocaleDateString('fa-IR')}}
+  function clean(s){var t=String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');if(t.length===22&&t.indexOf('SH')===0)t=t.slice(2);return t}
+  function sha32(r){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(r)).then(function(d){return Array.prototype.map.call(new Uint8Array(d),function(x){return('0'+x.toString(16)).slice(-2)}).join('').slice(0,32)})}
+  function show(t,c){var o=$('cpnOut');o.textContent=t;o.className='cpn-out'+(c?' '+c:'')}
+  function desc(e){
+    var p=[];
+    if(e.k==='a')p.push(fa(e.v)+' تومان تخفیف');
+    else if(e.k==='p')p.push(fa(e.v)+'٪ تخفیف');
+    else if(e.k==='t')p.push('تخفیف پلکانی ('+e.t.split(',').map(function(s){var a=s.split(':');return 'از '+fa(a[0])+' میلیون '+fa(a[1])+'٪'}).join('، ')+')');
+    if(e.s)p.push('ارسال رایگان');
+    var s=p.join(' + ');
+    if(e.m&&e.k!=='t')s+='، برای خرید حداقل '+fa(e.m)+' تومان';
+    return s;
+  }
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var raw=clean($('cpnIn').value);
+    if(raw.length!==20){show('کد را کامل وارد کنید.','bad');return}
+    if(!window.crypto||!crypto.subtle){show('بررسی در این مرورگر ممکن نیست؛ کد را هنگام سفارش برای ما بفرستید.','bad');return}
+    show('در حال بررسی…');
+    Promise.all([sha32(raw),fetch('coupons-public.json?v='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){if(r.status===404)return{c:{}};if(!r.ok)throw 0;return r.json()})]).then(function(r){
+      var e=(r[1].c||{})[r[0]];
+      if(!e){show('این کد پیدا نشد یا دیگر معتبر نیست. اگر کد تازه برایتان ارسال شده، چند دقیقه بعد دوباره امتحان کنید.','bad');return}
+      if(e.st==='u'){show('این کد قبلاً استفاده شده است.','bad');return}
+      if(e.e&&e.e-1-di(new Date())<0){show('مهلت این کد تمام شده است.','bad');return}
+      show('کد معتبر است. '+desc(e)+'. '+(e.e?'اعتبار تا پایان '+jd(e.e-1)+'.':'بدون محدودیت زمانی.')+' هنگام ثبت سفارش، کد را به ما بگویید.','ok');
+    }).catch(function(){show('اتصال برقرار نشد؛ کمی بعد دوباره امتحان کنید.','bad')});
+  });
+})();
+</script>
 </body>
 </html>
