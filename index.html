@@ -50,7 +50,7 @@ setTimeout(function () { if (!window.__motionOK) document.documentElement.classL
     --brass: #b5794a;
     --gold-hi: #8a5a2b;
     --ink: #3b2a1e;
-    --muted: #8a7566;
+    --muted:#6f5b4c;
     --on-brass: #fff8ec;
     color-scheme: light;
     box-sizing: border-box;
@@ -461,11 +461,11 @@ setTimeout(function () { if (!window.__motionOK) document.documentElement.classL
   .c-wave { width: 22px; height: 22px; fill: none; stroke: var(--brass); stroke-width: 1.6; stroke-linecap: round; opacity: .85; }
   .c-flip-hint {
     flex: none; margin-top: auto; padding-top: 2px;
-    font-size: 9.5px; color: var(--muted); opacity: .7; text-align: center;
+    font-size: 11.5px; color: var(--muted); opacity: 1; text-align: center;
   }
   .c-stripe { flex: none; margin: 8px -16px 0; height: 22px; background: #241812; box-shadow: inset 0 -1px 0 rgba(255,255,255,.08); }
   .c-back-body { flex: none; margin-top: 6px; }
-  .c-label { display: block; color: var(--muted); font-size: 10px; margin-bottom: 2px; }
+  .c-label { display: block; color: var(--muted); font-size: 11.5px; margin-bottom: 2px; }
   .c-iban { margin-bottom: 5px; font-size: clamp(10.5px, 3.6vw, 13.5px); font-weight: 600; letter-spacing: .01em; color: var(--gold-hi); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .c-name2 { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 600; }
 
@@ -643,6 +643,7 @@ setTimeout(function () { if (!window.__motionOK) document.documentElement.classL
   -webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);
   box-shadow:0 0 0 1px rgba(138,90,43,.3),0 5px 12px rgba(90,59,34,.2),inset 0 2px 4px rgba(110,70,30,.22),inset 0 -1px 0 rgba(255,255,255,.8);}
 .tg .ic{position:absolute;z-index:1;top:50%;width:15px;height:15px;margin-top:-7.5px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.6;transition:opacity .35s,transform .5s cubic-bezier(.3,1.4,.5,1),color .3s;pointer-events:none}
+.tg::after{content:"";position:absolute;inset:-7px -4px}
 .tg .i1{left:10px}.tg .i2{right:10px}
 .tg:not([aria-checked="true"]) .i1,.tg[aria-checked="true"] .i2{opacity:1;transform:scale(1.14);color:var(--tga,#3b2412)}
 .tg .kn{position:absolute;top:2px;left:2px;width:36px;height:26px;border-radius:99px;pointer-events:none;
@@ -696,7 +697,7 @@ html.hdract .brand-name{opacity:0!important;transition:opacity .2s}
 
   @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --bg:#17120e; --panel:#241b14; --line:rgba(227,184,120,.28); --line-hi:rgba(227,184,120,.55); --brass:#d6a56a; --gold-hi:#e3b878; --ink:#f1e6d3; --muted:#b4a08c; color-scheme:dark; }
-    :root:not([data-theme="light"]) .card3d, :root:not([data-theme="light"]) .cta { --ink:#3b2a1e; --muted:#8a7566; --gold-hi:#8a5a2b; --brass:#b5794a; --line:rgba(181,121,74,.28); }
+    :root:not([data-theme="light"]) .card3d, :root:not([data-theme="light"]) .cta { --ink:#3b2a1e; --muted:#6f5b4c; --gold-hi:#8a5a2b; --brass:#b5794a; --line:rgba(181,121,74,.28); }
     :root:not([data-theme="light"]) .cta { color:#3b2a1e; }
     :root:not([data-theme="light"]) .row, :root:not([data-theme="light"]) .block, :root:not([data-theme="light"]) .qbtn, :root:not([data-theme="light"]) .copy, :root:not([data-theme="light"]) .btn, :root:not([data-theme="light"]) .cat-go, :root:not([data-theme="light"]) .loc-card { background-color:rgba(48,36,26,.78); }
     :root:not([data-theme="light"]) .qbtn, :root:not([data-theme="light"]) .copy, :root:not([data-theme="light"]) .btn, :root:not([data-theme="light"]) .cat-go { background-image:linear-gradient(180deg,rgba(255,230,190,.10),rgba(255,230,190,.03)); box-shadow:0 7px 14px rgba(0,0,0,.4), 0 2px 0 rgba(0,0,0,.35), inset 0 2px 0 rgba(255,230,190,.16), inset 0 -4px 7px rgba(0,0,0,.3); }
@@ -711,7 +712,7 @@ html.hdract .brand-name{opacity:0!important;transition:opacity .2s}
     :root:not([data-theme="light"]) .hb-call { background:linear-gradient(135deg,#fbf3e4,#f3e4c8 46%,#e3c795); color:#3b2a1e; }
   }
   :root[data-theme="dark"] { --bg:#17120e; --panel:#241b14; --line:rgba(227,184,120,.28); --line-hi:rgba(227,184,120,.55); --brass:#d6a56a; --gold-hi:#e3b878; --ink:#f1e6d3; --muted:#b4a08c; color-scheme:dark; }
-  :root[data-theme="dark"] .card3d, :root[data-theme="dark"] .cta { --ink:#3b2a1e; --muted:#8a7566; --gold-hi:#8a5a2b; --brass:#b5794a; --line:rgba(181,121,74,.28); }
+  :root[data-theme="dark"] .card3d, :root[data-theme="dark"] .cta { --ink:#3b2a1e; --muted:#6f5b4c; --gold-hi:#8a5a2b; --brass:#b5794a; --line:rgba(181,121,74,.28); }
   :root[data-theme="dark"] .cta { color:#3b2a1e; }
   :root[data-theme="dark"] .row, :root[data-theme="dark"] .block, :root[data-theme="dark"] .qbtn, :root[data-theme="dark"] .copy, :root[data-theme="dark"] .btn, :root[data-theme="dark"] .cat-go, :root[data-theme="dark"] .loc-card { background-color:rgba(48,36,26,.78); }
   :root[data-theme="dark"] .qbtn, :root[data-theme="dark"] .copy, :root[data-theme="dark"] .btn, :root[data-theme="dark"] .cat-go { background-image:linear-gradient(180deg,rgba(255,230,190,.10),rgba(255,230,190,.03)); box-shadow:0 7px 14px rgba(0,0,0,.4), 0 2px 0 rgba(0,0,0,.35), inset 0 2px 0 rgba(255,230,190,.16), inset 0 -4px 7px rgba(0,0,0,.3); }

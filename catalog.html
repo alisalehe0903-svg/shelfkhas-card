@@ -31,7 +31,7 @@
 <style>
 @font-face{font-family:"BTitr";src:url("btitr.woff") format("woff");font-weight:100 900;font-style:normal;font-display:swap}
 
-  :root { --paper:#fffdf8; --cream:#f3eadb; --ink:#33241a; --brass:#b5794a; --hi:#8a5a2b; --muted:#8a7566; --line:rgba(138,90,43,.28);
+  :root { --paper:#fffdf8; --cream:#f3eadb; --ink:#33241a; --brass:#b5794a; --hi:#8a5a2b; --muted:#6f5b4c; --line:rgba(138,90,43,.28);
     --foil:linear-gradient(135deg,#8a5a2b 0%,#d6a56a 38%,#a2692f 62%,#e4bb82 100%); }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html { background:var(--cream); }
@@ -157,7 +157,7 @@
   .hdr-brand img { width:36px; height:36px; border-radius:50%; object-fit:cover; box-shadow:0 0 0 2px var(--cream), 0 0 0 3px rgba(181,121,74,.55), 0 4px 8px rgba(90,59,34,.25); }
   .hdr-brand b { font-family:"Bodoni 72",Didot,"Playfair Display",Georgia,serif; font-weight:800; font-size:15px; letter-spacing:.3em; text-transform:uppercase; }
   .hdr-tools { display:flex; gap:8px; }
-  .ib { position:relative; width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,.8); background:rgba(255,253,248,.5); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); color:var(--hi); display:grid; place-items:center; cursor:pointer; padding:0;
+  .ib { position:relative; width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.8); background:rgba(255,253,248,.5); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); color:var(--hi); display:grid; place-items:center; cursor:pointer; padding:0;
     box-shadow:0 5px 12px rgba(90,59,34,.18), inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -3px 5px rgba(130,80,35,.2); }
   .ib svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
   .ib.has svg { fill:#b8442f; stroke:#b8442f; }
@@ -430,6 +430,7 @@
   .acts .cta2 .ct small { font-size:.8em; }
 
 /* ===== glass switch (sun|moon reference): used for every on/off option ===== */
+.tg::after{content:"";position:absolute;inset:-7px -4px}
 .tg{position:relative;flex:0 0 auto;width:60px;height:32px;padding:0;border-radius:99px;direction:ltr;cursor:pointer;-webkit-tap-highlight-color:transparent;
   border:1px solid rgba(255,255,255,.9);color:var(--tgc,#6b4a2b);
   background:linear-gradient(180deg,rgba(138,90,43,.2),rgba(138,90,43,.07));
@@ -477,6 +478,7 @@
 :root[data-theme="dark"] .tg{--tgc:#cdb894;--tga:#ffe9c4;border-color:rgba(255,230,190,.2);background:linear-gradient(180deg,rgba(80,60,42,.62),rgba(40,29,20,.5));box-shadow:0 5px 12px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,230,190,.16),inset 0 -2px 4px rgba(0,0,0,.35)}
 :root[data-theme="dark"] .tg .kn{background:radial-gradient(120% 150% at 28% 12%,rgba(255,238,205,.62),rgba(255,226,180,.22) 50%,rgba(255,214,150,.1));border-color:rgba(255,230,190,.5);box-shadow:0 3px 8px rgba(0,0,0,.5),inset 0 1.5px 1px rgba(255,240,210,.55),inset 0 -3px 5px rgba(0,0,0,.35)}
 :root[data-theme="dark"] .sharefav{background:rgba(60,44,30,.5);color:#ecd9b8;border-color:rgba(255,230,190,.2)}
+.back,.instchip,.hdr-brand{min-height:44px;display:inline-flex;align-items:center}
 </style>
 </head>
 <body>
