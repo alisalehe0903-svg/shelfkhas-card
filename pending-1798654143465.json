@@ -1,0 +1,20 @@
+{
+ "v": 1,
+ "ops": [
+  {
+   "op": "add",
+   "work": {
+    "id": "wmyag8j0j-1cl1",
+    "title": "",
+    "cat": "shelf",
+    "images": [
+     {
+      "s": "shelf-myag8j0j-1.jpg",
+      "t": "shelf-myag8j0j-1-t.jpg"
+     }
+    ],
+    "sig": "b86ca9cb9b85a97dbab95ba8dba"
+   }
+  }
+ ]
+}
